@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type Dispatch, type FormEvent, type SetStateAction } from "react";
+import BrainPanel from "./BrainPanel";
 
 type Model = {
   name: string;
@@ -15,6 +16,7 @@ type Settings = {
 };
 
 type SettingsDialogProps = {
+  apiUrl: string;
   models: Model[];
   settings: Settings;
   draftSettings: Settings;
@@ -41,6 +43,7 @@ function formatSize(bytes?: number) {
 }
 
 export default function SettingsDialog({
+  apiUrl,
   models,
   settings,
   draftSettings,
@@ -118,7 +121,7 @@ export default function SettingsDialog({
         <div className="modal-header">
           <div>
             <div className="eyebrow">PERSONALIZA TU INSTANCIA</div>
-            <h2 id="settings-title">Modelos y ajustes</h2>
+            <h2 id="settings-title">Modelos, memoria y ajustes</h2>
             <p id="settings-description" className="visually-hidden">
               Elige el modelo y configura cómo genera las respuestas.
             </p>
@@ -159,6 +162,8 @@ export default function SettingsDialog({
           </div>
         </div>
 
+        <BrainPanel apiUrl={apiUrl} />
+
         <form className="settings-section generation-settings" onSubmit={onSave}>
           <div className="settings-section-heading">
             <div><h3>Generación</h3><p>Ajusta cómo responde el modelo activo</p></div>
@@ -181,7 +186,7 @@ export default function SettingsDialog({
           {provider === "LM Studio" ? (
             <p className="field-hint">
               Configura la ventana de contexto al cargar el modelo en LM Studio.
-              ADRIA limita cada respuesta a 2.048 tokens.
+              ADRIA limita cada respuesta a 4.096 tokens.
             </p>
           ) : (
             <label className="range-setting context-setting">

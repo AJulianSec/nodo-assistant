@@ -1,18 +1,75 @@
 "use client";
 
-import { type FormEvent, useCallback, useEffect, useRef, useState } from "react";
+import React, { type FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import AgentCatalog, { type ManagedAgent } from "./components/AgentCatalog";
 import SettingsDialog from "./components/SettingsDialog";
 
+type ToolUse = { name: string; label?: string; ok?: boolean };
+
 type Message = {
   id?: string;
   role: "user" | "assistant";
   content: string;
   attachments?: string[];
+  tools?: ToolUse[];
+  status?: string;
 };
+
+const TOOL_LABELS: Record<string, string> = {
+  calcular: "Calculadora",
+  calcular_subred: "Subredes",
+  buscar_conocimiento: "Tus documentos",
+  guardar_memoria: "Memoria",
+  fecha_hora: "Fecha y hora",
+  buscar_web: "Búsqueda web",
+  leer_web: "Página web",
+};
+
+const TOOLS_MARKER = /^<!-- ADRIA_TOOLS (.*?) -->\n?/;
+
+function assistantContent(content: string) {
+  return content.replace(TOOLS_MARKER, "");
+}
+
+function messageTools(message: Message): ToolUse[] {
+  if (message.tools) return message.tools;
+  const match = message.content.match(TOOLS_MARKER);
+  if (!match) return [];
+  try {
+    const parsed: unknown = JSON.parse(match[1]);
+    return Array.isArray(parsed)
+      ? parsed.filter((item): item is ToolUse => typeof item?.name === "string")
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+function CodeBlock({ children }: { children?: React.ReactNode }) {
+  const [copied, setCopied] = useState(false);
+  const preRef = useRef<HTMLPreElement>(null);
+  return (
+    <div className="code-block">
+      <button
+        type="button"
+        className="code-copy"
+        onClick={() => {
+          const text = preRef.current?.innerText ?? "";
+          void navigator.clipboard.writeText(text).then(() => {
+            setCopied(true);
+            window.setTimeout(() => setCopied(false), 1500);
+          });
+        }}
+      >{copied ? "Copiado" : "Copiar"}</button>
+      <pre ref={preRef}>{children}</pre>
+    </div>
+  );
+}
+
+const MARKDOWN_COMPONENTS = { pre: CodeBlock };
 
 type SpeechResultEvent = Event & {
   resultIndex: number;
@@ -814,6 +871,21 @@ export default function Home() {
           detail?: string;
           conversation_id?: string;
           attachment_context_truncated?: boolean;
+          name?: string;
+          label?: string;
+          ok?: boolean;
+        };
+        const updateAssistant = (update: (message: Message) => Message) => {
+          setMessages((previous) => {
+            const existing = previous.find((item) => item.id === assistantMessageId);
+            if (existing) {
+              return previous.map((item) => item.id === assistantMessageId ? update(item) : item);
+            }
+            return [
+              ...previous,
+              update({ id: assistantMessageId, role: "assistant", content: "", tools: [] }),
+            ];
+          });
         };
         if (event.type === "start") {
           if (event.conversation_id) {
@@ -832,17 +904,27 @@ export default function Home() {
           setStreamingStarted(true);
         } else if (event.type === "token" && event.content) {
           responseText += event.content;
-          setMessages((previous) => {
-            const lastMessage = previous[previous.length - 1];
-            if (lastMessage?.id === assistantMessageId) {
-              return previous.map((item) => item.id === assistantMessageId
-                ? { ...item, content: responseText }
-                : item);
+          updateAssistant((item) => ({ ...item, content: responseText, status: undefined }));
+        } else if (event.type === "thinking") {
+          updateAssistant((item) => (item.content ? item : { ...item, status: "Pensando…" }));
+        } else if (event.type === "tool_start" && event.name) {
+          const toolName = event.name;
+          updateAssistant((item) => ({
+            ...item,
+            status: `${event.label ?? toolName}…`,
+            tools: [...(item.tools ?? []), { name: toolName, label: event.label }],
+          }));
+        } else if (event.type === "tool_result" && event.name) {
+          const toolName = event.name;
+          updateAssistant((item) => {
+            const tools = [...(item.tools ?? [])];
+            for (let i = tools.length - 1; i >= 0; i -= 1) {
+              if (tools[i].name === toolName && tools[i].ok === undefined) {
+                tools[i] = { ...tools[i], ok: event.ok };
+                break;
+              }
             }
-            return [
-              ...previous,
-              { id: assistantMessageId, role: "assistant", content: responseText },
-            ];
+            return { ...item, tools, status: "Redactando la respuesta…" };
           });
         } else if (event.type === "error") {
           throw new Error(event.detail || "No se pudo completar la respuesta.");
@@ -980,7 +1062,7 @@ export default function Home() {
 
   async function copyMessage(message: Message, messageId: string) {
     try {
-      await navigator.clipboard.writeText(message.content);
+      await navigator.clipboard.writeText(assistantContent(message.content));
       setCopiedMessageId(messageId);
       window.setTimeout(() => setCopiedMessageId(null), 1500);
     } catch (requestError) {
@@ -1542,10 +1624,28 @@ export default function Home() {
                         ))}
                       </div>
                     )}
+                    {message.role === "assistant" && messageTools(message).length > 0 && (
+                      <div className="message-tools" aria-label="Herramientas usadas">
+                        {messageTools(message).map((tool, toolIndex) => (
+                          <span
+                            className={`tool-chip${tool.ok === false ? " failed" : ""}`}
+                            key={`${tool.name}-${toolIndex}`}
+                          >
+                            🔧 {TOOL_LABELS[tool.name] ?? tool.label ?? tool.name}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                    {message.status && !message.content && (
+                      <div className="message-status" aria-live="polite">
+                        <div className="typing"><i /><i /><i /></div>
+                        <span>{message.status}</span>
+                      </div>
+                    )}
                     <div className="message-content">
                       {message.role === "assistant" ? (
-                        <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                          {message.content}
+                        <ReactMarkdown remarkPlugins={[remarkGfm]} components={MARKDOWN_COMPONENTS}>
+                          {assistantContent(message.content)}
                         </ReactMarkdown>
                       ) : visibleMessageContent(message.content)}
                     </div>
@@ -1672,6 +1772,7 @@ export default function Home() {
 
       {settingsOpen && (
         <SettingsDialog
+          apiUrl={API_URL}
           models={models}
           settings={settings}
           draftSettings={draftSettings}

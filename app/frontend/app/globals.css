@@ -1060,3 +1060,44 @@ button, input, textarea, select { font-family: inherit; }
   .composer-hint { line-height: 1.35; }
   .attachment-name { max-width: 55vw; }
 }
+
+/* ---- Herramientas, memoria y conocimiento ---- */
+.message-tools { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 8px; }
+.tool-chip {
+  font-size: 11px; padding: 3px 8px; border-radius: 999px;
+  border: 1px solid var(--border); color: #9fb0c3; background: rgba(120, 160, 220, 0.08);
+}
+.tool-chip.failed { color: #f2a7a7; border-color: rgba(242, 120, 120, 0.4); }
+.message-status { display: flex; align-items: center; gap: 10px; color: #8a9bb0; font-size: 12px; }
+.code-block { position: relative; }
+.code-copy {
+  position: absolute; top: 6px; right: 6px; z-index: 1;
+  font-size: 11px; padding: 3px 8px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--border); background: rgba(20, 26, 36, 0.9); color: #c9d4e0;
+  opacity: 0; transition: opacity 0.15s;
+}
+.code-block:hover .code-copy, .code-copy:focus-visible { opacity: 1; }
+@media (hover: none) { .code-copy { opacity: 1; } }
+.brain-toggle { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; cursor: pointer; }
+.brain-toggle input { margin-top: 3px; }
+.brain-toggle span { display: flex; flex-direction: column; gap: 3px; }
+.brain-toggle strong { color: #dce5ef; font-size: 12px; font-weight: 600; }
+.brain-toggle small { color: #718094; font-size: 11px; line-height: 1.4; }
+.brain-row-form, .brain-actions { display: flex; gap: 8px; margin: 10px 0; flex-wrap: wrap; }
+.brain-row-form input {
+  flex: 1; min-width: 0; padding: 8px 10px; border-radius: 8px;
+  border: 1px solid var(--border); background: rgba(255, 255, 255, 0.03); color: inherit; font: inherit; font-size: 12px;
+}
+.brain-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; }
+.brain-list li {
+  display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center;
+  padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 12px;
+}
+.brain-list li span { overflow-wrap: anywhere; color: #dce5ef; }
+.brain-list li small { grid-column: 1; color: #718094; font-size: 10px; }
+.brain-list .brain-delete { grid-row: 1 / span 2; grid-column: 2; }
+.brain-list li.brain-empty { display: block; color: #718094; }
+.brain-delete {
+  border: none; background: none; color: #8a9bb0; cursor: pointer; font-size: 16px; padding: 2px 6px; border-radius: 6px;
+}
+.brain-delete:hover { color: #f2a7a7; background: rgba(242, 120, 120, 0.1); }
