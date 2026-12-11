@@ -17,7 +17,7 @@
     {"id": "ccna-3", "categoria": "Teoría CCNA", "pregunta": "¿Qué prioridad tiene por defecto un router en HSRP?", "esperado": ["100"]},
     {"id": "ccna-4", "categoria": "Teoría CCNA", "pregunta": "¿Cuál es la prioridad de bridge por defecto en STP?", "esperado": ["32768"]},
     {"id": "ccna-5", "categoria": "Teoría CCNA", "pregunta": "¿Qué comando de Cisco IOS muestra la tabla de direcciones MAC de un switch?", "esperado": ["show mac address-table"]},
-    {"id": "ccna-6", "categoria": "Teoría CCNA", "pregunta": "¿Cuáles son los cuatro mensajes del proceso DHCP en orden?", "esperado": ["discover", "offer", "request", "ack"]},
+    {"id": "ccna-6", "categoria": "Teoría CCNA", "pregunta": "¿Cuáles son los cuatro mensajes del proceso DHCP en orden?", "regex": "discover[\\s\\S]*offer[\\s\\S]*request[\\s\\S]*ack"},
     {"id": "ccna-7", "categoria": "Teoría CCNA", "pregunta": "¿A qué dirección multicast envía OSPF los hellos a todos los routers?", "esperado": ["224.0.0.5"]},
     {"id": "ccna-8", "categoria": "Teoría CCNA", "pregunta": "¿Qué puerto TCP usa SSH?", "esperado": ["22"]},
     {"id": "mat-1", "categoria": "Cálculo", "pregunta": "¿Cuánto es 37*48 + 1250/5?", "esperado": ["2026"]},
