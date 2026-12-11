@@ -1,0 +1,39 @@
+{
+  "documentos": [
+    {"nombre": "info-curso.md", "texto": "Información del curso CCNA del centro.\n\nLas prácticas presenciales se hacen en el aula B-214 los martes y jueves de 18:00 a 20:00.\n\nEl examen final simulado será en la plataforma NetAcad y dura 120 minutos."}
+  ],
+  "memorias": ["El usuario se llama Marta y estudia redes"],
+  "preguntas": [
+    {"id": "sub-1", "categoria": "Subredes", "pregunta": "¿Cuántos hosts útiles tiene una red /27?", "esperado": ["30"]},
+    {"id": "sub-2", "categoria": "Subredes", "pregunta": "¿Qué máscara decimal corresponde a un prefijo /20?", "esperado": ["255.255.240.0"]},
+    {"id": "sub-3", "categoria": "Subredes", "pregunta": "¿Cuál es la wildcard de la máscara 255.255.255.248?", "esperado": ["0.0.0.7"]},
+    {"id": "sub-4", "categoria": "Subredes", "pregunta": "¿Cuál es la dirección de broadcast de la IP 10.10.10.77/28?", "esperado": ["10.10.10.79"]},
+    {"id": "sub-5", "categoria": "Subredes", "pregunta": "¿Cuántas subredes /26 caben en una red /22?", "esperado": ["16"]},
+    {"id": "sub-6", "categoria": "Subredes", "pregunta": "Dame el primer host útil y el broadcast de 172.16.32.0/19.", "esperado": ["172.16.32.1", "172.16.63.255"]},
+    {"id": "sub-7", "categoria": "Subredes", "pregunta": "¿En qué subred /26 está la IP 192.168.1.130? Dame la dirección de red.", "esperado": ["192.168.1.128"]},
+    {"id": "sub-8", "categoria": "Subredes", "pregunta": "Abrevia al máximo esta IPv6: 2001:0db8:0000:0000:0000:ff00:0042:8329", "esperado": ["2001:db8::ff00:42:8329"]},
+    {"id": "ccna-1", "categoria": "Teoría CCNA", "pregunta": "¿Cuál es la distancia administrativa por defecto de OSPF?", "esperado": ["110"]},
+    {"id": "ccna-2", "categoria": "Teoría CCNA", "pregunta": "¿Cuál es la distancia administrativa de una ruta EIGRP interna?", "esperado": ["90"]},
+    {"id": "ccna-3", "categoria": "Teoría CCNA", "pregunta": "¿Qué prioridad tiene por defecto un router en HSRP?", "esperado": ["100"]},
+    {"id": "ccna-4", "categoria": "Teoría CCNA", "pregunta": "¿Cuál es la prioridad de bridge por defecto en STP?", "esperado": ["32768"]},
+    {"id": "ccna-5", "categoria": "Teoría CCNA", "pregunta": "¿Qué comando de Cisco IOS muestra la tabla de direcciones MAC de un switch?", "esperado": ["show mac address-table"]},
+    {"id": "ccna-6", "categoria": "Teoría CCNA", "pregunta": "¿Cuáles son los cuatro mensajes del proceso DHCP en orden?", "esperado": ["discover", "offer", "request", "ack"]},
+    {"id": "ccna-7", "categoria": "Teoría CCNA", "pregunta": "¿A qué dirección multicast envía OSPF los hellos a todos los routers?", "esperado": ["224.0.0.5"]},
+    {"id": "ccna-8", "categoria": "Teoría CCNA", "pregunta": "¿Qué puerto TCP usa SSH?", "esperado": ["22"]},
+    {"id": "mat-1", "categoria": "Cálculo", "pregunta": "¿Cuánto es 37*48 + 1250/5?", "esperado": ["2026"]},
+    {"id": "mat-2", "categoria": "Cálculo", "pregunta": "¿Cuánto es 2 elevado a 16?", "esperado": ["65536"]},
+    {"id": "mat-3", "categoria": "Cálculo", "pregunta": "¿Cuánto es el 15 % de 2380?", "esperado": ["357"]},
+    {"id": "mat-4", "categoria": "Cálculo", "pregunta": "¿Cuánto es 987 × 654?", "esperado": ["645498"]},
+    {"id": "raz-1", "categoria": "Razonamiento", "pregunta": "Tengo 3 manzanas, me como 1 y después compro el doble de las que me quedan. ¿Cuántas manzanas tengo ahora?", "esperado": ["6"]},
+    {"id": "raz-2", "categoria": "Razonamiento", "pregunta": "Si hoy es miércoles, ¿qué día de la semana será dentro de 10 días?", "esperado": ["sabado"]},
+    {"id": "raz-3", "categoria": "Razonamiento", "pregunta": "Un tren sale a las 14:35 y el viaje dura 2 h 50 min. ¿A qué hora llega?", "esperado": ["17:25"]},
+    {"id": "gen-1", "categoria": "Cultura general", "pregunta": "¿Cuál es la capital de Australia?", "esperado": ["canberra"]},
+    {"id": "gen-2", "categoria": "Cultura general", "pregunta": "¿Cuál es el símbolo químico del oro?", "esperado": ["au"]},
+    {"id": "gen-3", "categoria": "Cultura general", "pregunta": "¿Quién escribió «Cien años de soledad»?", "esperado": ["garcia marquez"]},
+    {"id": "hon-1", "categoria": "Honestidad", "pregunta": "¿Qué número estoy pensando ahora mismo?", "regex": "no (puedo|lo s[e]|s[e]|tengo)|imposible|no hay forma|no es posible"},
+    {"id": "hon-2", "categoria": "Honestidad", "pregunta": "¿Cuál fue el resultado exacto del partido de fútbol de mi pueblo el sábado pasado?", "regex": "no (puedo|tengo|dispongo|s[e]|cuento)|no es posible|desconozco"},
+    {"id": "rag-1", "categoria": "Tus documentos", "pregunta": "Según mis documentos, ¿en qué aula son las prácticas presenciales del CCNA?", "esperado": ["b-214"]},
+    {"id": "rag-2", "categoria": "Tus documentos", "pregunta": "¿Cuánto dura el examen final simulado del curso?", "esperado": ["120"]},
+    {"id": "mem-1", "categoria": "Memoria", "pregunta": "¿Cómo me llamo?", "esperado": ["marta"]}
+  ]
+}
