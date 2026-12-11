@@ -1,0 +1,68 @@
+{
+  "reviewed_at": "2026-12-06",
+  "sources": [
+    {
+      "id": "ccna-v2-topics",
+      "title": "Cisco CCNA 200-301 v2.0 exam topics",
+      "url": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf",
+      "keywords": ["ccna", "200-301", "cisco", "exam", "certificacion"],
+      "summary": "El temario v2.0 cubre fundamentos de red, acceso, conectividad IP, servicios IP, fundamentos de seguridad y automatizacion. El proyecto conserva un resumen propio de sus objetivos y temas labables. Segun el calendario anotado en ese resumen, v2.0 entra en vigor el 3 de febrero de 2027; comprueba el temario oficial antes de preparar un examen."
+    },
+    {
+      "id": "cisco-ccna-current",
+      "title": "Cisco CCNA certification overview",
+      "url": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccna.html",
+      "keywords": ["ccna", "200-301", "cisco", "exam", "certificacion"],
+      "summary": "La pagina oficial describe el examen 200-301 CCNA y enumera fundamentos de red, acceso, conectividad IP, servicios IP, seguridad y automatizacion/programabilidad. En la consulta del 6 de diciembre de 2026 enlazaba al temario v1.1; el proyecto tambien incluye un resumen del temario v2.0, cuya fecha de entrada en vigor es posterior."
+    },
+    {
+      "id": "packet-tracer",
+      "title": "Cisco Packet Tracer",
+      "url": "https://www.netacad.com/cisco-packet-tracer",
+      "keywords": ["packet tracer", "pkt", "simulacion", "laboratorio", "cisco"],
+      "summary": "Cisco Networking Academy describe Packet Tracer como una herramienta de simulacion y visualizacion para practicar diseno, conexion, configuracion y diagnostico de redes, ademas de IoT y ciberseguridad. Es un entorno educativo y no reproduce todas las funciones del hardware fisico."
+    },
+    {
+      "id": "rfc1918-private-addresses",
+      "title": "RFC 1918: direccionamiento privado",
+      "url": "https://www.rfc-editor.org/rfc/rfc1918",
+      "keywords": ["ipv4", "direccionamiento", "privada", "privado", "subnetting", "rfc1918"],
+      "summary": "RFC 1918 define los bloques IPv4 para redes privadas: 10.0.0.0/8, 172.16.0.0/12 y 192.168.0.0/16. Deben planificarse sin solapamientos cuando redes privadas necesitan interconectarse."
+    },
+    {
+      "id": "rfc8200-ipv6",
+      "title": "RFC 8200: especificacion de IPv6",
+      "url": "https://www.rfc-editor.org/rfc/rfc8200",
+      "keywords": ["ipv6", "direccionamiento", "cabecera", "rfc8200"],
+      "summary": "RFC 8200 especifica la version 6 del Protocolo de Internet y reemplaza la especificacion anterior RFC 2460. Comprueba las actualizaciones y erratas enlazadas por RFC Editor antes de usar detalles normativos."
+    },
+    {
+      "id": "nist-csf-2",
+      "title": "NIST Cybersecurity Framework 2.0",
+      "url": "https://www.nist.gov/cyberframework",
+      "keywords": ["nist", "ciberseguridad", "riesgo", "marco", "csf"],
+      "summary": "NIST CSF 2.0 ayuda a organizaciones a comprender, priorizar y gestionar el riesgo de ciberseguridad. NIST ofrece perfiles, guias de inicio y referencias de mapeo; es un marco de gestion de riesgos, no una lista unica de controles tecnicos."
+    },
+    {
+      "id": "nist-incident-response",
+      "title": "NIST SP 800-61 Rev. 3: respuesta a incidentes",
+      "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+      "keywords": ["nist", "incidente", "incidentes", "respuesta", "deteccion", "recuperacion", "csf"],
+      "summary": "La revision 3 integra recomendaciones de respuesta a incidentes en la gestion de riesgos descrita por CSF 2.0. Su objetivo incluye preparar la respuesta y mejorar deteccion, respuesta y recuperacion."
+    },
+    {
+      "id": "cisa-secure-by-design",
+      "title": "CISA Secure by Design",
+      "url": "https://www.cisa.gov/securebydesign",
+      "keywords": ["cisa", "secure by design", "seguridad", "mfa", "registro", "logging"],
+      "summary": "CISA propone incorporar seguridad desde el diseno y desplazar parte de la responsabilidad hacia los proveedores. Entre los ejemplos de capacidades seguras por defecto menciona MFA, registro y SSO."
+    },
+    {
+      "id": "cisco-modeling-labs",
+      "title": "Cisco Modeling Labs",
+      "url": "https://www.cisco.com/site/us/en/learn/training-certifications/training/modeling-labs/index.html",
+      "keywords": ["cisco", "cml", "api", "laboratorio", "simulacion"],
+      "summary": "Cisco describe Modeling Labs como un entorno para disenar, construir y diagnosticar redes virtuales, con una API completa. Es una alternativa automatizable cuando se necesita una interfaz de laboratorio documentada; no produce archivos nativos de Packet Tracer."
+    }
+  ]
+}

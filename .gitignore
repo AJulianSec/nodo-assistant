@@ -1,0 +1,16 @@
+# Pesados o generados
+models/
+cache/
+backups/
+logs/
+database/
+**/.venv/
+**/node_modules/
+**/.next/
+**/__pycache__/
+**/.pytest_cache/
+*.pyc
+# Datos personales
+shared/uploads/
+bench/resultados/
+.env

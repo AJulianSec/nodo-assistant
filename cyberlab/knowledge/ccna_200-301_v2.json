@@ -1,0 +1,94 @@
+{
+  "exam": "Cisco CCNA 200-301",
+  "version": "2.0",
+  "valid_from": "2027-02-03",
+  "source": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf",
+  "note": "Resumen en español del temario oficial v2.0. El v1.1 se puede examinar hasta el 2027-02-02. Revisa siempre el PDF oficial por si Cisco lo actualiza.",
+  "domains": [
+    {
+      "id": "1",
+      "name": "Infraestructura y conectividad de red",
+      "weight": 25,
+      "topics": [
+        {"id": "1.1", "title": "Diagnóstico de interfaces y cableado (cobre y fibra)", "labable": true,
+         "lab_hint": "Interfaces caídas (shutdown, err-disabled), duplex/speed mal configurados, contadores de errores con show interfaces."},
+        {"id": "1.2", "title": "Hipervisores, máquinas virtuales y contenedores", "labable": false},
+        {"id": "1.3", "title": "Troubleshooting de direccionamiento y subnetting IPv4", "labable": true,
+         "lab_hint": "Máscaras erróneas, gateways fuera de la subred, IP duplicadas, subnetting VLSM."},
+        {"id": "1.4", "title": "Troubleshooting de direccionamiento IPv6 (prefijos, EUI-64)", "labable": true,
+         "lab_hint": "ipv6 unicast-routing, direcciones globales y link-local, EUI-64, prefijos /64."},
+        {"id": "1.5", "title": "Principios de redes inalámbricas (bandas, canales, RF, seguridad, interferencias)", "labable": false},
+        {"id": "1.6", "title": "Troubleshooting de conectividad de clientes cableados e inalámbricos", "labable": true,
+         "lab_hint": "Cliente sin conectividad: VLAN de acceso incorrecta, gateway, DHCP, puerto apagado."},
+        {"id": "1.7", "title": "Troubleshooting de DHCPv4 en IOS (cliente, servidor y relay)", "labable": true,
+         "lab_hint": "ip dhcp pool, excluded-address, ip helper-address, show ip dhcp binding."}
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Switching y acceso a la red",
+      "weight": 25,
+      "topics": [
+        {"id": "2.1", "title": "Conectividad switch-switch y switch-router (interfaces L2/L3, trunks 802.1Q, EtherChannel LACP, SVI)", "labable": true,
+         "lab_hint": "VLANs, trunks con allowed vlan y native vlan, channel-group mode active, router-on-a-stick, SVIs con ip routing."},
+        {"id": "2.2", "title": "Configuración de puertos de acceso para equipos finales (PCs, impresoras, AP, telefonía VoIP, hosts virtualizados)", "labable": true,
+         "lab_hint": "switchport mode access, switchport voice vlan, trunks hacia hipervisores o AP."},
+        {"id": "2.3", "title": "Validar documentación de red con CDP y LLDP", "labable": true,
+         "lab_hint": "show cdp neighbors detail, lldp run, comparar con el diagrama."},
+        {"id": "2.4", "title": "Troubleshooting de conectividad L2/L3 con show, ping, traceroute y capturas", "labable": true,
+         "lab_hint": "Encontrar averías combinadas usando show y ping/traceroute."},
+        {"id": "2.5", "title": "Rapid PVST+ (root, roles y estados de puerto, PortFast, Root/Loop/BPDU guard)", "labable": true,
+         "lab_hint": "spanning-tree mode rapid-pvst, spanning-tree vlan X root primary, portfast, bpduguard."}
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Enrutamiento IP",
+      "weight": 20,
+      "topics": [
+        {"id": "3.1", "title": "Interpretar la tabla de rutas para decidir el siguiente salto", "labable": true,
+         "lab_hint": "Longest prefix match, distancia administrativa, métrica, show ip route."},
+        {"id": "3.2", "title": "Troubleshooting de rutas estáticas IPv4/IPv6 (por defecto, de red, de host, flotantes)", "labable": true,
+         "lab_hint": "ip route con next-hop o interfaz, rutas flotantes con AD mayor, ipv6 route."},
+        {"id": "3.3", "title": "OSPFv2 y OSPFv3 de área única (adyacencias, punto a punto, broadcast y DR/BDR, router ID)", "labable": true,
+         "lab_hint": "router ospf, network con wildcard o ip ospf area en interfaz, priority, ip ospf network point-to-point, passive-interface."},
+        {"id": "3.4", "title": "Interpretar el estado de HSRP y VRRP", "labable": true,
+         "lab_hint": "standby group ip, priority, preempt, show standby brief."}
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Servicios de red y seguridad",
+      "weight": 20,
+      "topics": [
+        {"id": "4.1", "title": "Usuarios locales y AAA con TACACS+ y RADIUS", "labable": true,
+         "lab_hint": "username secret, aaa new-model, login local, SSH con ip ssh version 2 y crypto key generate rsa."},
+        {"id": "4.2", "title": "Transferencia segura de ficheros con SFTP y SCP", "labable": true,
+         "lab_hint": "ip scp server enable, copiar configuraciones por SCP."},
+        {"id": "4.3", "title": "NAT y PAT en IOS XE", "labable": true,
+         "lab_hint": "ip nat inside/outside, NAT estático, pool, overload, show ip nat translations."},
+        {"id": "4.4", "title": "Diagnóstico de registros DNS (A, AAAA, CNAME, MX, NS, PTR)", "labable": false},
+        {"id": "4.5", "title": "VPN IPsec de acceso remoto y site-to-site", "labable": false},
+        {"id": "4.6", "title": "ACL IPv4 (estándar, extendidas, numeradas y con nombre)", "labable": true,
+         "lab_hint": "access-list, ip access-list extended, ip access-group in/out, orden de las ACE, colocación."},
+        {"id": "4.7", "title": "Seguridad L2 (DHCP snooping, DAI, storm control, RA guard, port security)", "labable": true,
+         "lab_hint": "ip dhcp snooping, ip arp inspection, switchport port-security maximum/violation, storm-control."}
+      ]
+    },
+    {
+      "id": "5",
+      "name": "IA, operación y gestión de red",
+      "weight": 10,
+      "topics": [
+        {"id": "5.1", "title": "Papel de la IA agéntica en la operación de redes", "labable": false},
+        {"id": "5.2", "title": "Elegir prompts de IA generativa para operación de redes", "labable": false},
+        {"id": "5.3", "title": "Enfoques de gestión (por dispositivo, nube, controlador, automatización, infraestructura como código)", "labable": false},
+        {"id": "5.4", "title": "Función de SNMP", "labable": true,
+         "lab_hint": "snmp-server community, snmp-server host, versiones v2c y v3."},
+        {"id": "5.5", "title": "Gestión de configuración con herramientas como Ansible", "labable": false},
+        {"id": "5.6", "title": "Interpretar mensajes de syslog (severidad y facility)", "labable": true,
+         "lab_hint": "logging host, logging trap, service timestamps, niveles 0-7."}
+      ]
+    }
+  ]
+}
