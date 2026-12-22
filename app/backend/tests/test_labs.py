@@ -253,7 +253,7 @@ class ExportTests(unittest.TestCase):
         data["addressing"][3]["interface"] = "eth1"
         files = export.containerlab_files(Lab.model_validate(data), "12345678-abcd")
         topology = files["lab.clab.yml"]
-        self.assertIn("name: adria-12345678", topology)
+        self.assertIn("name: nodo-12345678", topology)
         self.assertIn('endpoints: ["R1:Ethernet0/1", "SW1:Ethernet0/1"]', topology)
         self.assertIn("type: L2", topology)
         self.assertIn('"ip addr add 192.168.10.10/24 dev eth1"', topology)
@@ -275,10 +275,10 @@ class LiveTests(unittest.TestCase):
             live.check_host_allowed("router.empresa.com")
 
     def test_inventory_from_containerlab_inspect(self):
-        inspect = json.dumps({"adria-12345678": [
-            {"name": "clab-adria-12345678-R1", "ipv4_address": "172.20.20.2/24"},
-            {"name": "clab-adria-12345678-SW1", "ipv4_address": "172.20.20.3/24"},
-            {"name": "clab-adria-12345678-PC1", "ipv4_address": "172.20.20.4/24"},
+        inspect = json.dumps({"nodo-12345678": [
+            {"name": "clab-nodo-12345678-R1", "ipv4_address": "172.20.20.2/24"},
+            {"name": "clab-nodo-12345678-SW1", "ipv4_address": "172.20.20.3/24"},
+            {"name": "clab-nodo-12345678-PC1", "ipv4_address": "172.20.20.4/24"},
         ]})
         inventory = live.inventory_from_clab(inspect, lab(), "admin", "admin")
         self.assertEqual(set(inventory), {"R1", "SW1"})

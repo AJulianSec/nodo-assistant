@@ -5,7 +5,7 @@ Formato (documentado públicamente por el proyecto pka2xml):
       -> Twofish/EAX (clave 0x89*16, nonce 0x10*16, etiqueta de 16 bytes al final)
       -> orden inverso con XOR (n - i*n).
 
-Solo se usa para los archivos de laboratorio que genera ADRIA (interoperabilidad);
+Solo se usa para los archivos de laboratorio que genera Nodo (interoperabilidad);
 no trata los .pka de actividades evaluadas.
 """
 

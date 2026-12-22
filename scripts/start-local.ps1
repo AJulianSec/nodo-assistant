@@ -13,7 +13,7 @@ $frontendDirectory = Join-Path $projectRoot "app\frontend"
 $backendDirectory = Join-Path $projectRoot "app\backend"
 $openJarvisRoot = Join-Path $env:LOCALAPPDATA "OpenJarvis\src"
 $openJarvisFrontend = Join-Path $openJarvisRoot "frontend"
-$logDirectory = Join-Path $env:LOCALAPPDATA "ADRIA-AI\logs"
+$logDirectory = Join-Path $env:LOCALAPPDATA "Nodo\logs"
 $node = Join-Path $env:ProgramFiles "nodejs\node.exe"
 $lmStudioCli = Join-Path $env:USERPROFILE ".lmstudio\bin\lms.exe"
 $backendPython = Join-Path $backendDirectory ".venv\Scripts\python.exe"
@@ -22,9 +22,9 @@ $nextCli = Join-Path $frontendDirectory "node_modules\next\dist\bin\next"
 $viteCli = Join-Path $openJarvisFrontend "node_modules\vite\bin\vite.js"
 $startupLog = Join-Path $logDirectory "startup.log"
 
-$env:ADRIA_LLM_PROVIDER = "lmstudio"
+$env:NODO_LLM_PROVIDER = "lmstudio"
 $env:LMSTUDIO_URL = "http://127.0.0.1:1234"
-$env:ADRIA_MODEL = "qwen3.5-9b"
+$env:NODO_MODEL = "qwen3.5-9b"
 
 New-Item -ItemType Directory -Force -Path $logDirectory | Out-Null
 
@@ -152,14 +152,14 @@ try {
     }
 
     Start-LocalService `
-        -Name "ADRIA backend" `
+        -Name "Nodo backend" `
         -Uri "http://127.0.0.1:8000/api/health" `
         -FilePath $backendPython `
         -ArgumentList @("-m", "uvicorn", "main:app", "--host", "127.0.0.1", "--port", "8000") `
         -WorkingDirectory $backendDirectory
 
     Start-LocalService `
-        -Name "ADRIA frontend" `
+        -Name "Nodo frontend" `
         -Uri "http://127.0.0.1:3000/" `
         -FilePath $node `
         -ArgumentList @($nextCli, "start", "--hostname", "127.0.0.1", "--port", "3000") `

@@ -11,7 +11,7 @@ type AssistantSettings = {
 type MemoryItem = {
   id: string;
   content: string;
-  source: "user" | "adria" | string;
+  source: "user" | "nodo" | "adria" | string;
   created_at: string;
 };
 
@@ -218,7 +218,7 @@ export default function BrainPanel({ apiUrl }: { apiUrl: string }) {
           {memories.map((memory) => (
             <li key={memory.id}>
               <span>{memory.content}</span>
-              <small>{memory.source === "adria" ? "guardado por Nodo" : "añadido por ti"}</small>
+              <small>{(memory.source === "nodo" || memory.source === "adria") ? "guardado por Nodo" : "añadido por ti"}</small>
               <button
                 className="brain-delete"
                 aria-label={`Borrar recuerdo: ${memory.content}`}

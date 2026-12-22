@@ -197,7 +197,7 @@ def get_lab(lab_id: str) -> tuple[Lab, dict] | None:
 def enqueue_packet_tracer_job(lab_id: str) -> dict:
     job_id = str(uuid.uuid4())
     output_path = str(
-        llm.PROJECT_ROOT / "projects" / "packet-tracer" / f"adria-{job_id[:8]}.pkt"
+        llm.PROJECT_ROOT / "projects" / "packet-tracer" / f"nodo-{job_id[:8]}.pkt"
     )
     now = _now()
     with _db() as db:

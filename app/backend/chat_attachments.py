@@ -14,6 +14,8 @@ from pathlib import Path, PureWindowsPath
 
 from fastapi import HTTPException, UploadFile
 
+from naming import marker_pattern
+
 @dataclass
 class ChatAttachment:
     name: str
@@ -28,7 +30,7 @@ MAX_ATTACHMENT_TEXT_CHARS = 20000
 MAX_CHAT_FILE_CONTEXT_CHARS = 60000
 MAX_CHAT_HISTORY_FILE_CONTEXT_CHARS = 60000
 FILE_CONTEXT_PATTERN = re.compile(
-    r"(<!-- ADRIA_FILE_CONTEXT -->\n)(.*?)(\n<!-- /ADRIA_FILE_CONTEXT -->)",
+    rf"(<!-- {marker_pattern('FILE_CONTEXT')} -->\n)(.*?)(\n<!-- /{marker_pattern('FILE_CONTEXT')} -->)",
     re.DOTALL,
 )
 

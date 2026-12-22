@@ -38,7 +38,8 @@ const TOOL_LABELS: Record<string, string> = {
   leer_web: "Página web",
 };
 
-const TOOLS_MARKER = /^<!-- ADRIA_TOOLS (.*?) -->\n?/;
+// Marcas NODO_* (y ADRIA_* en conversaciones guardadas antes del cambio de nombre).
+const TOOLS_MARKER = /^<!-- (?:NODO|ADRIA)_TOOLS (.*?) -->\n?/;
 
 function assistantContent(content: string) {
   return content.replace(TOOLS_MARKER, "");
@@ -145,7 +146,7 @@ type ServiceCapability = {
 };
 
 type ServiceStatus = {
-  adria: { online: boolean };
+  nodo: { online: boolean };
   llm: { provider: string; online: boolean; model_count: number };
   dax: {
     installed: boolean;
@@ -175,14 +176,14 @@ const MAX_TOTAL_FILE_SIZE = 20 * 1024 * 1024;
 
 function visibleMessageContent(content: string) {
   return content.replace(
-    /\n\n<!-- ADRIA_ATTACHMENTS [\s\S]*?<!-- \/ADRIA_FILE_CONTEXT -->\s*$/,
+    /\n\n<!-- (?:NODO|ADRIA)_ATTACHMENTS [\s\S]*?<!-- \/(?:NODO|ADRIA)_FILE_CONTEXT -->\s*$/,
     "",
   );
 }
 
 function messageAttachments(message: Message) {
   if (message.attachments) return message.attachments;
-  const metadata = message.content.match(/<!-- ADRIA_ATTACHMENTS (.*?) -->/);
+  const metadata = message.content.match(/<!-- (?:NODO|ADRIA)_ATTACHMENTS (.*?) -->/);
   if (!metadata) return [];
   try {
     const parsed: unknown = JSON.parse(metadata[1]);
@@ -257,7 +258,7 @@ export default function Home() {
   const [serviceRetrying, setServiceRetrying] = useState(false);
   const [serviceLogs, setServiceLogs] = useState<ServiceLogs | null>(null);
   const [serviceLogsLoading, setServiceLogsLoading] = useState(false);
-  const [activeView, setActiveView] = useState<"adria" | "openjarvis" | "agents">("adria");
+  const [activeView, setActiveView] = useState<"nodo" | "openjarvis" | "agents">("nodo");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [openJarvisStatus, setOpenJarvisStatus] = useState<OpenJarvisStatus | null>(null);
   const [openJarvisError, setOpenJarvisError] = useState("");
@@ -1008,7 +1009,7 @@ export default function Home() {
 
   async function switchProfile(profile: Conversation["profile"]) {
     if (loading) return;
-    setActiveView("adria");
+    setActiveView("nodo");
     if (profile === activeProfile) return;
     const requestId = ++profileLoadRef.current;
     const conversationId = selectedChatsByProfile[profile]
@@ -1143,7 +1144,7 @@ export default function Home() {
           </div>
         </div>
 
-        {activeView === "adria" ? (
+        {activeView === "nodo" ? (
           <button className="new-chat" onClick={() => {
             setSidebarOpen(false);
             void newConversation();
@@ -1153,7 +1154,7 @@ export default function Home() {
         ) : (
           <button className="new-chat" onClick={() => {
             setSidebarOpen(false);
-            setActiveView("adria");
+            setActiveView("nodo");
           }}>
             <span>←</span> Volver a Nodo
           </button>
@@ -1166,7 +1167,7 @@ export default function Home() {
           <div className="sidebar-section" key={group}>
             <div className="section-label">{label}</div>
             {PROFILES.filter((profile) => profile.group === group).map((profile) => {
-              const isActive = activeView === "adria" && activeProfile === profile.id;
+              const isActive = activeView === "nodo" && activeProfile === profile.id;
               return (
                 <button
                   key={profile.id}
@@ -1217,7 +1218,7 @@ export default function Home() {
           </Link>
         </div>
 
-        {activeView === "adria" && (
+        {activeView === "nodo" && (
           <div className="sidebar-section history-section">
             <div className="section-label history-heading">
               <span>CONVERSACIONES</span>
@@ -1293,8 +1294,8 @@ export default function Home() {
               {serviceError && <p className="diagnostics-error" role="alert">{serviceError}</p>}
               <div className="diagnostic-row">
                 <span>Nodo API</span>
-                <strong className={services?.adria.online ? "status-online" : "status-offline"}>
-                  {services?.adria.online ? "En línea" : services ? "Sin conexión" : "Comprobando"}
+                <strong className={services?.nodo.online ? "status-online" : "status-offline"}>
+                  {services?.nodo.online ? "En línea" : services ? "Sin conexión" : "Comprobando"}
                 </strong>
               </div>
               <div className="diagnostic-row">
@@ -1395,7 +1396,7 @@ export default function Home() {
               <span className="privacy-dot" />
               INSTANCIA LOCAL
             </div>
-            {activeView === "adria" && (
+            {activeView === "nodo" && (
               <>
                 <label className="model-picker">
                   <span className="model-picker-label">MODELO</span>
@@ -1424,7 +1425,7 @@ export default function Home() {
           </div>
         </header>
 
-        {activeView !== "adria" ? (
+        {activeView !== "nodo" ? (
           <div className="openjarvis-screen">
             <nav className="assistant-tabs" aria-label="Secciones de OpenJarvis">
               <button

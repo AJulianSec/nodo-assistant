@@ -1,4 +1,4 @@
-﻿# Instala lo necesario para los laboratorios CCNA, pasa los tests, reinicia ADRIA
+﻿# Instala lo necesario para los laboratorios CCNA, pasa los tests, reinicia Nodo
 # con el codigo nuevo y genera un laboratorio de prueba con el modelo local.
 # Resultado completo en logs\probar-laboratorios.log
 
@@ -51,7 +51,7 @@ if (Test-Path $lms) {
     Write-Host "No se encontro lms.exe en $lms"
 }
 
-Step "6. Arrancar servicios de ADRIA"
+Step "6. Arrancar servicios de Nodo"
 & (Join-Path $PSScriptRoot "start-local.ps1") 2>&1 | Select-Object -Last 5
 try {
     Invoke-RestMethod "http://127.0.0.1:8000/api/labs/topics" -TimeoutSec 10 | Out-Null

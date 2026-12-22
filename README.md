@@ -157,4 +157,6 @@ Si encuentras una vulnerabilidad, no abras un issue público: sigue [SECURITY.md
 
 ## Licencia
 
-[MIT](LICENSE). Las variables de entorno y la carpeta de datos conservan el prefijo `ADRIA`, el nombre con el que empezó el proyecto.
+[MIT](LICENSE).
+
+> El proyecto empezó llamándose ADRIA. Las instalaciones antiguas siguen funcionando sin cambios: Nodo acepta las variables `ADRIA_*`, su base de datos `adria_ai.db` y su tarea programada ([detalles](docs/es/01-instalacion.md)).

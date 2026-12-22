@@ -1,7 +1,7 @@
 """Conexión real a los equipos del laboratorio con Netmiko.
 
 Por seguridad solo se permite conectar a direcciones privadas, de loopback
-o link-local: ADRIA nunca debe tocar equipos de producción ni de Internet.
+o link-local: Nodo nunca debe tocar equipos de producción ni de Internet.
 Las credenciales llegan en cada petición y no se guardan.
 """
 

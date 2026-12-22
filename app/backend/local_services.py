@@ -21,6 +21,8 @@ import httpx
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
+from naming import APP_DATA_DIR
+
 router = APIRouter()
 logger = logging.getLogger(__name__)
 
@@ -47,17 +49,11 @@ OPENJARVIS_HOME = Path(
 OPENJARVIS_SOURCE_DIR = OPENJARVIS_HOME / "src"
 OPENJARVIS_API_URL = "http://127.0.0.1:8001"
 OPENJARVIS_FRONTEND_URL = "http://127.0.0.1:5173"
-OPENJARVIS_LOG_PATH = (
-    Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData" / "Local"))
-    / "ADRIA-AI"
-    / "logs"
-    / "openjarvis-gui.log"
-)
-LOCAL_LOG_DIRECTORY = (
-    Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData" / "Local"))
-    / "ADRIA-AI"
-    / "logs"
-)
+OPENJARVIS_LOG_PATH = APP_DATA_DIR / "logs" / "openjarvis-gui.log"
+LOCAL_LOG_DIRECTORY = APP_DATA_DIR / "logs"
+# Tarea programada de Windows que arranca LM Studio, Nodo y DAX. "ADRIA AI Local Services"
+# es el nombre que tenía en instalaciones anteriores al cambio de nombre.
+SERVICE_TASK_NAMES = ("Nodo Local Services", "ADRIA AI Local Services")
 openjarvis_gui_process: subprocess.Popen | None = None
 
 
@@ -129,7 +125,7 @@ async def services_status():
 
     models = _normalize_model_list(llm_info) if llm_info else []
     return {
-        "adria": {"online": True},
+        "nodo": {"online": True},
         "llm": {
             "provider": _llm_provider_name(),
             "online": llm_info is not None,
@@ -167,7 +163,7 @@ async def services_logs():
     log_files = {
         "inicio": LOCAL_LOG_DIRECTORY / "startup.log",
         "llm": LOCAL_LOG_DIRECTORY / "lmstudio-error.log",
-        "adria": LOCAL_LOG_DIRECTORY / "adria-backend-error.log",
+        "nodo": LOCAL_LOG_DIRECTORY / "nodo-backend-error.log",
         "dax_api": OPENJARVIS_LOG_PATH,
         "dax_web": LOCAL_LOG_DIRECTORY / "openjarvis-frontend-error.log",
     }
@@ -189,35 +185,34 @@ async def retry_local_services():
             detail="No se encuentra el Programador de tareas de Windows.",
         )
 
-    try:
-        result = subprocess.run(
-            [
-                schtasks,
-                "/Run",
-                "/TN",
-                "ADRIA AI Local Services",
-            ],
-            capture_output=True,
-            text=True,
-            timeout=10,
-            check=False,
-        )
-    except subprocess.TimeoutExpired as error:
-        raise HTTPException(
-            status_code=504,
-            detail="Windows tardó demasiado en iniciar la tarea de servicios.",
-        ) from error
-    except OSError as error:
-        raise HTTPException(
-            status_code=503,
-            detail=f"No se pudo ejecutar la tarea de inicio: {error}",
-        ) from error
+    result = None
+    for task_name in SERVICE_TASK_NAMES:  # el nombre nuevo primero; si no existe, el de instalaciones antiguas
+        try:
+            result = subprocess.run(
+                [schtasks, "/Run", "/TN", task_name],
+                capture_output=True,
+                text=True,
+                timeout=10,
+                check=False,
+            )
+        except subprocess.TimeoutExpired as error:
+            raise HTTPException(
+                status_code=504,
+                detail="Windows tardó demasiado en iniciar la tarea de servicios.",
+            ) from error
+        except OSError as error:
+            raise HTTPException(
+                status_code=503,
+                detail=f"No se pudo ejecutar la tarea de inicio: {error}",
+            ) from error
+        if result.returncode == 0:
+            break
 
-    if result.returncode != 0:
-        detail = (result.stderr or result.stdout).strip()
+    if result is None or result.returncode != 0:
+        detail = ((result.stderr or result.stdout).strip() if result else "")
         raise HTTPException(
             status_code=503,
-            detail=detail or "No se pudo iniciar la tarea ADRIA AI Local Services.",
+            detail=detail or f"No se pudo iniciar la tarea {SERVICE_TASK_NAMES[0]}.",
         )
 
     return {"started": True, "message": "Se solicitó la comprobación e inicio de servicios."}

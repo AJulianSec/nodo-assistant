@@ -1,57 +1,57 @@
-var adriaBridgeView = null;
-var adriaSaveContext = null;
+var nodoBridgeView = null;
+var nodoSaveContext = null;
 // Equipos que creó el puente para el último laboratorio (ya guardado en su .pkt).
-var adriaLastBuilt = [];
+var nodoLastBuilt = [];
 
 // Deja el área de trabajo vacía sin diálogos de "¿guardar cambios?": quita solo lo
-// que creó ADRIA. Si hay algo más, es trabajo del usuario y no se toca.
-function adriaClearPreviousLab(workspace, network) {
-    for (var index = adriaLastBuilt.length - 1; index >= 0; index -= 1) {
-        if (network.getDevice(adriaLastBuilt[index])) {
-            workspace.removeDevice(adriaLastBuilt[index]);
+// que creó Nodo. Si hay algo más, es trabajo del usuario y no se toca.
+function nodoClearPreviousLab(workspace, network) {
+    for (var index = nodoLastBuilt.length - 1; index >= 0; index -= 1) {
+        if (network.getDevice(nodoLastBuilt[index])) {
+            workspace.removeDevice(nodoLastBuilt[index]);
         }
     }
-    adriaLastBuilt = [];
+    nodoLastBuilt = [];
     if (network.getDeviceCount() !== 0) {
-        throw new Error("El archivo abierto en Packet Tracer tiene equipos que no creó ADRIA. " +
-            "Abre un archivo nuevo (Archivo > Nuevo) y ADRIA seguirá solo con los siguientes laboratorios.");
+        throw new Error("El archivo abierto en Packet Tracer tiene equipos que no creó Nodo. " +
+            "Abre un archivo nuevo (Archivo > Nuevo) y Nodo seguirá solo con los siguientes laboratorios.");
     }
 }
 
-function adriaReport(webViewId, result) {
+function nodoReport(webViewId, result) {
     try {
         var view = webViewManager.getWebView(webViewId);
         if (!view) {
-            dprint("ADRIA_BRIDGE_ERROR=Packet Tracer web view is no longer available.");
+            dprint("NODO_BRIDGE_ERROR=Packet Tracer web view is no longer available.");
             return;
         }
         view.evaluateJavaScriptAsync(
-            "window.adriaJobComplete(" + JSON.stringify(result) + ");"
+            "window.nodoJobComplete(" + JSON.stringify(result) + ");"
         );
     } catch (error) {
-        dprint("ADRIA_BRIDGE_CALLBACK_ERROR=" + String(error));
+        dprint("NODO_BRIDGE_CALLBACK_ERROR=" + String(error));
     }
 }
 
-function adriaSaveDone(src, args) {
-    if (!adriaSaveContext) {
+function nodoSaveDone(src, args) {
+    if (!nodoSaveContext) {
         return;
     }
-    var context = adriaSaveContext;
-    adriaSaveContext = null;
-    var notes = adriaRejected.length ?
-        "Creado. Packet Tracer no aceptó " + adriaRejected.length + " línea(s): " +
-        adriaRejected.slice(0, 15).join(" | ") : "";
-    adriaReport(context.webViewId, {
+    var context = nodoSaveContext;
+    nodoSaveContext = null;
+    var notes = nodoRejected.length ?
+        "Creado. Packet Tracer no aceptó " + nodoRejected.length + " línea(s): " +
+        nodoRejected.slice(0, 15).join(" | ") : "";
+    nodoReport(context.webViewId, {
         id: context.job.id,
         status: args.success ? "succeeded" : "failed",
         error: args.success ? notes : "Packet Tracer notificó un error al guardar el archivo."
     });
-    dprint("ADRIA_BRIDGE_SAVE=" + (args.success ? "ok" : "failed") +
+    dprint("NODO_BRIDGE_SAVE=" + (args.success ? "ok" : "failed") +
         " path=" + context.job.output_path);
 }
 
-function adriaCanonicalInterface(name) {
+function nodoCanonicalInterface(name) {
     return String(name)
         .replace(/^gi(?=\d)/i, "GigabitEthernet")
         .replace(/^fa(?=\d)/i, "FastEthernet")
@@ -59,7 +59,7 @@ function adriaCanonicalInterface(name) {
         .replace(/^se(?=\d)/i, "Serial");
 }
 
-function adriaAvailableModel(deviceFactory, type, requested, role) {
+function nodoAvailableModel(deviceFactory, type, requested, role) {
     var aliases = [String(requested || "").replace(/^ISR/i, "")];
     if (role === "router") {
         aliases.push("4331", "2911");
@@ -92,7 +92,7 @@ function adriaAvailableModel(deviceFactory, type, requested, role) {
         role + " (" + (requested || "sin modelo") + ").");
 }
 
-function adriaDeviceType(role) {
+function nodoDeviceType(role) {
     var types = {
         router: 0,
         switch: 1,
@@ -106,18 +106,18 @@ function adriaDeviceType(role) {
     return types[role];
 }
 
-function adriaFindPort(device, requestedName) {
-    var wanted = adriaCanonicalInterface(requestedName).toLowerCase();
+function nodoFindPort(device, requestedName) {
+    var wanted = nodoCanonicalInterface(requestedName).toLowerCase();
     var ports = device.getPorts();
     for (var index = 0; index < ports.length; index += 1) {
-        if (adriaCanonicalInterface(ports[index]).toLowerCase() === wanted) {
+        if (nodoCanonicalInterface(ports[index]).toLowerCase() === wanted) {
             return ports[index];
         }
     }
     return null;
 }
 
-function adriaCheckCommand(device, command, mode) {
+function nodoCheckCommand(device, command, mode) {
     var result = device.enterCommand(command, mode || "");
     if (!result || result[0] !== 0) {
         throw new Error("Packet Tracer rechazó el comando \"" + command +
@@ -127,17 +127,17 @@ function adriaCheckCommand(device, command, mode) {
 
 // Comandos que Packet Tracer no acepta: se anotan y se sigue con el resto, para que un
 // laboratorio de 100 equipos no se pierda por una línea.
-var adriaRejected = [];
+var nodoRejected = [];
 
-function adriaTryCommand(device, command, mode) {
+function nodoTryCommand(device, command, mode) {
     try {
-        adriaCheckCommand(device, command, mode);
+        nodoCheckCommand(device, command, mode);
     } catch (error) {
-        adriaRejected.push(device.getName() + ": " + command);
+        nodoRejected.push(device.getName() + ": " + command);
     }
 }
 
-function adriaCall(target, names, args) {
+function nodoCall(target, names, args) {
     for (var index = 0; index < names.length; index += 1) {
         if (target && typeof target[names[index]] === "function") {
             target[names[index]].apply(target, args);
@@ -147,7 +147,7 @@ function adriaCall(target, names, args) {
     return false;
 }
 
-function adriaPrefixMask(prefix) {
+function nodoPrefixMask(prefix) {
     var bits = parseInt(prefix, 10);
     var parts = [];
     for (var octet = 0; octet < 4; octet += 1) {
@@ -158,7 +158,7 @@ function adriaPrefixMask(prefix) {
 }
 
 // IP y puerta de enlace de PCs y servidores (la API varía entre versiones: se prueba lo disponible).
-function adriaConfigureHosts(lab, devices, roles) {
+function nodoConfigureHosts(lab, devices, roles) {
     var entries = lab.addressing || [];
     for (var index = 0; index < entries.length; index += 1) {
         var entry = entries[index];
@@ -168,17 +168,17 @@ function adriaConfigureHosts(lab, devices, roles) {
         var device = devices[entry.device];
         var parts = String(entry.ipv4).split("/");
         var port = device && typeof device.getPort === "function" ?
-            device.getPort(adriaCanonicalInterface(entry.interface || "FastEthernet0")) : null;
-        var ipDone = adriaCall(port, ["setIpSubnetMask"], [parts[0], adriaPrefixMask(parts[1] || "24")]);
-        var gwDone = !entry.gateway || adriaCall(device, ["setDefaultGateway", "setGateway"], [entry.gateway]) ||
-            adriaCall(port, ["setDefaultGateway", "setGateway"], [entry.gateway]);
+            device.getPort(nodoCanonicalInterface(entry.interface || "FastEthernet0")) : null;
+        var ipDone = nodoCall(port, ["setIpSubnetMask"], [parts[0], nodoPrefixMask(parts[1] || "24")]);
+        var gwDone = !entry.gateway || nodoCall(device, ["setDefaultGateway", "setGateway"], [entry.gateway]) ||
+            nodoCall(port, ["setDefaultGateway", "setGateway"], [entry.gateway]);
         if (!ipDone || !gwDone) {
-            adriaRejected.push(entry.device + ": IP " + entry.ipv4 + " (configúrala en Desktop > IP Configuration)");
+            nodoRejected.push(entry.device + ": IP " + entry.ipv4 + " (configúrala en Desktop > IP Configuration)");
         }
     }
 }
 
-function adriaApplyInitialConfigs(lab, devices) {
+function nodoApplyInitialConfigs(lab, devices) {
     var configs = lab.initial_configs || [];
     for (var configIndex = 0; configIndex < configs.length; configIndex += 1) {
         var config = configs[configIndex];
@@ -191,20 +191,20 @@ function adriaApplyInitialConfigs(lab, devices) {
             throw new Error("El equipo " + config.device +
                 " no admite configuración IOS desde el módulo.");
         }
-        adriaCheckCommand(device, "enable", "user");
-        adriaCheckCommand(device, "configure terminal", "enable");
+        nodoCheckCommand(device, "enable", "user");
+        nodoCheckCommand(device, "configure terminal", "enable");
         var lines = String(config.config || "").split(/\r?\n/);
         for (var lineIndex = 0; lineIndex < lines.length; lineIndex += 1) {
             var line = lines[lineIndex].trim();
             if (line) {
-                adriaTryCommand(device, line, "");
+                nodoTryCommand(device, line, "");
             }
         }
-        adriaTryCommand(device, "end", "");
+        nodoTryCommand(device, "end", "");
     }
 }
 
-function adriaRollback(workspace, createdNames) {
+function nodoRollback(workspace, createdNames) {
     for (var index = createdNames.length - 1; index >= 0; index -= 1) {
         workspace.removeDevice(createdNames[index]);
     }
@@ -230,7 +230,7 @@ function buildLab(jobJson, webViewId) {
         }
         workspace = appWindow.getActiveWorkspace().getLogicalWorkspace();
         var network = ipc.network();
-        adriaClearPreviousLab(workspace, network);
+        nodoClearPreviousLab(workspace, network);
         var deviceFactory = ipc.hardwareFactory().devices();
         var planned = {};
 
@@ -242,10 +242,10 @@ function buildLab(jobJson, webViewId) {
             }
             planned[spec.name] = {
                 spec: spec,
-                type: adriaDeviceType(spec.role),
-                model: adriaAvailableModel(
+                type: nodoDeviceType(spec.role),
+                model: nodoAvailableModel(
                     deviceFactory,
-                    adriaDeviceType(spec.role),
+                    nodoDeviceType(spec.role),
                     spec.model,
                     spec.role
                 )
@@ -254,7 +254,7 @@ function buildLab(jobJson, webViewId) {
 
         var startX = 120;
         var positions = job.positions || {};
-        adriaRejected = [];
+        nodoRejected = [];
         for (var addIndex = 0; addIndex < lab.devices.length; addIndex += 1) {
             var item = planned[lab.devices[addIndex].name];
             var placed = positions[item.spec.name];
@@ -286,8 +286,8 @@ function buildLab(jobJson, webViewId) {
             if (!left || !right) {
                 throw new Error("Un enlace hace referencia a un equipo inexistente.");
             }
-            var leftPort = adriaFindPort(left.device, link.a_if);
-            var rightPort = adriaFindPort(right.device, link.b_if);
+            var leftPort = nodoFindPort(left.device, link.a_if);
+            var rightPort = nodoFindPort(right.device, link.b_if);
             if (!leftPort || !rightPort) {
                 throw new Error("La interfaz del enlace " + link.a + ":" + link.a_if +
                     " — " + link.b + ":" + link.b_if +
@@ -311,21 +311,21 @@ function buildLab(jobJson, webViewId) {
             devices[name] = planned[name].device;
             roles[name] = lab.devices[mapIndex].role;
         }
-        adriaApplyInitialConfigs(lab, devices);
-        adriaConfigureHosts(lab, devices, roles);
+        nodoApplyInitialConfigs(lab, devices);
+        nodoConfigureHosts(lab, devices, roles);
 
-        adriaLastBuilt = createdNames.slice();
-        adriaSaveContext = {job: job, webViewId: webViewId};
-        appWindow.registerEvent("fileSaveDone", null, adriaSaveDone);
+        nodoLastBuilt = createdNames.slice();
+        nodoSaveContext = {job: job, webViewId: webViewId};
+        appWindow.registerEvent("fileSaveDone", null, nodoSaveDone);
         appWindow.fileSaveAsAsync(job.output_path);
-        dprint("ADRIA_BRIDGE_SAVE_STARTED path=" + job.output_path);
+        dprint("NODO_BRIDGE_SAVE_STARTED path=" + job.output_path);
     } catch (error) {
         if (workspace && createdNames.length) {
-            adriaRollback(workspace, createdNames);
+            nodoRollback(workspace, createdNames);
         }
-        dprint("ADRIA_BRIDGE_ERROR=" + String(error));
+        dprint("NODO_BRIDGE_ERROR=" + String(error));
         if (job && job.id) {
-            adriaReport(webViewId, {
+            nodoReport(webViewId, {
                 id: job.id,
                 status: "failed",
                 error: String(error)
@@ -336,7 +336,7 @@ function buildLab(jobJson, webViewId) {
 
 // Corrección en directo: ejecuta los "show" del laboratorio en los equipos del archivo abierto
 // (por la línea IPC del equipo, sin tocar la consola del alumno) y devuelve lo que imprimen.
-function adriaShow(device, command) {
+function nodoShow(device, command) {
     var result = device.enterCommand(command, "enable");
     if (!result) {
         throw new Error("sin respuesta");
@@ -372,7 +372,7 @@ function runChecks(checkJson, webViewId) {
                     try { device.enterCommand("terminal length 0", "enable"); } catch (ignored) { /* opcional */ }
                     prepared[item.device] = true;
                 }
-                outputs[item.key] = adriaShow(device, item.command);
+                outputs[item.key] = nodoShow(device, item.command);
             } catch (error) {
                 errors[item.device] = String(error && error.message ? error.message : error);
             }
@@ -383,28 +383,28 @@ function runChecks(checkJson, webViewId) {
     try {
         var view = webViewManager.getWebView(webViewId);
         if (view && check) {
-            view.evaluateJavaScriptAsync("window.adriaChecksComplete(" +
+            view.evaluateJavaScriptAsync("window.nodoChecksComplete(" +
                 JSON.stringify({id: check.id, outputs: outputs, errors: errors}) + ");");
         }
     } catch (callbackError) {
-        dprint("ADRIA_BRIDGE_CHECK_CALLBACK_ERROR=" + String(callbackError));
+        dprint("NODO_BRIDGE_CHECK_CALLBACK_ERROR=" + String(callbackError));
     }
 }
 
 function main() {
     try {
-        adriaBridgeView = webViewManager.createWebView(
-            "ADRIA — Generador Packet Tracer",
+        nodoBridgeView = webViewManager.createWebView(
+            "Nodo — Generador Packet Tracer",
             "http://127.0.0.1:8000/api/labs/packet-tracer/bridge",
             520,
             220
         );
-        if (!adriaBridgeView) {
-            throw new Error("Packet Tracer no pudo abrir el puente web de ADRIA.");
+        if (!nodoBridgeView) {
+            throw new Error("Packet Tracer no pudo abrir el puente web de Nodo.");
         }
-        adriaBridgeView.show();
-        dprint("ADRIA_BRIDGE_READY");
+        nodoBridgeView.show();
+        dprint("NODO_BRIDGE_READY");
     } catch (error) {
-        dprint("ADRIA_BRIDGE_START_ERROR=" + String(error));
+        dprint("NODO_BRIDGE_START_ERROR=" + String(error));
     }
 }

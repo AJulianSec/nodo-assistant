@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-title ADRIA - Encender modelo local
+title Nodo - Encender modelo local
 rem Uso: doble clic (muestra el resultado) o "encender-modelo.bat /auto" (arranque de Windows, sin ventana ni pausa).
 set LMS=%USERPROFILE%\.lmstudio\bin\lms.exe
 set AUTO=0
@@ -47,5 +47,5 @@ if errorlevel 1 (
   echo qwen3.5-9b ya estaba cargado.
 )
 "%LMS%" ps
-echo Listo: ADRIA ya puede usar la IA local.
+echo Listo: Nodo ya puede usar la IA local.
 exit /b 0

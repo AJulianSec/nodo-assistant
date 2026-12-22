@@ -1119,7 +1119,7 @@ button, input, textarea, select { font-family: inherit; }
 }
 .brain-delete:hover { color: #f2a7a7; background: rgba(242, 120, 120, 0.1); }
 
-/* ── Modos de ADRIA (Tutor, Casos reales, Entrevistas, Analizar logs) ── */
+/* ── Modos de Nodo (Tutor, Casos reales, Entrevistas, Analizar logs) ── */
 .mode-icon { color: var(--mode-accent, var(--accent)); }
 .workspace-item.active[style*="--mode-accent"] {
   background: color-mix(in srgb, var(--mode-accent) 9%, transparent);

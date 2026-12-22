@@ -103,14 +103,14 @@ Debe terminar con `140 passed`. Los tests no necesitan el modelo: simulan sus re
 
 | Qué | Dónde |
 |---|---|
-| Conversaciones, memoria, documentos y laboratorios | `database/adria_ai.db` (SQLite) |
+| Conversaciones, memoria, documentos y laboratorios | `database/nodo.db` (SQLite) |
 | Archivos para la base de conocimiento | `shared/knowledge/` |
 | Archivos `.pkt` generados | `projects/packet-tracer/` |
-| Registros de arranque | `%LOCALAPPDATA%\ADRIA-AI\logs\` |
+| Registros de arranque | `%LOCALAPPDATA%\Nodo\logs\` |
 
 Ninguna de estas carpetas se sube a GitHub (están en `.gitignore`).
 
-> Algunos nombres internos (la base `adria_ai.db`, las variables `ADRIA_*`, la carpeta de registros) conservan el nombre antiguo del proyecto para no romper instalaciones existentes.
+> **¿Vienes de una versión anterior?** El proyecto se llamó ADRIA. Nodo sigue usando tu base `database/adria_ai.db` si es la única que existe, acepta las variables antiguas `ADRIA_*` (las nuevas `NODO_*` tienen prioridad) y lee las conversaciones guardadas con el formato antiguo. No tienes que migrar nada.
 
 ---
 

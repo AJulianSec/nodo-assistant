@@ -1,4 +1,4 @@
-"""Protecciones contra DNS rebinding y CSRF para la API local de ADRIA.
+"""Protecciones contra DNS rebinding y CSRF para la API local de Nodo.
 
 Escuchar solo en 127.0.0.1 no basta: el navegador está en este PC y cualquier
 web que visites puede intentar hablar con 127.0.0.1:8000.
@@ -12,8 +12,8 @@ web que visites puede intentar hablar con 127.0.0.1:8000.
   POST/PUT/PATCH/DELETE, así que se rechaza cualquier Origin ajeno.
 
 Los scripts (PowerShell, curl, tests) no envían Origin y siguen funcionando.
-Se puede ampliar la lista con las variables de entorno ADRIA_ALLOWED_HOSTS y
-ADRIA_ALLOWED_ORIGINS (separadas por comas).
+Se puede ampliar la lista con las variables de entorno NODO_ALLOWED_HOSTS y
+NODO_ALLOWED_ORIGINS (separadas por comas; las antiguas ADRIA_* siguen valiendo).
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ import os
 from starlette.responses import JSONResponse
 from starlette.types import ASGIApp, Receive, Scope, Send
 
-logger = logging.getLogger("adria.security")
+logger = logging.getLogger("nodo.security")
 
 DEFAULT_ALLOWED_HOSTS = ["127.0.0.1", "localhost", "[::1]"]
 DEFAULT_ALLOWED_ORIGINS = [
@@ -37,16 +37,18 @@ UNSAFE_METHODS = {"POST", "PUT", "PATCH", "DELETE"}
 
 
 def _from_env(name: str, defaults: list[str]) -> list[str]:
-    extra = [item.strip() for item in os.environ.get(name, "").split(",") if item.strip()]
+    # NODO_<name> y, por compatibilidad, ADRIA_<name>: se suman las dos listas.
+    raw = ",".join(os.environ.get(f"{prefix}_{name}", "") for prefix in ("NODO", "ADRIA"))
+    extra = [item.strip() for item in raw.split(",") if item.strip()]
     return defaults + extra
 
 
 def allowed_hosts() -> list[str]:
-    return _from_env("ADRIA_ALLOWED_HOSTS", DEFAULT_ALLOWED_HOSTS)
+    return _from_env("ALLOWED_HOSTS", DEFAULT_ALLOWED_HOSTS)
 
 
 def allowed_origins() -> list[str]:
-    return _from_env("ADRIA_ALLOWED_ORIGINS", DEFAULT_ALLOWED_ORIGINS)
+    return _from_env("ALLOWED_ORIGINS", DEFAULT_ALLOWED_ORIGINS)
 
 
 class OriginCheckMiddleware:

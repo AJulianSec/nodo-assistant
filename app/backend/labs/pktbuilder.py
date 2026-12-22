@@ -8,12 +8,13 @@ cables. El resultado se cifra con pktcodec y se escribe en disco.
 
 import copy
 import ipaddress
-import os
 import random
 import re
 import uuid
 import xml.etree.ElementTree as ET
 from pathlib import Path
+
+from naming import env
 
 from . import interfaces, layout, pktcodec
 from .models import Device, Lab
@@ -25,13 +26,13 @@ PT_DIR = PROJECT_ROOT / "projects" / "packet-tracer"
 
 def default_template() -> Path:
     """plantilla.pkt; mientras no exista, el primer .pkt de prueba guardado por Packet Tracer."""
-    configured = os.environ.get("ADRIA_PKT_TEMPLATE")
+    configured = env("PKT_TEMPLATE")
     if configured:
         return Path(configured)
     preferred = PT_DIR / "plantilla.pkt"
     if preferred.is_file():
         return preferred
-    smoke = sorted(PT_DIR.glob("adria-smoke-*.pkt"))
+    smoke = sorted([*PT_DIR.glob("nodo-smoke-*.pkt"), *PT_DIR.glob("adria-smoke-*.pkt")])
     return smoke[0] if smoke else preferred
 
 # Modelos aceptados por rol, en orden de preferencia, tal como los nombra Packet Tracer.
@@ -45,7 +46,7 @@ ROLE_MODELS = {
 INFRASTRUCTURE = {"router", "switch", "l3switch"}
 
 # Un equipo de cada modelo: es lo que el puente guarda en plantilla.pkt para que,
-# a partir de ahí, ADRIA cree cualquier laboratorio sin abrir Packet Tracer.
+# a partir de ahí, Nodo cree cualquier laboratorio sin abrir Packet Tracer.
 TEMPLATE_DEVICES = [
     Device(name="T-ISR4331", role="router", model="ISR4331"),
     Device(name="T-2911", role="router", model="2911"),

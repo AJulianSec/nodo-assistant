@@ -1,7 +1,7 @@
 """Llamada al modelo local pidiendo una respuesta JSON con esquema fijo.
 
-Usa el mismo proveedor y el mismo modelo que el chat de ADRIA (variables de
-entorno ADRIA_LLM_PROVIDER, LMSTUDIO_URL, OLLAMA_URL y la tabla app_settings).
+Usa el mismo proveedor y el mismo modelo que el chat de Nodo (variables de
+entorno NODO_LLM_PROVIDER (o la antigua ADRIA_LLM_PROVIDER), LMSTUDIO_URL, OLLAMA_URL y la tabla app_settings).
 """
 
 import copy
@@ -15,14 +15,16 @@ from pathlib import Path
 
 import httpx
 
+from naming import database_file, env
+
 logger = logging.getLogger("uvicorn.error")
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
-DATABASE_PATH = PROJECT_ROOT / "database" / "adria_ai.db"
+DATABASE_PATH = database_file(PROJECT_ROOT / "database")
 
-MAX_TOKENS = int(os.environ.get("ADRIA_LABS_MAX_TOKENS", "12000"))
-TIMEOUT_SECONDS = float(os.environ.get("ADRIA_LABS_TIMEOUT", "900"))
-LAB_TEMPERATURE = float(os.environ.get("ADRIA_LABS_TEMPERATURE", "0.4"))
+MAX_TOKENS = int(env("LABS_MAX_TOKENS", "12000"))
+TIMEOUT_SECONDS = float(env("LABS_TIMEOUT", "900"))
+LAB_TEMPERATURE = float(env("LABS_TEMPERATURE", "0.4"))
 
 
 class LLMError(RuntimeError):
@@ -30,11 +32,11 @@ class LLMError(RuntimeError):
 
 
 def _provider() -> str:
-    return os.environ.get("ADRIA_LLM_PROVIDER", "lmstudio").strip().lower()
+    return (env("LLM_PROVIDER", "lmstudio") or "lmstudio").strip().lower()
 
 
 def _model_name() -> str:
-    default = os.environ.get("ADRIA_MODEL", "qwen3.5-9b")
+    default = env("MODEL", "qwen3.5-9b")
     try:
         with sqlite3.connect(DATABASE_PATH) as db:
             row = db.execute("SELECT value FROM app_settings WHERE key = 'model'").fetchone()
@@ -82,7 +84,7 @@ async def model_status() -> dict:
     try:
         async with httpx.AsyncClient(timeout=httpx.Timeout(3.0)) as client:
             if provider == "lmstudio":
-                url = os.environ.get("LMSTUDIO_URL", os.environ.get("ADRIA_LLM_URL", "http://localhost:1234"))
+                url = os.environ.get("LMSTUDIO_URL", env("LLM_URL", "http://localhost:1234"))
                 response = await client.get(f"{url}/v1/models")
                 response.raise_for_status()
                 names = [item.get("id", "") for item in response.json().get("data", [])]
@@ -111,7 +113,7 @@ async def complete_json(messages: list[dict], schema: dict) -> dict:
     try:
         async with httpx.AsyncClient(timeout=timeout) as client:
             if provider == "lmstudio":
-                url = os.environ.get("LMSTUDIO_URL", os.environ.get("ADRIA_LLM_URL", "http://localhost:1234"))
+                url = os.environ.get("LMSTUDIO_URL", env("LLM_URL", "http://localhost:1234"))
                 payload = {
                     "model": model,
                     "messages": messages,

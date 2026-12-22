@@ -2,16 +2,17 @@
 
 import io
 import json
-import os
 import zipfile
 
 from . import interfaces, layout
 from .models import Lab, PLATFORM_LABELS
+from naming import env
+
 from .validator import clean_config
 
-IOL_IMAGE = os.environ.get("ADRIA_IOL_IMAGE", "vrnetlab/cisco_iol:17.12.01")
-IOL_L2_IMAGE = os.environ.get("ADRIA_IOL_L2_IMAGE", "vrnetlab/cisco_iol:L2-17.12.01")
-LINUX_IMAGE = os.environ.get("ADRIA_LINUX_IMAGE", "ghcr.io/hellt/network-multitool")
+IOL_IMAGE = env("IOL_IMAGE", "vrnetlab/cisco_iol:17.12.01")
+IOL_L2_IMAGE = env("IOL_L2_IMAGE", "vrnetlab/cisco_iol:L2-17.12.01")
+LINUX_IMAGE = env("LINUX_IMAGE", "ghcr.io/hellt/network-multitool")
 
 
 def _q(value: str) -> str:
@@ -39,7 +40,7 @@ def _endpoint(lab: Lab, device: str, port: str, host_map: dict) -> str:
 
 
 def containerlab_files(lab: Lab, lab_id: str) -> dict[str, str]:
-    name = f"adria-{lab_id[:8]}"
+    name = f"nodo-{lab_id[:8]}"
     host_map = _host_interface_map(lab)
     initial = {c.device: c.config for c in lab.initial_configs}
     files: dict[str, str] = {}
@@ -99,7 +100,7 @@ def containerlab_files(lab: Lab, lab_id: str) -> dict[str, str]:
 
 def containerlab_zip(lab: Lab, lab_id: str) -> bytes:
     buffer = io.BytesIO()
-    folder = f"adria-{lab_id[:8]}"
+    folder = f"nodo-{lab_id[:8]}"
     with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
         for path, content in containerlab_files(lab, lab_id).items():
             archive.writestr(f"{folder}/{path}", content)
@@ -238,7 +239,7 @@ def packet_tracer_files(lab: Lab) -> dict[str, str]:
 
 def packet_tracer_zip(lab: Lab, lab_id: str) -> bytes:
     buffer = io.BytesIO()
-    folder = f"adria-packet-tracer-{lab_id[:8]}"
+    folder = f"nodo-packet-tracer-{lab_id[:8]}"
     with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
         for path, content in packet_tracer_files(lab).items():
             archive.writestr(f"{folder}/{path}", content)

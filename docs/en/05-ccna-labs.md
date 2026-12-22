@@ -67,13 +67,13 @@ Under **Ajustes opcionales** (*Optional settings*) you can ask for the network t
 Nodo uses Packet Tracer 9.0's official **Script Modules** API:
 
 1. With Nodo running, open Packet Tracer → **Extensions → Scripting → Configure PT Script Modules**.
-2. Create a module and paste the contents of [`projects/packet-tracer/adria-pt-bridge.js`](../../projects/packet-tracer/adria-pt-bridge.js) into **Script Engine**.
+2. Create a module and paste the contents of [`projects/packet-tracer/nodo-pt-bridge.js`](../../projects/packet-tracer/nodo-pt-bridge.js) into **Script Engine**.
 3. Enable the **Application, IPC, File Operations, Get Network Info** and **Change Network Info** permissions and tick **On Startup** (or press **Launch**).
-4. Keep the **«ADRIA — Generador Packet Tracer»** module open (that is its internal name). It should say it is connected and waiting.
-5. Generate a lab: the module picks it up, builds the topology, applies the initial configurations and saves `projects/packet-tracer/adria-<id>.pkt`. Nodo checks the file exists before marking it done.
+4. Keep the **«Nodo — Generador Packet Tracer»** module open (if you pasted it before the rename it is called «ADRIA — Generador Packet Tracer» and still works). It should say it is connected and waiting.
+5. Generate a lab: the module picks it up, builds the topology, applies the initial configurations and saves `projects/packet-tracer/nodo-<id>.pkt`. Nodo checks the file exists before marking it done.
 
 > The bridge only accepts connections from your own PC (*loopback*). It never deletes devices you already have open, and every lab uses a new file so nothing is overwritten.
-> After updating Nodo, **paste** `adria-pt-bridge.js` into the module **again**: Packet Tracer keeps its own copy.
+> After updating Nodo, **paste** `nodo-pt-bridge.js` into the module **again**: Packet Tracer keeps its own copy.
 
 ## Containerlab or CML (real IOS devices)
 
@@ -91,10 +91,12 @@ If you have Linux or **WSL2 with Docker**, Containerlab and the **Cisco IOL** im
 
 | Environment variable | Default | What for |
 |---|---|---|
-| `ADRIA_LABS_MAX_TOKENS` | 12000 | Maximum tokens in the model's answer |
-| `ADRIA_LABS_TIMEOUT` | 900 | Seconds to wait for the model |
-| `ADRIA_LABS_TEMPERATURE` | 0.4 | Model creativity when generating |
-| `ADRIA_IOL_IMAGE` / `ADRIA_IOL_L2_IMAGE` | `vrnetlab/cisco_iol:17.12.01` / `…:L2-17.12.01` | Containerlab images |
+| `NODO_LABS_MAX_TOKENS` | 12000 | Maximum tokens in the model's answer |
+| `NODO_LABS_TIMEOUT` | 900 | Seconds to wait for the model |
+| `NODO_LABS_TEMPERATURE` | 0.4 | Model creativity when generating |
+| `NODO_IOL_IMAGE` / `NODO_IOL_L2_IMAGE` | `vrnetlab/cisco_iol:17.12.01` / `…:L2-17.12.01` | Containerlab images |
+
+The old variables with the `ADRIA_` prefix (from before the rename) still work; if both are set, the `NODO_` one wins.
 
 ---
 

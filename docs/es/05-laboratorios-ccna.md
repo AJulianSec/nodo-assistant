@@ -67,13 +67,13 @@ En **Ajustes opcionales** puedes pedir que la red **venga con averías**: una VL
 Nodo usa la API oficial de **Script Modules** de Packet Tracer 9.0:
 
 1. Con Nodo arrancado, abre Packet Tracer → **Extensions → Scripting → Configure PT Script Modules**.
-2. Crea un módulo y pega en **Script Engine** el contenido de [`projects/packet-tracer/adria-pt-bridge.js`](../../projects/packet-tracer/adria-pt-bridge.js).
+2. Crea un módulo y pega en **Script Engine** el contenido de [`projects/packet-tracer/nodo-pt-bridge.js`](../../projects/packet-tracer/nodo-pt-bridge.js).
 3. Activa los permisos **Application, IPC, File Operations, Get Network Info** y **Change Network Info**, y marca **On Startup** (o pulsa **Launch**).
-4. Deja abierto el módulo **«ADRIA — Generador Packet Tracer»** (es su nombre interno). Debe decir que está conectado y esperando.
-5. Genera un laboratorio: el módulo lo recoge, crea la topología, aplica las configuraciones iniciales y guarda `projects/packet-tracer/adria-<id>.pkt`. Nodo comprueba que el archivo existe antes de darlo por hecho.
+4. Deja abierto el módulo **«Nodo — Generador Packet Tracer»** (si lo pegaste antes del cambio de nombre se llamará «ADRIA — Generador Packet Tracer» y sigue funcionando). Debe decir que está conectado y esperando.
+5. Genera un laboratorio: el módulo lo recoge, crea la topología, aplica las configuraciones iniciales y guarda `projects/packet-tracer/nodo-<id>.pkt`. Nodo comprueba que el archivo existe antes de darlo por hecho.
 
 > El puente solo acepta conexiones desde tu propio PC (*loopback*). No borra equipos que ya tengas abiertos, y cada laboratorio usa un archivo nuevo para no sobrescribir nada.
-> Si actualizas Nodo, **vuelve a pegar** `adria-pt-bridge.js` en el módulo: Packet Tracer guarda su propia copia.
+> Si actualizas Nodo, **vuelve a pegar** `nodo-pt-bridge.js` en el módulo: Packet Tracer guarda su propia copia.
 
 ## Containerlab o CML (equipos IOS reales)
 
@@ -91,10 +91,12 @@ Si tienes Linux o **WSL2 con Docker**, Containerlab y las imágenes **Cisco IOL*
 
 | Variable de entorno | Por defecto | Para qué |
 |---|---|---|
-| `ADRIA_LABS_MAX_TOKENS` | 12000 | Tokens máximos de la respuesta del modelo |
-| `ADRIA_LABS_TIMEOUT` | 900 | Segundos de espera al modelo |
-| `ADRIA_LABS_TEMPERATURE` | 0.4 | Creatividad del modelo al generar |
-| `ADRIA_IOL_IMAGE` / `ADRIA_IOL_L2_IMAGE` | `vrnetlab/cisco_iol:17.12.01` / `…:L2-17.12.01` | Imágenes de Containerlab |
+| `NODO_LABS_MAX_TOKENS` | 12000 | Tokens máximos de la respuesta del modelo |
+| `NODO_LABS_TIMEOUT` | 900 | Segundos de espera al modelo |
+| `NODO_LABS_TEMPERATURE` | 0.4 | Creatividad del modelo al generar |
+| `NODO_IOL_IMAGE` / `NODO_IOL_L2_IMAGE` | `vrnetlab/cisco_iol:17.12.01` / `…:L2-17.12.01` | Imágenes de Containerlab |
+
+Las variables antiguas con prefijo `ADRIA_` (de antes del cambio de nombre) siguen funcionando; si están las dos, manda la `NODO_`.
 
 ---
 

@@ -1,16 +1,16 @@
-# Audita las dependencias de ADRIA en busca de vulnerabilidades conocidas (CVE).
+# Audita las dependencias de Nodo en busca de vulnerabilidades conocidas (CVE).
 # Uso: powershell -ExecutionPolicy Bypass -File scripts\auditar-dependencias.ps1
 #
 # - Python: pip-audit consulta la base de datos de PyPI/OSV con los paquetes del venv del backend.
 # - Frontend: npm audit consulta el registro de npm (solo dependencias de produccion).
 # Envia nombres y versiones de paquetes a esos servicios; nada de tus datos.
-# Riesgo: ninguno, solo lee. pip-audit se instala en un venv aparte, no en el de ADRIA.
+# Riesgo: ninguno, solo lee. pip-audit se instala en un venv aparte, no en el de Nodo.
 
 $ErrorActionPreference = "Stop"
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $backend = Join-Path $projectRoot "app\backend"
 $frontend = Join-Path $projectRoot "app\frontend"
-$auditVenv = Join-Path $env:LOCALAPPDATA "ADRIA-AI\audit-venv"
+$auditVenv = Join-Path $env:LOCALAPPDATA "Nodo\audit-venv"
 $auditPython = Join-Path $auditVenv "Scripts\python.exe"
 
 if (-not (Test-Path $auditPython)) {

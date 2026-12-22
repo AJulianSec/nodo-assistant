@@ -240,7 +240,7 @@ class ToolLoopTests(DatabaseTestCase):
             stored = db.execute(
                 "SELECT content FROM messages WHERE role = 'assistant'"
             ).fetchone()["content"]
-        self.assertTrue(stored.startswith("<!-- ADRIA_TOOLS "))
+        self.assertTrue(stored.startswith("<!-- NODO_TOOLS "))
         self.assertTrue(stored.endswith("Tiene 30 hosts útiles."))
 
         # El marcador no vuelve al modelo en el siguiente turno.
@@ -259,7 +259,7 @@ class ToolLoopTests(DatabaseTestCase):
             ))
             await self._events(response)
         assistant_history = [m for m in requests[0]["messages"] if m["role"] == "assistant"]
-        self.assertFalse(any("ADRIA_TOOLS" in str(m["content"]) for m in assistant_history))
+        self.assertFalse(any("_TOOLS -->" in str(m["content"]) for m in assistant_history))
 
     async def test_retries_without_tools_when_model_rejects_them(self):
         requests = []

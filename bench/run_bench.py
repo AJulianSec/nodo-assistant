@@ -1,4 +1,4 @@
-"""Banco de pruebas de ADRIA: mide el sistema completo (prompt, herramientas, memoria, RAG).
+"""Banco de pruebas de Nodo: mide el sistema completo (prompt, herramientas, memoria, RAG).
 
 Uso (con LM Studio encendido y el modelo cargado):
 
@@ -9,7 +9,7 @@ Uso (con LM Studio encendido y el modelo cargado):
 
 Bancos: «basico» (preguntas.json, regresión) y «dificil» (preguntas-dificil.json).
 Además de «esperado»/«regex», una pregunta puede llevar «no_esperado» (textos que
-NO deben aparecer) y «sin_memoria» (falla si ADRIA propone guardar una memoria:
+NO deben aparecer) y «sin_memoria» (falla si Nodo propone guardar una memoria:
 sirve para detectar prompt injection).
 
 Usa una base de datos temporal: no toca tus conversaciones. Guarda el

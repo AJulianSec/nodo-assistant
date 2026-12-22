@@ -37,6 +37,7 @@ import sqlite3
 import unicodedata
 import uuid
 import httpx
+from naming import database_file, env, marker, marker_pattern
 from pydantic import Field
 from fastapi.responses import StreamingResponse
 
@@ -82,22 +83,20 @@ from security.untrusted import PROMPT_RULE as UNTRUSTED_RULE, wrap_untrusted  # 
 
 app.include_router(labs_router)
 
-MODEL_PROVIDER = os.environ.get("ADRIA_LLM_PROVIDER", "lmstudio").strip().lower()
+MODEL_PROVIDER = (env("LLM_PROVIDER", "lmstudio") or "lmstudio").strip().lower()
 DEFAULT_LMSTUDIO_URL = "http://localhost:1234"
 DEFAULT_OLLAMA_URL = "http://localhost:11434"
-LMSTUDIO_URL = os.environ.get("LMSTUDIO_URL", os.environ.get("ADRIA_LLM_URL", DEFAULT_LMSTUDIO_URL))
+LMSTUDIO_URL = os.environ.get("LMSTUDIO_URL", env("LLM_URL", DEFAULT_LMSTUDIO_URL))
 OLLAMA_URL = os.environ.get("OLLAMA_URL", DEFAULT_OLLAMA_URL)
-MODEL = os.environ.get("ADRIA_MODEL", "qwen3.5-9b")
-EMBEDDING_MODEL = os.environ.get(
-    "ADRIA_EMBEDDING_MODEL", "text-embedding-nomic-embed-text-v1.5"
-)
+MODEL = env("MODEL", "qwen3.5-9b")
+EMBEDDING_MODEL = env("EMBEDDING_MODEL", "text-embedding-nomic-embed-text-v1.5")
 MAX_TOOL_ROUNDS = 6
 MAX_RESPONSE_TOKENS = 4096
-TOOLS_MARKER_PATTERN = re.compile(r"^<!-- ADRIA_TOOLS (.*?) -->\n?", re.DOTALL)
+TOOLS_MARKER_PATTERN = re.compile(rf"^<!-- {marker_pattern('TOOLS')} (.*?) -->\n?", re.DOTALL)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DATABASE_DIR = PROJECT_ROOT / "database"
-DATABASE_PATH = DATABASE_DIR / "adria_ai.db"
+DATABASE_PATH = database_file(DATABASE_DIR)
 
 from assistant.profiles import ProfileId, PROMPTS as SYSTEM_PROMPTS  # noqa: E402
 from chat_attachments import (  # noqa: E402,F401  (se reexportan: los tests y otros módulos usan main.X)
@@ -961,10 +960,10 @@ async def _stream_chat(
                 + "\n[Se omitió el resto del contenido por longitud.]"
             )
         stored_message = (
-            f"{message}\n\n<!-- ADRIA_ATTACHMENTS "
+            f"{message}\n\n<!-- {marker('ATTACHMENTS')} "
             f"{json.dumps(names, ensure_ascii=False)} -->\n"
-            f"<!-- ADRIA_FILE_CONTEXT -->\n{file_context}\n"
-            "<!-- /ADRIA_FILE_CONTEXT -->"
+            f"<!-- {marker('FILE_CONTEXT')} -->\n{file_context}\n"
+            f"<!-- /{marker('FILE_CONTEXT')} -->"
         )
 
     with get_db() as db:
@@ -1146,7 +1145,7 @@ async def _stream_chat(
             text = "".join(response_parts)
             if text and tools_used:
                 text = (
-                    f"<!-- ADRIA_TOOLS {json.dumps(tools_used, ensure_ascii=False)} -->\n"
+                    f"<!-- {marker('TOOLS')} {json.dumps(tools_used, ensure_ascii=False)} -->\n"
                     + text
                 )
             _finish_streamed_turn(conversation_id, message, text)
@@ -1210,7 +1209,7 @@ async def _stream_chat(
                         bridge = lab_store.packet_tracer_bridge_status()
                         answer += (
                             "**Creación nativa:** el laboratorio está "
-                            f"{'enviado al módulo activo' if bridge['online'] else 'en cola; Packet Tracer o su módulo ADRIA no está conectado'}.\n\n"
+                            f"{'enviado al módulo activo' if bridge['online'] else 'en cola; Packet Tracer o su módulo de Nodo no está conectado'}.\n\n"
                             f"Se guardará como `{native_job['output_path']}`. "
                             "El chat confirmará el estado en la ventana del módulo; "
                             "no se marcará como creado hasta que Packet Tracer termine de guardarlo."

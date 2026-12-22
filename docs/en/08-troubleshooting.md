@@ -25,7 +25,7 @@ First, always: expand **«Diagnóstico de servicios»** (*Service diagnostics*, 
 
 **Symptom:** «Nodo API» is not online.
 
-- Check the start-up log: `%LOCALAPPDATA%\ADRIA-AI\logs\startup.log`.
+- Check the start-up log: `%LOCALAPPDATA%\Nodo\logs\startup.log` (`ADRIA-AI\logs` on older installs).
 - If it cannot find `python.exe`, the virtual environment is missing: repeat [installation step 3](01-installation.md#step-3--set-up-the-backend-python).
 - **Port in use:** check which process holds port 8000 (or 3000 for the interface):
   ```powershell

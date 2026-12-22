@@ -103,14 +103,14 @@ It should finish with `140 passed`. The tests do not need the model: its answers
 
 | What | Where |
 |---|---|
-| Conversations, memory, documents and labs | `database/adria_ai.db` (SQLite) |
+| Conversations, memory, documents and labs | `database/nodo.db` (SQLite) |
 | Files for the knowledge base | `shared/knowledge/` |
 | Generated `.pkt` files | `projects/packet-tracer/` |
-| Start-up logs | `%LOCALAPPDATA%\ADRIA-AI\logs\` |
+| Start-up logs | `%LOCALAPPDATA%\Nodo\logs\` |
 
 None of these folders is pushed to GitHub (they are in `.gitignore`).
 
-> Some internal names (the `adria_ai.db` database, the `ADRIA_*` variables, the log folder) keep the project's former name so existing installs do not break.
+> **Upgrading from an older version?** The project used to be called ADRIA. Nodo keeps using your `database/adria_ai.db` if it is the only one there, accepts the old `ADRIA_*` variables (the new `NODO_*` ones take priority) and reads conversations saved in the old format. There is nothing to migrate.
 
 ---
 

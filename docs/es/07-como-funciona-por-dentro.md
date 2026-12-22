@@ -21,11 +21,11 @@ Esta página es para quien quiere entender o modificar el código. Cada apartado
 flowchart LR
     U["🖥️ Navegador<br/>Next.js + React<br/>:3000"] -- "HTTP + SSE<br/>(streaming)" --> B["⚙️ Backend<br/>FastAPI · Python<br/>:8000"]
     B -- "API compatible<br/>con OpenAI" --> L["🤖 LM Studio<br/>Qwen3.5 9B<br/>nomic-embed<br/>:1234"]
-    B --> DB[("🗄️ SQLite<br/>database/adria_ai.db")]
+    B --> DB[("🗄️ SQLite<br/>database/nodo.db")]
     B --> T["🧮 Herramientas<br/>assistant/tools.py"]
     B --> K["📄 RAG<br/>assistant/knowledge.py"]
     B --> LB["🧪 Laboratorios<br/>labs/"]
-    LB -- "cola local" --> PT["📡 Packet Tracer<br/>adria-pt-bridge.js"]
+    LB -- "cola local" --> PT["📡 Packet Tracer<br/>nodo-pt-bridge.js"]
 ```
 
 | Pieza | Tecnología | Qué hace |
@@ -35,7 +35,7 @@ flowchart LR
 | **Modelo** | LM Studio | Ejecuta el modelo en tu PC y expone una API compatible con la de OpenAI |
 | **Datos** | SQLite (con FTS5) | Conversaciones, memoria, documentos indexados y laboratorios en un único archivo |
 
-> **¿Por qué tres procesos separados?** Cada uno se puede cambiar sin tocar los demás. Por ejemplo, cambiar LM Studio por Ollama es solo una variable (`ADRIA_LLM_PROVIDER`). En una empresa a esto se le llama **separación de responsabilidades**.
+> **¿Por qué tres procesos separados?** Cada uno se puede cambiar sin tocar los demás. Por ejemplo, cambiar LM Studio por Ollama es solo una variable (`NODO_LLM_PROVIDER`). En una empresa a esto se le llama **separación de responsabilidades**.
 
 ## 2. El recorrido de un mensaje, paso a paso
 
@@ -174,7 +174,7 @@ nodo-assistant/
 │           ├── labs/page.tsx    laboratorios CCNA
 │           └── components/      ajustes, memoria y base de conocimiento
 ├── cyberlab/knowledge/          temario oficial CCNA 200-301 v2.0 (JSON)
-├── projects/packet-tracer/      módulo para Packet Tracer (adria-pt-bridge.js)
+├── projects/packet-tracer/      módulo para Packet Tracer (nodo-pt-bridge.js)
 ├── bench/                       banco de preguntas con nota automática
 ├── scripts/                     arranque, generación de ejemplos y pruebas
 └── docs/                        esta documentación

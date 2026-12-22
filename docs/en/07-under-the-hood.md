@@ -21,11 +21,11 @@ This page is for anyone who wants to understand or change the code. Every sectio
 flowchart LR
     U["🖥️ Browser<br/>Next.js + React<br/>:3000"] -- "HTTP + SSE<br/>(streaming)" --> B["⚙️ Backend<br/>FastAPI · Python<br/>:8000"]
     B -- "OpenAI-compatible<br/>API" --> L["🤖 LM Studio<br/>Qwen3.5 9B<br/>nomic-embed<br/>:1234"]
-    B --> DB[("🗄️ SQLite<br/>database/adria_ai.db")]
+    B --> DB[("🗄️ SQLite<br/>database/nodo.db")]
     B --> T["🧮 Tools<br/>assistant/tools.py"]
     B --> K["📄 RAG<br/>assistant/knowledge.py"]
     B --> LB["🧪 Labs<br/>labs/"]
-    LB -- "local queue" --> PT["📡 Packet Tracer<br/>adria-pt-bridge.js"]
+    LB -- "local queue" --> PT["📡 Packet Tracer<br/>nodo-pt-bridge.js"]
 ```
 
 | Piece | Technology | What it does |
@@ -35,7 +35,7 @@ flowchart LR
 | **Model** | LM Studio | Runs the model on your PC and exposes an OpenAI-compatible API |
 | **Data** | SQLite (with FTS5) | Conversations, memory, indexed documents and labs in a single file |
 
-> **Why three separate processes?** Each one can be swapped without touching the others. For example, replacing LM Studio with Ollama is just one variable (`ADRIA_LLM_PROVIDER`). In industry this is called **separation of concerns**.
+> **Why three separate processes?** Each one can be swapped without touching the others. For example, replacing LM Studio with Ollama is just one variable (`NODO_LLM_PROVIDER`). In industry this is called **separation of concerns**.
 
 ## 2. The journey of a message, step by step
 
@@ -174,7 +174,7 @@ nodo-assistant/
 │           ├── labs/page.tsx    CCNA labs
 │           └── components/      settings, memory and knowledge base
 ├── cyberlab/knowledge/          official CCNA 200-301 v2.0 blueprint (JSON)
-├── projects/packet-tracer/      Packet Tracer module (adria-pt-bridge.js)
+├── projects/packet-tracer/      Packet Tracer module (nodo-pt-bridge.js)
 ├── bench/                       question bank with automatic scoring
 ├── scripts/                     start-up, example generation and tests
 └── docs/                        this documentation

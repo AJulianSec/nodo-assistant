@@ -1,6 +1,6 @@
 ﻿# Lanza el autoentrenamiento de laboratorios CCNA (por ejemplo, antes de dormir).
 # Uso:  powershell -ExecutionPolicy Bypass -File scripts\autoentrenar.ps1 [-Rondas 60]
-# Necesita LM Studio con el modelo cargado y el backend de ADRIA encendido (start-local.ps1).
+# Necesita LM Studio con el modelo cargado y el backend de Nodo encendido (start-local.ps1).
 param([int]$Rondas = 60)
 
 $ErrorActionPreference = "Stop"
@@ -9,7 +9,7 @@ $api = "http://127.0.0.1:8000"
 try {
     Invoke-RestMethod "$api/api/health" -TimeoutSec 3 | Out-Null
 } catch {
-    Write-Host "El backend de ADRIA no responde en $api. Arráncalo primero con scripts\start-local.ps1." -ForegroundColor Red
+    Write-Host "El backend de Nodo no responde en $api. Arráncalo primero con scripts\start-local.ps1." -ForegroundColor Red
     exit 1
 }
 

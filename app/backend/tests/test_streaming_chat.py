@@ -161,7 +161,7 @@ class StreamingChatTests(unittest.IsolatedAsyncioTestCase):
                 "get_packet_tracer_job",
                 return_value={
                     "status": "pending",
-                    "output_path": r"D:\ADRIA-AI\projects\packet-tracer\adria-test.pkt",
+                    "output_path": r"D:\Nodo\projects\packet-tracer\nodo-test.pkt",
                 },
             ),
             patch.object(
@@ -185,7 +185,7 @@ class StreamingChatTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn("/labs?lab_id=lab-123", assistant_message)
         self.assertIn("Creación nativa", assistant_message)
         self.assertIn("enviado al módulo activo", assistant_message)
-        self.assertIn("adria-test.pkt", assistant_message)
+        self.assertIn("nodo-test.pkt", assistant_message)
         self.assertFalse(
             main._is_lab_generation_request(
                 "¿Qué es una VLAN en Cisco Packet Tracer?"
@@ -229,6 +229,7 @@ class StreamingChatTests(unittest.IsolatedAsyncioTestCase):
                 "role": "user",
                 "content": (
                     f"Pregunta {message_id}\n\n"
+                    # Formato antiguo (de antes del cambio de nombre): debe seguir leyéndose.
                     "<!-- ADRIA_ATTACHMENTS [\"archivo.txt\"] -->\n"
                     "<!-- ADRIA_FILE_CONTEXT -->\n"
                     f"{context}\n"
@@ -556,7 +557,7 @@ class StreamingChatTests(unittest.IsolatedAsyncioTestCase):
 
         user_message = captured_payload["messages"][-1]
         self.assertEqual(user_message["images"], [base64.b64encode(image_data).decode()])
-        self.assertIn("ADRIA_ATTACHMENTS [\"foto.png\"]", user_message["content"])
+        self.assertIn("NODO_ATTACHMENTS [\"foto.png\"]", user_message["content"])
         self.assertEqual(events[-1]["type"], "done")
         with main.get_db() as db:
             attachment = db.execute(

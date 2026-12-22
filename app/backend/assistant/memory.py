@@ -1,4 +1,4 @@
-"""Memoria a largo plazo: hechos sobre el usuario que ADRIA recuerda entre conversaciones.
+"""Memoria a largo plazo: hechos sobre el usuario que Nodo recuerda entre conversaciones.
 
 Los recuerdos se guardan cuando el usuario lo pide (herramienta ``guardar_memoria``)
 o desde la interfaz, y se añaden al prompt de sistema de cada conversación.

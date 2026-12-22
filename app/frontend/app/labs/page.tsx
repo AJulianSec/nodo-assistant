@@ -488,7 +488,7 @@ export default function LabsPage() {
         }
         if (state.status === "failed" || state.status === "expired") throw new Error("Packet Tracer no pudo hacer la corrección.");
       }
-      throw new Error("Packet Tracer no respondió en 60 s. ¿Sigue abierto el módulo de ADRIA?");
+      throw new Error("Packet Tracer no respondió en 60 s. ¿Sigue abierto el módulo de Nodo?");
     } catch (err) {
       setPtInfo("");
       setError((err as Error).message);
@@ -716,7 +716,7 @@ export default function LabsPage() {
               <button
                 type="button"
                 className="labs-button"
-                onClick={() => void download("/api/labs/selftrain/dataset", "adria-ccna-dataset.jsonl")}
+                onClick={() => void download("/api/labs/selftrain/dataset", "nodo-ccna-dataset.jsonl")}
               >
                 Dataset JSONL
               </button>
@@ -815,8 +815,8 @@ export default function LabsPage() {
                   <div>No se pudo crear el archivo. El motivo está debajo; puedes montar la topología a mano con el enunciado.</div>
                 ) : (
                   <div>
-                    El archivo todavía no existe. Para crearlo, abre Packet Tracer con el módulo de ADRIA activo
-                    (Extensions &gt; Scripting &gt; Configure PT Script Modules &gt; «ADRIA — Generador Packet Tracer» &gt; Launch).
+                    El archivo todavía no existe. Para crearlo, abre Packet Tracer con el módulo de Nodo activo
+                    (Extensions &gt; Scripting &gt; Configure PT Script Modules &gt; «Nodo — Generador Packet Tracer» &gt; Launch).
                     Lo recogerá solo y lo guardará aquí:
                   </div>
                 )}
@@ -972,7 +972,7 @@ export default function LabsPage() {
                   <div className="labs-pt-live">
                     <strong>Corregir desde Packet Tracer (en directo)</strong>
                     <p className="labs-hint">
-                      Deja abierto en Packet Tracer el .pkt de este laboratorio con el módulo de ADRIA activo. Nodo
+                      Deja abierto en Packet Tracer el .pkt de este laboratorio con el módulo de Nodo activo. Nodo
                       ejecuta los <span className="labs-mono">show</span> en tus routers y switches y te dice qué tareas
                       están bien, sin copiar ni pegar nada.
                     </p>
@@ -1034,7 +1034,7 @@ export default function LabsPage() {
                       className="labs-textarea"
                       value={clabJson}
                       onChange={(e) => setClabJson(e.target.value)}
-                      placeholder='{"adria-xxxx": [{"name": "clab-adria-xxxx-R1", "ipv4_address": "172.20.20.2/24", ...}]}'
+                      placeholder='{"nodo-xxxx": [{"name": "clab-nodo-xxxx-R1", "ipv4_address": "172.20.20.2/24", ...}]}'
                     />
                     <button className="labs-secondary" style={{ marginTop: 8 }} onClick={() => void importClab()}>
                       Rellenar IPs

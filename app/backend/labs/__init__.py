@@ -1,4 +1,4 @@
-"""Generador y corrector de laboratorios CCNA de ADRIA AI.
+"""Generador y corrector de laboratorios CCNA de Nodo AI.
 
 Fase 1: la IA diseña el laboratorio y el validador lo comprueba sin IA
 (subredes, VLAN, interfaces y comandos) antes de entregarlo.

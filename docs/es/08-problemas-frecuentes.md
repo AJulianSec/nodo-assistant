@@ -25,7 +25,7 @@ Lo primero, siempre: despliega **«Diagnóstico de servicios»** (abajo a la izq
 
 **Síntoma:** «Nodo API» no está en línea.
 
-- Mira el registro de arranque: `%LOCALAPPDATA%\ADRIA-AI\logs\startup.log`.
+- Mira el registro de arranque: `%LOCALAPPDATA%\Nodo\logs\startup.log` (`ADRIA-AI\logs` en instalaciones antiguas).
 - Si dice que no encuentra `python.exe`, falta el entorno virtual: repite el [paso 3 de la instalación](01-instalacion.md#paso-3--prepara-el-backend-python).
 - **Puerto ocupado:** comprueba qué proceso usa el 8000 (o el 3000 de la interfaz):
   ```powershell

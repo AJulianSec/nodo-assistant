@@ -24,12 +24,12 @@ selftrain.init()
 PACKET_TRACER_BRIDGE_HTML = """<!doctype html>
 <html lang="es">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<title>ADRIA Packet Tracer</title>
+<title>Nodo · Packet Tracer</title>
 <style>
 body{font:14px sans-serif;background:#101827;color:#e5e7eb;padding:16px}
 #state{color:#93c5fd}#detail{color:#9ca3af;white-space:pre-wrap}
 </style></head>
-<body><strong>ADRIA · Packet Tracer</strong>
+<body><strong>Nodo · Packet Tracer</strong>
 <p id="state">Conectando con Nodo…</p><pre id="detail"></pre>
 <script>
 var state = document.getElementById("state");
@@ -51,7 +51,7 @@ async function pollChecks() {
   });
   return true;
 }
-window.adriaChecksComplete = async function(result) {
+window.nodoChecksComplete = async function(result) {
   try {
     var response = await fetch("/api/labs/packet-tracer/checks/" + encodeURIComponent(result.id) + "/result", {
       method: "POST",
@@ -90,7 +90,7 @@ async function poll() {
     show("Esperando la conexión con Nodo.", error.message);
   }
 }
-window.adriaJobComplete = async function(result) {
+window.nodoJobComplete = async function(result) {
   try {
     var response = await fetch("/api/labs/packet-tracer/jobs/" +
       encodeURIComponent(result.id) + "/result", {
@@ -110,6 +110,9 @@ window.adriaJobComplete = async function(result) {
 };
 setInterval(poll, 2000);
 poll();
+// Nombres antiguos: un módulo de Packet Tracer pegado antes del cambio de nombre sigue llamándolos.
+window.adriaChecksComplete = window.nodoChecksComplete;
+window.adriaJobComplete = window.nodoJobComplete;
 </script></body></html>"""
 
 
@@ -199,7 +202,7 @@ async def generate_from_request(request: GenerateRequest) -> tuple[str, Lab, lis
 
 def create_packet_tracer_file(lab_id: str, lab: Lab) -> dict:
     """Escribe el .pkt directamente; si la plantilla no tiene algún modelo, lo encarga al módulo."""
-    output_path = pktbuilder.PT_DIR / f"adria-{lab_id[:8]}.pkt"
+    output_path = pktbuilder.PT_DIR / f"nodo-{lab_id[:8]}.pkt"
     try:
         pktbuilder.write_pkt(lab, output_path)
     except (pktbuilder.PktError, ValueError, OSError) as error:
@@ -392,7 +395,7 @@ async def selftrain_dataset(min_quality: int = 60):
     return Response(
         content=selftrain.export_jsonl(min_quality),
         media_type="application/x-ndjson; charset=utf-8",
-        headers={"Content-Disposition": 'attachment; filename="adria-ccna-dataset.jsonl"'},
+        headers={"Content-Disposition": 'attachment; filename="nodo-ccna-dataset.jsonl"'},
     )
 
 
@@ -413,7 +416,7 @@ async def packet_tracer_template_create():
     """Encarga al módulo de Packet Tracer la plantilla con un equipo de cada modelo."""
     job = ensure_template_job()
     return {"job": job, "detail": "La plantilla ya está completa." if job is None else
-            "Encargada: abre Packet Tracer con el módulo de ADRIA y se guardará sola."}
+            "Encargada: abre Packet Tracer con el módulo de Nodo y se guardará sola."}
 
 
 @router.post("/mcp")
@@ -427,7 +430,7 @@ async def mcp(request: dict):
         result = {
             "protocolVersion": "2024-11-05",
             "capabilities": {"tools": {"listChanged": False}},
-            "serverInfo": {"name": "adria-labs", "version": "1.0"},
+            "serverInfo": {"name": "nodo-labs", "version": "1.0"},
         }
     elif method == "tools/list":
         result = {
@@ -556,7 +559,7 @@ async def grade_packet_tracer(lab_id: str, request: PacketTracerCheckRequest):
     if not store.packet_tracer_bridge_status()["online"]:
         raise HTTPException(status_code=409, detail=(
             "Packet Tracer no está conectado. Ábrelo, abre el .pkt del laboratorio y lanza el módulo "
-            "«ADRIA — Generador Packet Tracer» (Extensions > Scripting > Configure PT Script Modules > Launch)."))
+            "«Nodo — Generador Packet Tracer» (Extensions > Scripting > Configure PT Script Modules > Launch)."))
     roles = {device.name: device.role for device in lab.devices}
     # Las mismas comprobaciones que usa el corrector (las del laboratorio y las automáticas).
     commands = [item for item in grader.required_commands(lab) if roles.get(item["device"]) in IOS_ROLES]
@@ -609,7 +612,7 @@ async def export_containerlab(lab_id: str):
     return Response(
         content=export.containerlab_zip(lab, lab_id),
         media_type="application/zip",
-        headers={"Content-Disposition": f'attachment; filename="adria-{lab_id[:8]}.zip"'},
+        headers={"Content-Disposition": f'attachment; filename="nodo-{lab_id[:8]}.zip"'},
     )
 
 
@@ -624,7 +627,7 @@ async def export_packet_tracer(lab_id: str):
     return Response(
         content=export.packet_tracer_zip(lab, lab_id),
         media_type="application/zip",
-        headers={"Content-Disposition": f'attachment; filename="adria-packet-tracer-{lab_id[:8]}.zip"'},
+        headers={"Content-Disposition": f'attachment; filename="nodo-packet-tracer-{lab_id[:8]}.zip"'},
     )
 
 
@@ -638,7 +641,7 @@ async def export_pkt(lab_id: str):
     return Response(
         content=content,
         media_type="application/octet-stream",
-        headers={"Content-Disposition": f'attachment; filename="adria-{lab_id[:8]}.pkt"'},
+        headers={"Content-Disposition": f'attachment; filename="nodo-{lab_id[:8]}.pkt"'},
     )
 
 
