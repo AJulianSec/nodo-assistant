@@ -1,4 +1,6 @@
-# ADRIA AI
+# PacketMentor
+
+> Asistente local para el CCNA 200-301: genera, valida y corrige laboratorios de Packet Tracer con un modelo que corre en tu PC.
 
 Asistente personal que funciona **entero en tu PC**: el modelo, las conversaciones, la memoria y los documentos no salen de tu máquina. Está especializado en redes y en el **CCNA 200-301**.
 
@@ -7,8 +9,8 @@ Asistente personal que funciona **entero en tu PC**: el modelo, las conversacion
 | Capacidad | Cómo funciona |
 |---|---|
 | **Chat** | Streaming, historial, dos perfiles (General y CyberLab), adjuntos PDF/DOCX/XLSX/PPTX/ZIP e imágenes. |
-| **Herramientas** | El modelo decide cuándo usarlas: calculadora exacta, calculadora de subredes IPv4/IPv6 (con división en subredes), búsqueda en tus documentos, memoria y fecha. Opcional: búsqueda web y lectura de páginas (desactivado por defecto). |
-| **Memoria** | ADRIA guarda datos duraderos cuando le dices «recuerda que…» y los usa en todas las conversaciones. Se ven y se borran en Ajustes. |
+| **Herramientas** | El modelo decide cuándo usarlas: calculadora exacta, calculadora de subredes IPv4/IPv6 (con división en subredes), **validador de configuraciones IOS** (ACL mal ordenadas, NAT, SSH, wildcards, subredes solapadas y consejos de bastionado; `labs/config_audit.py`), búsqueda en tus documentos, memoria y fecha. Opcional: búsqueda web y lectura de páginas (desactivado por defecto). |
+| **Memoria** | Cuando le dices «recuerda que…», PacketMentor te propone el recuerdo y se guarda al pulsar «Guardar»; luego lo usa en todas las conversaciones. Se ven y se borran en Ajustes. |
 | **Base de conocimiento (RAG)** | Sube apuntes y PDFs desde Ajustes o déjalos en `shared/knowledge/`. Búsqueda híbrida: BM25 (SQLite FTS5) + embeddings locales (`nomic-embed` en LM Studio), combinadas con Reciprocal Rank Fusion. Los fragmentos relevantes se añaden solos a la respuesta. |
 | **Laboratorios CCNA** | Genera laboratorios, los valida con código (subredes, VLAN, IOS), los repara, te corrige con las salidas `show` y crea `.pkt` nativos en Packet Tracer. Ver [docs/LABORATORIOS.md](docs/LABORATORIOS.md). |
 | **Autoentrenamiento** | Cada laboratorio deja ejemplos y errores frecuentes que mejoran los siguientes. No cambia los pesos del modelo; exporta un dataset JSONL para un fine-tuning QLoRA cuando haya ≥ 200 ejemplos. |
@@ -34,7 +36,7 @@ Modelo por defecto: **Qwen3.5 9B** en LM Studio (16k de contexto) y `text-embedd
 ## Puesta en marcha
 
 1. En LM Studio, descarga `qwen3.5-9b` y `text-embedding-nomic-embed-text-v1.5`.
-2. Arranca todo: `powershell -ExecutionPolicy Bypass -File scripts\start-local.ps1`
+2. Arranca todo: `powershell -ExecutionPolicy Bypass -File scripts\start-local.ps1` (añade `-ConOpenJarvis` solo si vas a usar los agentes y la voz)
 3. Abre http://127.0.0.1:3000
 
 Tras cambiar el frontend: `cd app\frontend; npx next build`.
@@ -46,7 +48,7 @@ app\backend\.venv\Scripts\python bench\run_bench.py                    # sistema
 app\backend\.venv\Scripts\python bench\run_bench.py --sin-herramientas # para comparar
 ```
 
-31 preguntas en 9 categorías (subredes, teoría CCNA, cálculo, razonamiento, cultura general, honestidad, documentos, memoria), corregidas automáticamente. Usa una base de datos temporal y guarda cada resultado en `bench/resultados/`. Pásalo antes y después de cada cambio importante.
+Banco básico: 31 preguntas en 9 categorías (subredes, teoría CCNA, cálculo, razonamiento, cultura general, honestidad, documentos, memoria), corregidas automáticamente. Banco difícil (`--banco dificil`, 32 preguntas): VLSM encadenado, depurar configuraciones, trampas de examen, SOC, honestidad y prompt injection. Usa una base de datos temporal y guarda cada resultado en `bench/resultados/`. Pásalo antes y después de cada cambio importante.
 
 ## Autoentrenamiento
 
@@ -67,6 +69,10 @@ cd app\backend; .\.venv\Scripts\python -m pytest -q
 - Un modelo de 9B razona bastante peor que un modelo frontera: las herramientas compensan los cálculos, no el razonamiento largo.
 - 16k tokens de contexto: las conversaciones largas pierden los mensajes antiguos (se envían los 30 últimos).
 - Sin autenticación: pensado solo para `localhost`. No expongas los puertos 8000 ni 3000 a la red.
+- El backend rechaza cabeceras `Host` ajenas (anti DNS rebinding) y peticiones POST/PUT/DELETE con un `Origin` que no sea la propia interfaz (anti CSRF). Ver `app/backend/security/local_guard.py`; se amplía con `ADRIA_ALLOWED_HOSTS` y `ADRIA_ALLOWED_ORIGINS`.
+- OpenJarvis (:8001) no tiene estas defensas y expone herramientas como `shell_exec`: arráncalo solo cuando lo uses (`start-local.ps1 -ConOpenJarvis`).
+- Contra prompt injection: PacketMentor solo *propone* recuerdos y tú los confirmas con «Guardar»; el texto de documentos y webs entra en el prompt entre marcas `DATOS_NO_CONFIABLES` con un id aleatorio (`app/backend/security/untrusted.py`). Reduce el riesgo, no lo elimina.
+- Dependencias: `app/backend/requirements.lock` fija las versiones exactas probadas. Audítalas con `powershell -ExecutionPolicy Bypass -File scripts\auditar-dependencias.ps1`.
 - La búsqueda semántica recorre los vectores en Python puro: va bien hasta unas decenas de miles de fragmentos.
 
 ## Próximos pasos
@@ -75,3 +81,7 @@ cd app\backend; .\.venv\Scripts\python -m pytest -q
 - Resumen automático de conversaciones largas para no perder contexto.
 - Ejecución de código Python en un sandbox real.
 - Partir `main.py` en routers.
+
+## Licencia
+
+[MIT](LICENSE). Las variables de entorno y la carpeta de datos conservan el prefijo `ADRIA` del nombre original del proyecto.

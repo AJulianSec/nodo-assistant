@@ -6,8 +6,11 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import AgentCatalog, { type ManagedAgent } from "./components/AgentCatalog";
 import SettingsDialog from "./components/SettingsDialog";
+import { PROFILES, profileInfo, type ProfileId } from "./profiles";
 
 type ToolUse = { name: string; label?: string; ok?: boolean };
+// Recuerdo que PacketMentor propone: solo se guarda si el usuario pulsa «Guardar».
+type MemoryProposal = { content: string; state: "pending" | "saving" | "saved" | "dismissed" | "error"; error?: string };
 
 type Message = {
   id?: string;
@@ -16,6 +19,7 @@ type Message = {
   attachments?: string[];
   tools?: ToolUse[];
   status?: string;
+  memoryProposals?: MemoryProposal[];
 };
 
 const TOOL_LABELS: Record<string, string> = {
@@ -24,6 +28,7 @@ const TOOL_LABELS: Record<string, string> = {
   buscar_conocimiento: "Tus documentos",
   guardar_memoria: "Memoria",
   fecha_hora: "Fecha y hora",
+  validar_config: "Validador IOS",
   buscar_web: "Búsqueda web",
   leer_web: "Página web",
 };
@@ -100,7 +105,7 @@ type VoiceWindow = Window & {
 type Conversation = {
   id: string;
   title: string;
-  profile: "general" | "cyberlab";
+  profile: ProfileId;
   updated_at: string;
   message_count: number;
 };
@@ -195,7 +200,7 @@ async function api<T>(path: string, init?: RequestInit): Promise<T> {
       },
     });
   } catch {
-    throw new Error("No se pudo conectar con ADRIA AI. Comprueba que el backend esté iniciado.");
+    throw new Error("No se pudo conectar con PacketMentor. Comprueba que el backend esté iniciado.");
   }
 
   const data = (await response.json().catch(() => ({}))) as {
@@ -220,8 +225,8 @@ export default function Home() {
   const [chats, setChats] = useState<Conversation[]>([]);
   const [selectedChatId, setSelectedChatId] = useState<string | null>(null);
   const [selectedChatsByProfile, setSelectedChatsByProfile] = useState<
-    Record<Conversation["profile"], string | null>
-  >({ general: null, cyberlab: null });
+    Partial<Record<ProfileId, string | null>>
+  >({});
   const [activeProfile, setActiveProfile] = useState<Conversation["profile"]>("general");
   const [messages, setMessages] = useState<Message[]>([]);
   const [models, setModels] = useState<Model[]>([]);
@@ -926,6 +931,12 @@ export default function Home() {
             }
             return { ...item, tools, status: "Redactando la respuesta…" };
           });
+        } else if (event.type === "memory_proposal" && event.content) {
+          const content = event.content;
+          updateAssistant((item) => ({
+            ...item,
+            memoryProposals: [...(item.memoryProposals ?? []), { content, state: "pending" }],
+          }));
         } else if (event.type === "error") {
           throw new Error(event.detail || "No se pudo completar la respuesta.");
         } else if (event.type === "done") {
@@ -1060,6 +1071,33 @@ export default function Home() {
     }
   }
 
+  // El usuario confirma o descarta un recuerdo propuesto por PacketMentor.
+  // Solo «Guardar» escribe en la memoria, con la misma API que Ajustes.
+  async function decideMemory(messageId: string | undefined, proposalIndex: number, save: boolean) {
+    if (!messageId) return;
+    const setProposal = (update: Partial<MemoryProposal>) => {
+      setMessages((previous) => previous.map((item) => {
+        if (item.id !== messageId || !item.memoryProposals) return item;
+        const proposals = item.memoryProposals.map((proposal, index) =>
+          index === proposalIndex ? { ...proposal, ...update } : proposal);
+        return { ...item, memoryProposals: proposals };
+      }));
+    };
+    const proposal = messages.find((item) => item.id === messageId)?.memoryProposals?.[proposalIndex];
+    if (!proposal) return;
+    if (!save) {
+      setProposal({ state: "dismissed", error: undefined });
+      return;
+    }
+    setProposal({ state: "saving", error: undefined });
+    try {
+      await api("/api/memories", { method: "POST", body: JSON.stringify({ content: proposal.content }) });
+      setProposal({ state: "saved" });
+    } catch (error) {
+      setProposal({ state: "error", error: error instanceof Error ? error.message : "No se pudo guardar." });
+    }
+  }
+
   async function copyMessage(message: Message, messageId: string) {
     try {
       await navigator.clipboard.writeText(assistantContent(message.content));
@@ -1072,6 +1110,7 @@ export default function Home() {
     }
   }
 
+  const currentProfile = profileInfo(activeProfile);
   const visibleChats = chats.filter((chat) => (
     chat.profile === activeProfile
     && chat.title.toLocaleLowerCase("es").includes(historySearch.trim().toLocaleLowerCase("es"))
@@ -1094,7 +1133,7 @@ export default function Home() {
         <div className="brand">
           <div className="brand-mark">A</div>
           <div>
-            <div className="brand-name">ADRIA<span> AI</span></div>
+            <div className="brand-name">Packet<span>Mentor</span></div>
             <div className="brand-caption">TU IA, TU ESPACIO</div>
           </div>
         </div>
@@ -1111,34 +1150,40 @@ export default function Home() {
             setSidebarOpen(false);
             setActiveView("adria");
           }}>
-            <span>←</span> Volver a ADRIA AI
+            <span>←</span> Volver a PacketMentor
           </button>
         )}
 
+        {([
+          ["asistente", "ASISTENTE"],
+          ["aprender", "APRENDER Y PRACTICAR"],
+        ] as const).map(([group, label]) => (
+          <div className="sidebar-section" key={group}>
+            <div className="section-label">{label}</div>
+            {PROFILES.filter((profile) => profile.group === group).map((profile) => {
+              const isActive = activeView === "adria" && activeProfile === profile.id;
+              return (
+                <button
+                  key={profile.id}
+                  className={`workspace-item ${isActive ? "active" : ""}`}
+                  style={{ "--mode-accent": profile.accent } as React.CSSProperties}
+                  aria-current={isActive ? "page" : undefined}
+                  onClick={() => {
+                    setSidebarOpen(false);
+                    void switchProfile(profile.id);
+                  }}
+                >
+                  <span className="workspace-icon mode-icon" aria-hidden="true">{profile.icon}</span>
+                  <span>{profile.name}</span>
+                  {isActive && <span className="active-dot" />}
+                </button>
+              );
+            })}
+          </div>
+        ))}
+
         <div className="sidebar-section">
-          <div className="section-label">ESPACIO DE TRABAJO</div>
-          <button
-            className={`workspace-item ${activeView === "adria" && activeProfile === "general" ? "active" : ""}`}
-            onClick={() => {
-              setSidebarOpen(false);
-              void switchProfile("general");
-            }}
-          >
-            <span className="workspace-icon">◈</span>
-            <span>General</span>
-            {activeView === "adria" && activeProfile === "general" && <span className="active-dot" />}
-          </button>
-          <button
-            className={`workspace-item ${activeView === "adria" && activeProfile === "cyberlab" ? "active" : ""}`}
-            onClick={() => {
-              setSidebarOpen(false);
-              void switchProfile("cyberlab");
-            }}
-          >
-            <span className="workspace-icon">⌘</span>
-            <span>CyberLab</span>
-            {activeView === "adria" && activeProfile === "cyberlab" && <span className="active-dot" />}
-          </button>
+          <div className="section-label">HERRAMIENTAS</div>
           <button
             className={`workspace-item ${activeView === "openjarvis" ? "active" : ""}`}
             onClick={() => {
@@ -1174,7 +1219,7 @@ export default function Home() {
               <span>{visibleChats.length}</span>
             </div>
             <label className="history-search">
-              <span className="visually-hidden">Buscar conversaciones de {activeProfile === "general" ? "General" : "CyberLab"}</span>
+              <span className="visually-hidden">Buscar conversaciones de {profileInfo(activeProfile).name}</span>
               <input
                 type="search"
                 placeholder="Buscar conversaciones…"
@@ -1242,7 +1287,7 @@ export default function Home() {
             <div className="diagnostics-content">
               {serviceError && <p className="diagnostics-error" role="alert">{serviceError}</p>}
               <div className="diagnostic-row">
-                <span>ADRIA API</span>
+                <span>PacketMentor API</span>
                 <strong className={services?.adria.online ? "status-online" : "status-offline"}>
                   {services?.adria.online ? "En línea" : services ? "Sin conexión" : "Comprobando"}
                 </strong>
@@ -1309,7 +1354,7 @@ export default function Home() {
           <div className="user-profile">
             <div className="avatar">AJ</div>
             <div className="user-details">
-              <div className="user-name">ADRIA</div>
+              <div className="user-name">PacketMentor</div>
               <div className="user-plan">INSTANCIA LOCAL</div>
             </div>
             <span className="profile-menu">●</span>
@@ -1337,7 +1382,7 @@ export default function Home() {
                 ? "DAX"
                 : activeView === "agents"
                   ? "Agentes"
-                : activeProfile === "general" ? "General" : "CyberLab"}
+                : profileInfo(activeProfile).name}
             </strong>
           </div>
           <div className="topbar-right">
@@ -1482,7 +1527,7 @@ export default function Home() {
                 <p className="openjarvis-description">
                   {activeView === "agents"
                     ? "Crea asistentes con instrucciones, herramientas y tareas programadas desde OpenJarvis."
-                    : "Tu asistente DAX funciona con OpenJarvis y ofrece chat y voz local. Se ejecuta junto a ADRIA sin ocupar sus puertos."}
+                    : "Tu asistente DAX funciona con OpenJarvis y ofrece chat y voz local. Se ejecuta junto a PacketMentor sin ocupar sus puertos."}
                 </p>
 
                 {openJarvisError && (
@@ -1522,7 +1567,7 @@ export default function Home() {
                     </div>
                     <p>
                       Ejecuta el instalador oficial en PowerShell. Instalará OpenJarvis y sus dependencias;
-                      se omite el inicio automático para no interferir con el backend de ADRIA.
+                      se omite el inicio automático para no interferir con el backend de PacketMentor.
                     </p>
                     <pre className="openjarvis-command">{OPENJARVIS_INSTALL_COMMAND}</pre>
                     <div className="openjarvis-actions">
@@ -1557,39 +1602,42 @@ export default function Home() {
           <>
         <div className="chat-scroll">
           {messages.length === 0 ? (
-            <div className="welcome">
+            <div
+              className="welcome"
+              key={activeProfile}
+              style={{ "--mode-accent": currentProfile.accent } as React.CSSProperties}
+            >
               <div className="welcome-orb">
-                <div className="orb-core">A</div>
+                <div className="orb-core">{currentProfile.id === "general" ? "A" : currentProfile.icon}</div>
                 <div className="orb-ring ring-one" />
                 <div className="orb-ring ring-two" />
               </div>
-              <div className="eyebrow">TU ASISTENTE PERSONAL LOCAL</div>
-              <h1>¿En qué puedo <span>ayudarte</span>?</h1>
-              <p className="welcome-description">
-                Una IA que funciona en tu equipo. Tus conversaciones y tus modelos, bajo tu control.
-              </p>
+              <div className="eyebrow">{currentProfile.eyebrow}</div>
+              <h1>{currentProfile.title}</h1>
+              <p className="welcome-description">{currentProfile.description}</p>
+              {currentProfile.steps.length > 0 && (
+                <ol className="mode-steps" aria-label="Cómo funciona">
+                  {currentProfile.steps.map((step, index) => (
+                    <li key={step}><span>{index + 1}</span>{step}</li>
+                  ))}
+                </ol>
+              )}
               <div className="suggestion-grid">
-                <button onClick={() => setInput("Explícame un concepto técnico paso a paso.")}>
-                  <span className="suggestion-icon">⌘</span>
-                  <span><strong>Aprender algo nuevo</strong><small>Explicaciones técnicas claras</small></span>
-                  <span className="suggestion-arrow">↗</span>
-                </button>
-                <button onClick={() => setInput("Ayúdame a revisar y mejorar este código.")}>
-                  <span className="suggestion-icon">{"</>"}</span>
-                  <span><strong>Desarrollar código</strong><small>Programación y depuración</small></span>
-                  <span className="suggestion-arrow">↗</span>
-                </button>
-                <button onClick={() => setInput("Ayúdame a analizar este problema y encontrar una solución.")}>
-                  <span className="suggestion-icon">⌕</span>
-                  <span><strong>Analizar un problema</strong><small>Ideas y posibles soluciones</small></span>
-                  <span className="suggestion-arrow">↗</span>
-                </button>
-                <button onClick={() => setInput("Ayúdame a organizar un proyecto desde cero.")}>
-                  <span className="suggestion-icon">◫</span>
-                  <span><strong>Crear un proyecto</strong><small>Planificación y organización</small></span>
-                  <span className="suggestion-arrow">↗</span>
-                </button>
+                {currentProfile.starters.map((starter) => (
+                  <button
+                    key={starter.title}
+                    disabled={loading}
+                    onClick={() => void sendMessage(undefined, starter.prompt)}
+                  >
+                    <span className="suggestion-icon" aria-hidden="true">{starter.icon}</span>
+                    <span><strong>{starter.title}</strong><small>{starter.hint}</small></span>
+                    <span className="suggestion-arrow" aria-hidden="true">→</span>
+                  </button>
+                ))}
               </div>
+              <p className="welcome-footnote">
+                Pulsa una tarjeta para empezar o escribe abajo lo que quieras.
+              </p>
             </div>
           ) : (
             <div className="messages">
@@ -1598,7 +1646,9 @@ export default function Home() {
                   <div className="message-avatar">{message.role === "assistant" ? "A" : "AJ"}</div>
                   <div className="message-body">
                     <div className="message-author">
-                      {message.role === "assistant" ? "ADRIA AI" : "TÚ"}
+                      {message.role === "assistant"
+                        ? currentProfile.id === "general" ? "PacketMentor" : `PacketMentor · ${currentProfile.name}`
+                        : "TÚ"}
                       <span>{message.role === "assistant" ? settings.model : "USUARIO"}</span>
                       {message.role === "assistant" && message.content && (
                         <button
@@ -1636,6 +1686,32 @@ export default function Home() {
                         ))}
                       </div>
                     )}
+                    {message.role === "assistant" && (message.memoryProposals?.length ?? 0) > 0 && (
+                      <div className="memory-proposals">
+                        {message.memoryProposals!.map((proposal, proposalIndex) => (
+                          <div className={`memory-proposal ${proposal.state}`} key={`${proposal.content}-${proposalIndex}`}>
+                            <span className="memory-proposal-text">
+                              🧠 PacketMentor quiere recordar: «{proposal.content}»
+                            </span>
+                            {proposal.state === "pending" || proposal.state === "error" ? (
+                              <span className="memory-proposal-actions">
+                                <button type="button" onClick={() => void decideMemory(message.id, proposalIndex, true)}>
+                                  Guardar
+                                </button>
+                                <button type="button" className="secondary" onClick={() => void decideMemory(message.id, proposalIndex, false)}>
+                                  Descartar
+                                </button>
+                                {proposal.error && <span className="memory-proposal-error">{proposal.error}</span>}
+                              </span>
+                            ) : (
+                              <span className="memory-proposal-state" aria-live="polite">
+                                {proposal.state === "saving" ? "Guardando…" : proposal.state === "saved" ? "✓ Guardado" : "Descartado"}
+                              </span>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    )}
                     {message.status && !message.content && (
                       <div className="message-status" aria-live="polite">
                         <div className="typing"><i /><i /><i /></div>
@@ -1657,7 +1733,7 @@ export default function Home() {
                   <div className="message-avatar">A</div>
                   <div className="message-body">
                     <div className="message-author" aria-live="polite">
-                      ADRIA AI <span>{streamingStarted ? "GENERANDO" : "CONECTANDO"}</span>
+                      PacketMentor <span>{streamingStarted ? "GENERANDO" : "CONECTANDO"}</span>
                     </div>
                     <div className="typing"><i /><i /><i /></div>
                   </div>
@@ -1703,8 +1779,12 @@ export default function Home() {
                   event.currentTarget.form?.requestSubmit();
                 }
               }}
-              aria-label="Mensaje para ADRIA AI"
-              placeholder="Escribe un mensaje a ADRIA AI..."
+              aria-label="Mensaje para PacketMentor"
+              placeholder={currentProfile.id === "logs"
+                ? "Pega aquí el log, el evento o la alerta…"
+                : currentProfile.id === "casos" || currentProfile.id === "entrevista"
+                  ? "Escribe tu respuesta…"
+                  : "Escribe un mensaje a PacketMentor..."}
               rows={1}
               disabled={loading}
             />
@@ -1735,13 +1815,13 @@ export default function Home() {
                   aria-label={voiceEnabled ? "Desactivar conversación por voz" : "Iniciar conversación por voz"}
                   aria-pressed={voiceEnabled}
                   title={voiceEnabled
-                    ? voiceListening ? "Escuchando… pulsa para desactivar" : voiceSpeaking ? "ADRIA está hablando" : "Desactivar conversación por voz"
-                    : "Hablar con ADRIA"}
+                    ? voiceListening ? "Escuchando… pulsa para desactivar" : voiceSpeaking ? "PacketMentor está hablando" : "Desactivar conversación por voz"
+                    : "Hablar con PacketMentor"}
                   onClick={toggleVoiceConversation}
                 >{voiceListening ? "●" : voiceEnabled && voiceSpeaking ? "◖" : "🎙"}</button>
                 <span className="composer-hint">
                   {voiceEnabled
-                    ? voiceListening ? "Escuchando…" : voiceSpeaking ? "ADRIA está hablando…" : "Conversación por voz activa"
+                    ? voiceListening ? "Escuchando…" : voiceSpeaking ? "PacketMentor está hablando…" : "Conversación por voz activa"
                     : "ENTER para enviar · SHIFT + ENTER para nueva línea"}
                 </span>
               </div>
@@ -1763,7 +1843,7 @@ export default function Home() {
             </div>
           </form>
           <div className="disclaimer">
-            Por defecto, ADRIA usa un modelo local y guarda aquí las conversaciones y adjuntos. Si configuras un proveedor remoto, recibirá el contenido enviado. El dictado depende del navegador y podría procesarse externamente.
+            Por defecto, PacketMentor usa un modelo local y guarda aquí las conversaciones y adjuntos. Si configuras un proveedor remoto, recibirá el contenido enviado. El dictado depende del navegador y podría procesarse externamente.
           </div>
         </div>
           </>

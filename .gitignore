@@ -12,5 +12,7 @@ database/
 *.pyc
 # Datos personales
 shared/uploads/
+# Rutas a archivos de tu PC que indexa la base de conocimiento
+shared/knowledge/enlazados.txt
 bench/resultados/
 .env

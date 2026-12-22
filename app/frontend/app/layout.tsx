@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ADRIA AI | Tu IA local",
+  title: "PacketMentor | Tu IA local",
   description: "Asistente personal con modelos locales por defecto y conversaciones almacenadas en el equipo.",
 };
 

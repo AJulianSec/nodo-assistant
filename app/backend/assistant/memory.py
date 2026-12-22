@@ -26,12 +26,12 @@ def init(db: sqlite3.Connection) -> None:
     """)
 
 
-def _clean(content: str) -> str:
+def clean(content: str) -> str:
     return " ".join(str(content).split())[:MAX_MEMORY_CHARS]
 
 
 def add(db: sqlite3.Connection, content: str, source: str = "user") -> dict:
-    text = _clean(content)
+    text = clean(content)
     if not text:
         raise ValueError("El recuerdo está vacío.")
     existing = db.execute(

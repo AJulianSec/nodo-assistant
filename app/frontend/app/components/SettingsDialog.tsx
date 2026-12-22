@@ -140,7 +140,7 @@ export default function SettingsDialog({
             <span className="model-count">{models.length} disponibles</span>
           </div>
           <p className="field-hint">
-            Descarga y carga modelos desde LM Studio. Aquí puedes seleccionar el modelo activo de ADRIA.
+            Descarga y carga modelos desde LM Studio. Aquí puedes seleccionar el modelo activo de PacketMentor.
           </p>
           <div className="model-list">
             {models.length === 0 ? (
@@ -186,7 +186,7 @@ export default function SettingsDialog({
           {provider === "LM Studio" ? (
             <p className="field-hint">
               Configura la ventana de contexto al cargar el modelo en LM Studio.
-              ADRIA limita cada respuesta a 4.096 tokens.
+              PacketMentor limita cada respuesta a 4.096 tokens.
             </p>
           ) : (
             <label className="range-setting context-setting">

@@ -19,7 +19,7 @@ NETWORK_ROLES = {"router", "switch", "l3switch"}
 # Primer token de comandos IOS habituales en un CCNA (modo global, interfaz,
 # router, línea, VLAN, DHCP...). Lo que no esté aquí se marca como aviso.
 KNOWN_COMMANDS = {
-    "!", "aaa", "access-list", "address", "address-family", "area", "auto-cost", "banner",
+    "!", "aaa", "access-class", "access-list", "address", "address-family", "area", "auto-cost", "banner",
     "bandwidth", "cdp", "channel-group", "channel-protocol", "class", "clock",
     "configure", "conf", "copy", "crypto", "default", "default-information",
     "default-router", "deny", "description", "dns-server", "do", "domain-name",
@@ -64,20 +64,28 @@ def clean_config(text: str) -> list[str]:
     return lines
 
 
+def _dotted_to_int(value: str) -> int | None:
+    octets = value.split(".")
+    if len(octets) != 4 or not all(octet.isdigit() and int(octet) <= 255 for octet in octets):
+        return None
+    return int.from_bytes(bytes(int(octet) for octet in octets), "big")
+
+
+# Ojo: ipaddress.IPv4Network("0.0.0.0/<x>") acepta tanto máscaras como wildcards
+# (las toma como hostmask), así que no sirve para distinguirlas. Se comprueban los bits.
 def _mask_ok(mask: str) -> bool:
-    try:
-        ipaddress.IPv4Network(f"0.0.0.0/{mask}")
-        return True
-    except ValueError:
+    """Máscara de red: unos seguidos y luego ceros (255.255.255.0)."""
+    value = _dotted_to_int(mask)
+    if value is None:
         return False
+    inverted = ~value & 0xFFFFFFFF
+    return inverted & (inverted + 1) == 0
 
 
 def _wildcard_ok(wildcard: str) -> bool:
-    try:
-        inverted = ".".join(str(255 - int(octet)) for octet in wildcard.split("."))
-        return len(wildcard.split(".")) == 4 and _mask_ok(inverted)
-    except ValueError:
-        return False
+    """Wildcard contigua: ceros seguidos y luego unos (0.0.0.255)."""
+    value = _dotted_to_int(wildcard)
+    return value is not None and value & (value + 1) == 0
 
 
 class _Context:
