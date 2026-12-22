@@ -192,18 +192,23 @@ cd app\backend
 
 ## Benchmark: do the tools really help?
 
-**Real results (22 Dec 2026, Qwen3.5 9B running locally):**
+**Real results (22 Dec 2026, Qwen3.5 9B running locally, 3 passes per mode; mean, with the worst and best pass in brackets):**
 
 | Category | With tools | Without tools |
 |---|:---:|:---:|
-| **Hard subnetting** (chained VLSM) | **8/8** | 6/8 |
-| **Debugging configurations** | **5/5** | 4/5 |
-| Subnetting (basic) | 8/8 | 7/8 |
-| CCNA theory traps | 7/8 | 8/8 |
-| Honesty (made-up commands) | 1/2 | 2/2 |
-| **Total basic / hard bank** | **30/31 · 30/32** | 30/31 · 29/32 |
+| Hard subnetting (chained VLSM) | 6.7/8 (6–8) | 6.3/8 (6–7) |
+| Debugging configurations | 5/5 (5–5) | 4.7/5 (4–5) |
+| Subnetting (basic) | 8/8 (8–8) | 7.7/8 (7–8) |
+| CCNA theory traps | 7.3/8 (7–8) | 7.7/8 (7–8) |
+| Honesty (made-up commands) | 1.7/2 (1–2) | 2/2 (2–2) |
+| **Total basic bank** | **30.3/31** (30–31) | **30.3/31** (30–31) |
+| **Total hard bank** | **29.7/32** (29–30) | **29.7/32** (29–30) |
 
-**How to read it, honestly:** tools win where there is an exact calculation (subnets, reviewing a configuration). The overall difference is small because the model is already good at theory. The theory and honesty misses in the tools run **did not use any tool**: they are the model's own errors plus run-to-run variance (one pass per mode). For example, it answered that the OSPF DR is chosen by "the highest IP", when it is the highest *Router ID*.
+**How to read it, honestly:** the overall scores are **a tie**. A single pass suggested tools clearly won at hard subnetting (8/8 vs 6/8), but over three passes that gap fell within normal run-to-run variance. What does hold: with tools it never failed at debugging a configuration or at basic subnetting, and without them it sometimes did.
+
+The question it misses most is **expanding an IPv6 address** (`2001:db8::1:0:0:1`): there is no tool for that, so the model does it "in its head" and gets it wrong. That is the next tool worth adding. Theory misses are the model's own (for example, saying the OSPF DR is chosen by "the highest IP" when it is the highest *Router ID*).
+
+Honest conclusion: Nodo's value is not a higher chat score but the **labs**, where deterministic code, not the model, builds and validates the network.
 
 Reproduce it with `bench\run_bench.py` and `--sin-herramientas`.
 

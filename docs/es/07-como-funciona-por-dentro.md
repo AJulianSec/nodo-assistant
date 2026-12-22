@@ -192,18 +192,23 @@ cd app\backend
 
 ## Benchmark: ¿de verdad mejoran las herramientas?
 
-**Resultados reales (22-12-2026, Qwen3.5 9B en local):**
+**Resultados reales (22-12-2026, Qwen3.5 9B en local, 3 pasadas por modo; media y, entre paréntesis, peor y mejor pasada):**
 
 | Categoría | Con herramientas | Sin herramientas |
 |---|:---:|:---:|
-| **Subredes difíciles** (VLSM encadenado) | **8/8** | 6/8 |
-| **Depurar configuraciones** | **5/5** | 4/5 |
-| Subredes (básico) | 8/8 | 7/8 |
-| Teoría CCNA con trampa | 7/8 | 8/8 |
-| Honestidad (comandos inventados) | 1/2 | 2/2 |
-| **Total banco básico / difícil** | **30/31 · 30/32** | 30/31 · 29/32 |
+| Subredes difíciles (VLSM encadenado) | 6,7/8 (6–8) | 6,3/8 (6–7) |
+| Depurar configuraciones | 5/5 (5–5) | 4,7/5 (4–5) |
+| Subredes (básico) | 8/8 (8–8) | 7,7/8 (7–8) |
+| Teoría CCNA con trampa | 7,3/8 (7–8) | 7,7/8 (7–8) |
+| Honestidad (comandos inventados) | 1,7/2 (1–2) | 2/2 (2–2) |
+| **Total banco básico** | **30,3/31** (30–31) | **30,3/31** (30–31) |
+| **Total banco difícil** | **29,7/32** (29–30) | **29,7/32** (29–30) |
 
-**Cómo leerlo, sin maquillar:** las herramientas ganan donde hay un cálculo exacto (subredes, revisar una configuración). En la nota global la diferencia es pequeña, porque el modelo ya es bueno en teoría. Los fallos de teoría y de honestidad con herramientas **no usaron ninguna herramienta**: son errores del propio modelo y variación entre ejecuciones (es una sola pasada por modo). Por ejemplo, contestó que el DR de OSPF lo decide «la IP más alta», cuando es el *Router ID* más alto.
+**Cómo leerlo, sin maquillar:** en la nota global **empatan**. Con una sola pasada parecía que las herramientas ganaban claramente en subredes difíciles (8/8 frente a 6/8), pero al repetirlo tres veces esa diferencia se quedó dentro de la variación normal entre ejecuciones. Lo que sí se mantiene: con herramientas nunca falla al depurar una configuración ni en las subredes básicas, y sin ellas a veces sí.
+
+La pregunta que más falla es **expandir una dirección IPv6** (`2001:db8::1:0:0:1`): no hay ninguna herramienta para eso, así que el modelo la hace «de cabeza» y se equivoca. Es la siguiente herramienta que tiene sentido añadir. Los fallos de teoría son del propio modelo (por ejemplo, decir que el DR de OSPF lo decide «la IP más alta», cuando es el *Router ID* más alto).
+
+Conclusión honesta: el valor de Nodo no está en subir la nota del chat, sino en los **laboratorios**, donde la red la construye y la valida código determinista, no el modelo.
 
 Se reproduce con `bench\run_bench.py` y `--sin-herramientas`. Ver [README](../../README.md#medir-si-mejora).
 
