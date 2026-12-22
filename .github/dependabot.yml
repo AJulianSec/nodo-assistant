@@ -1,0 +1,22 @@
+# Dependabot: abre un pull request cuando sale una versión nueva (o un parche
+# de seguridad) de una dependencia. Agrupado para no llenar el repo de PRs.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /app/backend
+    schedule:
+      interval: weekly
+    groups:
+      python:
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /app/frontend
+    schedule:
+      interval: weekly
+    groups:
+      npm:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

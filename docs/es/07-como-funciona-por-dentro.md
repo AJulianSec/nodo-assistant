@@ -188,6 +188,23 @@ cd app\backend
 
 **140 tests**, sin necesidad del modelo: las respuestas de LM Studio se simulan con `httpx.MockTransport`. Cubren el streaming del chat, adjuntos, memoria, RAG, herramientas, el validador IOS, el diseñador de redes, la corrección, el `.pkt` y las defensas de seguridad.
 
+## Benchmark: ¿de verdad mejoran las herramientas?
+
+**Resultados reales (22-12-2026, Qwen3.5 9B en local):**
+
+| Categoría | Con herramientas | Sin herramientas |
+|---|:---:|:---:|
+| **Subredes difíciles** (VLSM encadenado) | **8/8** | 6/8 |
+| **Depurar configuraciones** | **5/5** | 4/5 |
+| Subredes (básico) | 8/8 | 7/8 |
+| Teoría CCNA con trampa | 7/8 | 8/8 |
+| Honestidad (comandos inventados) | 1/2 | 2/2 |
+| **Total banco básico / difícil** | **30/31 · 30/32** | 30/31 · 29/32 |
+
+**Cómo leerlo, sin maquillar:** las herramientas ganan donde hay un cálculo exacto (subredes, revisar una configuración). En la nota global la diferencia es pequeña, porque el modelo ya es bueno en teoría. Los fallos de teoría y de honestidad con herramientas **no usaron ninguna herramienta**: son errores del propio modelo y variación entre ejecuciones (es una sola pasada por modo). Por ejemplo, contestó que el DR de OSPF lo decide «la IP más alta», cuando es el *Router ID* más alto.
+
+Se reproduce con `bench\run_bench.py` y `--sin-herramientas`. Ver [README](../../README.md#medir-si-mejora).
+
 ## 9. Por dónde empezar a leer el código
 
 Si vas a leer el código por primera vez, este orden es el más corto para entenderlo todo:

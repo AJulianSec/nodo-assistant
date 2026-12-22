@@ -188,6 +188,23 @@ cd app\backend
 
 **140 tests**, no model needed: LM Studio's answers are simulated with `httpx.MockTransport`. They cover chat streaming, attachments, memory, RAG, tools, the IOS validator, the network designer, grading, the `.pkt` and the security defences.
 
+## Benchmark: do the tools really help?
+
+**Real results (22 Dec 2026, Qwen3.5 9B running locally):**
+
+| Category | With tools | Without tools |
+|---|:---:|:---:|
+| **Hard subnetting** (chained VLSM) | **8/8** | 6/8 |
+| **Debugging configurations** | **5/5** | 4/5 |
+| Subnetting (basic) | 8/8 | 7/8 |
+| CCNA theory traps | 7/8 | 8/8 |
+| Honesty (made-up commands) | 1/2 | 2/2 |
+| **Total basic / hard bank** | **30/31 · 30/32** | 30/31 · 29/32 |
+
+**How to read it, honestly:** tools win where there is an exact calculation (subnets, reviewing a configuration). The overall difference is small because the model is already good at theory. The theory and honesty misses in the tools run **did not use any tool**: they are the model's own errors plus run-to-run variance (one pass per mode). For example, it answered that the OSPF DR is chosen by "the highest IP", when it is the highest *Router ID*.
+
+Reproduce it with `bench\run_bench.py` and `--sin-herramientas`.
+
 ## 9. Where to start reading the code
 
 If you are reading the code for the first time, this is the shortest order to understand it all:

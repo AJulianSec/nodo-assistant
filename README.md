@@ -1,5 +1,7 @@
 # Nodo
 
+[![CI](https://github.com/AJulianSec/nodo-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/AJulianSec/nodo-assistant/actions/workflows/ci.yml) [![CodeQL](https://github.com/AJulianSec/nodo-assistant/actions/workflows/codeql.yml/badge.svg)](https://github.com/AJulianSec/nodo-assistant/actions/workflows/codeql.yml) ![Tests](https://img.shields.io/badge/tests-140-brightgreen) ![Licencia MIT](https://img.shields.io/badge/licencia-MIT-blue)
+
 > Asistente de IA local para redes, sistemas y ciberseguridad. Todo funciona en tu PC: el modelo, las conversaciones, la memoria y los documentos no salen de tu máquina.
 
 Nodo **no es un modelo de IA entrenado desde cero**. Es el sistema que hay alrededor de un modelo abierto (Qwen3.5 9B, ejecutado en local con LM Studio): instrucciones por perfil, herramientas que el modelo puede llamar, búsqueda en tus documentos (RAG), memoria a largo plazo y comprobaciones con código de lo que genera. Su punto fuerte son las redes y el **CCNA 200-301**: genera, valida y corrige laboratorios de Packet Tracer.
@@ -97,6 +99,19 @@ app\backend\.venv\Scripts\python bench\run_bench.py --sin-herramientas # para co
 
 Banco básico: 31 preguntas en 9 categorías (subredes, teoría CCNA, cálculo, razonamiento, cultura general, honestidad, documentos, memoria), corregidas automáticamente. Banco difícil (`--banco dificil`, 32 preguntas): VLSM encadenado, depurar configuraciones, trampas de examen, SOC, honestidad y prompt injection. Usa una base de datos temporal y guarda cada resultado en `bench/resultados/`. Pásalo antes y después de cada cambio importante.
 
+**Resultados reales (22-12-2026, Qwen3.5 9B en local):**
+
+| Categoría | Con herramientas | Sin herramientas |
+|---|:---:|:---:|
+| **Subredes difíciles** (VLSM encadenado) | **8/8** | 6/8 |
+| **Depurar configuraciones** | **5/5** | 4/5 |
+| Subredes (básico) | 8/8 | 7/8 |
+| Teoría CCNA con trampa | 7/8 | 8/8 |
+| Honestidad (comandos inventados) | 1/2 | 2/2 |
+| **Total banco básico / difícil** | **30/31 · 30/32** | 30/31 · 29/32 |
+
+**Cómo leerlo, sin maquillar:** las herramientas ganan donde hay un cálculo exacto (subredes, revisar una configuración). En la nota global la diferencia es pequeña, porque el modelo ya es bueno en teoría. Los fallos de teoría y de honestidad con herramientas **no usaron ninguna herramienta**: son errores del propio modelo y variación entre ejecuciones (es una sola pasada por modo). Por ejemplo, contestó que el DR de OSPF lo decide «la IP más alta», cuando es el *Router ID* más alto.
+
 ## Generar ejemplos en bloque
 
 ```powershell
@@ -130,6 +145,10 @@ cd app\backend
 - Resumen automático de conversaciones largas para no perder contexto.
 - Ejecución de código Python en un sandbox real.
 - Partir `main.py` en routers.
+
+## Seguridad
+
+Si encuentras una vulnerabilidad, no abras un issue público: sigue [SECURITY.md](SECURITY.md).
 
 ## Licencia
 
