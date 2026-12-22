@@ -102,6 +102,45 @@ class StreamingChatTests(unittest.IsolatedAsyncioTestCase):
             [("user", "Hola"), ("assistant", "Hola mundo.")],
         )
 
+    async def test_non_streaming_chat_returns_the_full_answer(self):
+        chunks = [
+            {"message": {"content": "Hola "}, "done": False},
+            {"message": {"content": "mundo."}, "done": False},
+            {"message": {}, "done": True},
+        ]
+
+        def handler(request):
+            body = "".join(f"{json.dumps(chunk)}\n" for chunk in chunks)
+            return httpx.Response(200, content=body)
+
+        with patch.object(
+            main.httpx,
+            "AsyncClient",
+            side_effect=self._client_factory(handler),
+        ):
+            result = await main.chat(main.ChatRequest(message="Hola"))
+
+        self.assertEqual(result["response"], "Hola mundo.")
+        self.assertTrue(result["conversation_id"])
+        self.assertEqual(
+            [(row["role"], row["content"]) for row in self._messages()],
+            [("user", "Hola"), ("assistant", "Hola mundo.")],
+        )
+
+    async def test_non_streaming_chat_reports_model_errors(self):
+        def handler(request):
+            raise httpx.ConnectError("sin conexión", request=request)
+
+        with patch.object(
+            main.httpx,
+            "AsyncClient",
+            side_effect=self._client_factory(handler),
+        ):
+            with self.assertRaises(HTTPException) as caught:
+                await main.chat(main.ChatRequest(message="Hola"))
+
+        self.assertEqual(caught.exception.status_code, 502)
+
     async def test_chat_generates_and_links_a_requested_ccna_lab(self):
         lab = type(
             "GeneratedLab",

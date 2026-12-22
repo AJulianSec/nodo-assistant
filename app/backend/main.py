@@ -2182,173 +2182,37 @@ async def _stream_chat(
 
 @app.post("/api/chat")
 async def chat(request: ChatRequest):
-    message = request.message.strip()
+    """Versión sin streaming: usa el mismo motor que /api/chat/stream
+    (herramientas, memoria, RAG y respuesta del razonamiento) y devuelve
+    la respuesta completa en un único JSON."""
+    streamed = await _stream_chat(request, [])
+    conversation_id = request.conversation_id
+    model = None
+    parts: list[str] = []
+    buffer = ""
+    async for chunk in streamed.body_iterator:
+        buffer += chunk.decode("utf-8") if isinstance(chunk, bytes) else chunk
+        while "\n\n" in buffer:
+            block, buffer = buffer.split("\n\n", 1)
+            if not block.startswith("data: "):
+                continue
+            event = json.loads(block.removeprefix("data: "))
+            kind = event.get("type")
+            if kind == "start":
+                conversation_id = event.get("conversation_id", conversation_id)
+                model = event.get("model")
+            elif kind == "token":
+                parts.append(str(event.get("content", "")))
+            elif kind == "error":
+                raise HTTPException(status_code=502, detail=event.get("detail"))
 
-    if not message:
-        raise HTTPException(
-            status_code=400,
-            detail="El mensaje no puede estar vacío"
-        )
-
-    with get_db() as db:
-        settings = read_settings(db)
-        if request.conversation_id:
-            conversation = conversation_exists(
-                db, request.conversation_id
-            )
-
-            if not conversation:
-                raise HTTPException(
-                    status_code=404,
-                    detail="Conversación no encontrada"
-                )
-
-            if conversation["profile"] != request.profile:
-                raise HTTPException(
-                    status_code=400,
-                    detail="El perfil no coincide con la conversación"
-                )
-
-            conversation_id = request.conversation_id
-
-        else:
-            conversation_id = str(uuid.uuid4())
-            timestamp = now()
-
-            db.execute("""
-                INSERT INTO conversations
-                (id, title, profile, created_at, updated_at)
-                VALUES (?, ?, ?, ?, ?)
-            """, (
-                conversation_id,
-                make_title(message),
-                request.profile,
-                timestamp,
-                timestamp
-            ))
-
-        db.execute("""
-            INSERT INTO messages
-            (id, conversation_id, role, content, created_at)
-            VALUES (?, ?, ?, ?, ?)
-        """, (
-            str(uuid.uuid4()),
-            conversation_id,
-            "user",
-            message,
-            now()
-        ))
-
-        history = db.execute("""
-            SELECT role, content
-            FROM messages
-            WHERE conversation_id = ?
-            ORDER BY created_at DESC, rowid DESC
-            LIMIT 30
-        """, (conversation_id,)).fetchall()
-
-        history = list(reversed(history))
-
-    if MODEL_PROVIDER == "lmstudio":
-        payload = {
-            "model": settings["model"],
-            "temperature": settings["temperature"],
-            "max_tokens": 2048,
-            "messages": [
-                {
-                    "role": "system",
-                    "content": _chat_system_prompt(request.profile, message),
-                },
-                *[
-                    {"role": item["role"], "content": item["content"]}
-                    for item in history
-                ],
-            ],
-            "stream": False,
-        }
-    else:
-        payload = {
-            "model": settings["model"],
-            "options": {
-                "temperature": settings["temperature"],
-                "num_ctx": settings["num_ctx"]
-            },
-            "messages": [
-                {
-                    "role": "system",
-                    "content": _chat_system_prompt(request.profile, message)
-                },
-                *[
-                    {"role": item["role"], "content": item["content"]}
-                    for item in history
-                ]
-            ],
-            "stream": False
-        }
-
-    try:
-        async with httpx.AsyncClient(timeout=180.0) as client:
-            response = await client.post(
-                _llm_chat_endpoint(),
-                json=payload
-            )
-            response.raise_for_status()
-            result = response.json()
-
-        if MODEL_PROVIDER == "lmstudio":
-            assistant_response = result["choices"][0]["message"]["content"]
-        else:
-            assistant_response = result["message"]["content"]
-
-        with get_db() as db:
-            db.execute("""
-                INSERT INTO messages
-                (id, conversation_id, role, content, created_at)
-                VALUES (?, ?, ?, ?, ?)
-            """, (
-                str(uuid.uuid4()),
-                conversation_id,
-                "assistant",
-                assistant_response,
-                now()
-            ))
-
-            db.execute("""
-                UPDATE conversations
-                SET title = CASE
-                        WHEN title = 'Nueva conversación' THEN ?
-                        ELSE title
-                    END,
-                    updated_at = ?
-                WHERE id = ?
-            """, (make_title(message), now(), conversation_id))
-
-        return {
-            "assistant": "Nodo",
-            "model": settings["model"],
-            "conversation_id": conversation_id,
-            "profile": request.profile,
-            "response": assistant_response
-        }
-
-    except httpx.ConnectError:
-        raise HTTPException(
-            status_code=503,
-            detail=f"No se puede conectar con {_llm_provider_name()}"
-        )
-
-    except httpx.HTTPStatusError as error:
-        raise HTTPException(
-            status_code=502,
-            detail=f"Error de {_llm_provider_name()}: {error.response.text}"
-        )
-
-    except httpx.TimeoutException:
-        raise HTTPException(
-            status_code=504,
-            detail=f"{_llm_provider_name()} ha tardado demasiado en responder"
-        )
-
+    return {
+        "assistant": "Nodo",
+        "model": model,
+        "conversation_id": conversation_id,
+        "profile": request.profile,
+        "response": "".join(parts),
+    }
 
 # --------------------------------------------------------------------------- #
 # Memoria, base de conocimiento y ajustes del asistente
