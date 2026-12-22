@@ -161,7 +161,7 @@ export default function BrainPanel({ apiUrl }: { apiUrl: string }) {
     <>
       <div className="settings-section">
         <div className="settings-section-heading">
-          <div><h3>Herramientas</h3><p>Lo que PacketMentor puede hacer mientras te responde</p></div>
+          <div><h3>Herramientas</h3><p>Lo que Nodo puede hacer mientras te responde</p></div>
         </div>
         <label className="brain-toggle">
           <input
@@ -194,7 +194,7 @@ export default function BrainPanel({ apiUrl }: { apiUrl: string }) {
 
       <div className="settings-section">
         <div className="settings-section-heading">
-          <div><h3>Memoria</h3><p>Lo que PacketMentor recuerda de ti en todas las conversaciones</p></div>
+          <div><h3>Memoria</h3><p>Lo que Nodo recuerda de ti en todas las conversaciones</p></div>
           <span className="model-count">{memories.length} recuerdos</span>
         </div>
         <form className="brain-row-form" onSubmit={addMemory}>
@@ -212,13 +212,13 @@ export default function BrainPanel({ apiUrl }: { apiUrl: string }) {
         <ul className="brain-list">
           {memories.length === 0 && (
             <li className="brain-empty">
-              Aún no hay recuerdos. Dile a PacketMentor «recuerda que…» o añádelos aquí.
+              Aún no hay recuerdos. Dile a Nodo «recuerda que…» o añádelos aquí.
             </li>
           )}
           {memories.map((memory) => (
             <li key={memory.id}>
               <span>{memory.content}</span>
-              <small>{memory.source === "adria" ? "guardado por PacketMentor" : "añadido por ti"}</small>
+              <small>{memory.source === "adria" ? "guardado por Nodo" : "añadido por ti"}</small>
               <button
                 className="brain-delete"
                 aria-label={`Borrar recuerdo: ${memory.content}`}
@@ -232,7 +232,7 @@ export default function BrainPanel({ apiUrl }: { apiUrl: string }) {
 
       <div className="settings-section">
         <div className="settings-section-heading">
-          <div><h3>Base de conocimiento</h3><p>Apuntes y documentos en los que PacketMentor busca antes de responder</p></div>
+          <div><h3>Base de conocimiento</h3><p>Apuntes y documentos en los que Nodo busca antes de responder</p></div>
           <span className="model-count">{knowledge?.documents.length ?? 0} documentos</span>
         </div>
         <div className="brain-actions">

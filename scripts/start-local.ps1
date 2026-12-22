@@ -1,4 +1,4 @@
-# Arranca PacketMentor en local: LM Studio (modelo), backend (FastAPI :8000) e interfaz (Next.js :3000).
+# Arranca Nodo en local: LM Studio (modelo), backend (FastAPI :8000) e interfaz (Next.js :3000).
 # Uso:  powershell -ExecutionPolicy Bypass -File scripts\start-local.ps1 [-ConOpenJarvis]
 #   -ConOpenJarvis  arranca tambien OpenJarvis (:8001 y :5173). Ojo: expone herramientas como
 #                   shell_exec y no tiene las defensas del backend; enciendelo solo cuando lo uses.

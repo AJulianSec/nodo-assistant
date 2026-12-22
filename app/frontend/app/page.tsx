@@ -9,7 +9,7 @@ import SettingsDialog from "./components/SettingsDialog";
 import { PROFILES, profileInfo, type ProfileId } from "./profiles";
 
 type ToolUse = { name: string; label?: string; ok?: boolean };
-// Recuerdo que PacketMentor propone: solo se guarda si el usuario pulsa «Guardar».
+// Recuerdo que Nodo propone: solo se guarda si el usuario pulsa «Guardar».
 type MemoryProposal = { content: string; state: "pending" | "saving" | "saved" | "dismissed" | "error"; error?: string };
 
 type Message = {
@@ -200,7 +200,7 @@ async function api<T>(path: string, init?: RequestInit): Promise<T> {
       },
     });
   } catch {
-    throw new Error("No se pudo conectar con PacketMentor. Comprueba que el backend esté iniciado.");
+    throw new Error("No se pudo conectar con Nodo. Comprueba que el backend esté iniciado.");
   }
 
   const data = (await response.json().catch(() => ({}))) as {
@@ -1071,7 +1071,7 @@ export default function Home() {
     }
   }
 
-  // El usuario confirma o descarta un recuerdo propuesto por PacketMentor.
+  // El usuario confirma o descarta un recuerdo propuesto por Nodo.
   // Solo «Guardar» escribe en la memoria, con la misma API que Ajustes.
   async function decideMemory(messageId: string | undefined, proposalIndex: number, save: boolean) {
     if (!messageId) return;
@@ -1133,7 +1133,7 @@ export default function Home() {
         <div className="brand">
           <div className="brand-mark">A</div>
           <div>
-            <div className="brand-name">Packet<span>Mentor</span></div>
+            <div className="brand-name">Nodo<span> AI</span></div>
             <div className="brand-caption">TU IA, TU ESPACIO</div>
           </div>
         </div>
@@ -1150,7 +1150,7 @@ export default function Home() {
             setSidebarOpen(false);
             setActiveView("adria");
           }}>
-            <span>←</span> Volver a PacketMentor
+            <span>←</span> Volver a Nodo
           </button>
         )}
 
@@ -1287,7 +1287,7 @@ export default function Home() {
             <div className="diagnostics-content">
               {serviceError && <p className="diagnostics-error" role="alert">{serviceError}</p>}
               <div className="diagnostic-row">
-                <span>PacketMentor API</span>
+                <span>Nodo API</span>
                 <strong className={services?.adria.online ? "status-online" : "status-offline"}>
                   {services?.adria.online ? "En línea" : services ? "Sin conexión" : "Comprobando"}
                 </strong>
@@ -1354,7 +1354,7 @@ export default function Home() {
           <div className="user-profile">
             <div className="avatar">AJ</div>
             <div className="user-details">
-              <div className="user-name">PacketMentor</div>
+              <div className="user-name">Nodo</div>
               <div className="user-plan">INSTANCIA LOCAL</div>
             </div>
             <span className="profile-menu">●</span>
@@ -1527,7 +1527,7 @@ export default function Home() {
                 <p className="openjarvis-description">
                   {activeView === "agents"
                     ? "Crea asistentes con instrucciones, herramientas y tareas programadas desde OpenJarvis."
-                    : "Tu asistente DAX funciona con OpenJarvis y ofrece chat y voz local. Se ejecuta junto a PacketMentor sin ocupar sus puertos."}
+                    : "Tu asistente DAX funciona con OpenJarvis y ofrece chat y voz local. Se ejecuta junto a Nodo sin ocupar sus puertos."}
                 </p>
 
                 {openJarvisError && (
@@ -1567,7 +1567,7 @@ export default function Home() {
                     </div>
                     <p>
                       Ejecuta el instalador oficial en PowerShell. Instalará OpenJarvis y sus dependencias;
-                      se omite el inicio automático para no interferir con el backend de PacketMentor.
+                      se omite el inicio automático para no interferir con el backend de Nodo.
                     </p>
                     <pre className="openjarvis-command">{OPENJARVIS_INSTALL_COMMAND}</pre>
                     <div className="openjarvis-actions">
@@ -1647,7 +1647,7 @@ export default function Home() {
                   <div className="message-body">
                     <div className="message-author">
                       {message.role === "assistant"
-                        ? currentProfile.id === "general" ? "PacketMentor" : `PacketMentor · ${currentProfile.name}`
+                        ? currentProfile.id === "general" ? "Nodo" : `Nodo · ${currentProfile.name}`
                         : "TÚ"}
                       <span>{message.role === "assistant" ? settings.model : "USUARIO"}</span>
                       {message.role === "assistant" && message.content && (
@@ -1691,7 +1691,7 @@ export default function Home() {
                         {message.memoryProposals!.map((proposal, proposalIndex) => (
                           <div className={`memory-proposal ${proposal.state}`} key={`${proposal.content}-${proposalIndex}`}>
                             <span className="memory-proposal-text">
-                              🧠 PacketMentor quiere recordar: «{proposal.content}»
+                              🧠 Nodo quiere recordar: «{proposal.content}»
                             </span>
                             {proposal.state === "pending" || proposal.state === "error" ? (
                               <span className="memory-proposal-actions">
@@ -1733,7 +1733,7 @@ export default function Home() {
                   <div className="message-avatar">A</div>
                   <div className="message-body">
                     <div className="message-author" aria-live="polite">
-                      PacketMentor <span>{streamingStarted ? "GENERANDO" : "CONECTANDO"}</span>
+                      Nodo <span>{streamingStarted ? "GENERANDO" : "CONECTANDO"}</span>
                     </div>
                     <div className="typing"><i /><i /><i /></div>
                   </div>
@@ -1779,12 +1779,12 @@ export default function Home() {
                   event.currentTarget.form?.requestSubmit();
                 }
               }}
-              aria-label="Mensaje para PacketMentor"
+              aria-label="Mensaje para Nodo"
               placeholder={currentProfile.id === "logs"
                 ? "Pega aquí el log, el evento o la alerta…"
                 : currentProfile.id === "casos" || currentProfile.id === "entrevista"
                   ? "Escribe tu respuesta…"
-                  : "Escribe un mensaje a PacketMentor..."}
+                  : "Escribe un mensaje a Nodo..."}
               rows={1}
               disabled={loading}
             />
@@ -1815,13 +1815,13 @@ export default function Home() {
                   aria-label={voiceEnabled ? "Desactivar conversación por voz" : "Iniciar conversación por voz"}
                   aria-pressed={voiceEnabled}
                   title={voiceEnabled
-                    ? voiceListening ? "Escuchando… pulsa para desactivar" : voiceSpeaking ? "PacketMentor está hablando" : "Desactivar conversación por voz"
-                    : "Hablar con PacketMentor"}
+                    ? voiceListening ? "Escuchando… pulsa para desactivar" : voiceSpeaking ? "Nodo está hablando" : "Desactivar conversación por voz"
+                    : "Hablar con Nodo"}
                   onClick={toggleVoiceConversation}
                 >{voiceListening ? "●" : voiceEnabled && voiceSpeaking ? "◖" : "🎙"}</button>
                 <span className="composer-hint">
                   {voiceEnabled
-                    ? voiceListening ? "Escuchando…" : voiceSpeaking ? "PacketMentor está hablando…" : "Conversación por voz activa"
+                    ? voiceListening ? "Escuchando…" : voiceSpeaking ? "Nodo está hablando…" : "Conversación por voz activa"
                     : "ENTER para enviar · SHIFT + ENTER para nueva línea"}
                 </span>
               </div>
@@ -1843,7 +1843,7 @@ export default function Home() {
             </div>
           </form>
           <div className="disclaimer">
-            Por defecto, PacketMentor usa un modelo local y guarda aquí las conversaciones y adjuntos. Si configuras un proveedor remoto, recibirá el contenido enviado. El dictado depende del navegador y podría procesarse externamente.
+            Por defecto, Nodo usa un modelo local y guarda aquí las conversaciones y adjuntos. Si configuras un proveedor remoto, recibirá el contenido enviado. El dictado depende del navegador y podría procesarse externamente.
           </div>
         </div>
           </>

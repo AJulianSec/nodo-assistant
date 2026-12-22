@@ -175,7 +175,7 @@ async function api<T>(path: string, init?: RequestInit): Promise<T> {
       headers: { ...(init?.body ? { "Content-Type": "application/json" } : {}), ...init?.headers },
     });
   } catch {
-    throw new Error("No se pudo conectar con el backend de PacketMentor.");
+    throw new Error("No se pudo conectar con el backend de Nodo.");
   }
   const data = (await response.json().catch(() => ({}))) as { detail?: unknown };
   if (!response.ok) {
@@ -574,11 +574,11 @@ export default function LabsPage() {
   return (
     <div className="labs-shell">
       <aside className="labs-sidebar">
-        <Link href="/" className="labs-back">← Volver a PacketMentor</Link>
+        <Link href="/" className="labs-back">← Volver a Nodo</Link>
         <h1 className="labs-title">Laboratorios <span>CCNA</span></h1>
         <p className="labs-subtitle">
           {blueprint ? `${blueprint.exam} v${blueprint.version}. ` : ""}
-          La IA diseña el laboratorio y PacketMentor lo valida antes de dártelo.
+          La IA diseña el laboratorio y Nodo lo valida antes de dártelo.
         </p>
         {detail && (
           <button type="button" className="labs-secondary labs-full labs-guide-link" onClick={() => { setDetail(null); void loadStatus(); }}>
@@ -600,7 +600,7 @@ export default function LabsPage() {
             />
           </label>
           <div className="labs-hint">
-            Pulsa una vez y PacketMentor genera, valida, corrige y guarda el laboratorio. Las opciones se infieren del texto.
+            Pulsa una vez y Nodo genera, valida, corrige y guarda el laboratorio. Las opciones se infieren del texto.
             Las correcciones anteriores ayudan a adaptar las siguientes prácticas; no se reentrena el modelo.
           </div>
 
@@ -648,7 +648,7 @@ export default function LabsPage() {
                 <select className="labs-select" value={scale} onChange={(e) => setScale(e.target.value)}>
                   <option value="auto">Automático (según la petición)</option>
                   <option value="small">Pequeña: la IA escribe todo el laboratorio</option>
-                  <option value="large">Grande: la IA diseña y PacketMentor construye la red</option>
+                  <option value="large">Grande: la IA diseña y Nodo construye la red</option>
                 </select>
               </label>
               <label className="labs-check">
@@ -1016,7 +1016,7 @@ export default function LabsPage() {
             {tab === "vivo" && (
               <section>
                 <p className="labs-hint">
-                  PacketMentor se conecta por SSH a tus routers y switches de laboratorio (solo IPs privadas), ejecuta los show
+                  Nodo se conecta por SSH a tus routers y switches de laboratorio (solo IPs privadas), ejecuta los show
                   y te corrige. Las contraseñas no se guardan.
                   {lab.platform === "iol"
                     ? " Con Containerlab, pega la salida de «containerlab inspect --format json» para rellenar las IPs."
@@ -1175,7 +1175,7 @@ function GradeView({ grade }: { grade: GradeResult | null }) {
           <div>
             <div>
               {r.description}{" "}
-              <span className="labs-badge" title={r.source === "ia" ? "Comprobación propuesta por la IA: puede estar mal planteada" : "Comprobación generada por PacketMentor a partir del direccionamiento"}>
+              <span className="labs-badge" title={r.source === "ia" ? "Comprobación propuesta por la IA: puede estar mal planteada" : "Comprobación generada por Nodo a partir del direccionamiento"}>
                 {r.source === "ia" ? "IA" : "auto"}
               </span>
             </div>
@@ -1227,7 +1227,7 @@ function Guide({ status, checking, generating, elapsed, trainingRunning, onCheck
       <div className="labs-guide">
         <h2>Cómo empezar</h2>
         <div className="labs-error">
-          No se puede hablar con el backend de PacketMentor. Arráncalo (ver docs/LABORATORIOS.md) y pulsa «Comprobar de nuevo».
+          No se puede hablar con el backend de Nodo. Arráncalo (ver docs/LABORATORIOS.md) y pulsa «Comprobar de nuevo».
         </div>
         <button type="button" className="labs-button" onClick={onCheck} disabled={checking}>
           {checking ? "Comprobando…" : "Comprobar de nuevo"}
@@ -1260,7 +1260,7 @@ function Guide({ status, checking, generating, elapsed, trainingRunning, onCheck
               <li>En la pestaña <strong>Developer</strong>, pulsa <strong>Start Server</strong> (puerto 1234).</li>
             </ol>
             <p className="labs-hint">
-              Sin modelo también puedes seguir: las redes de los pasos 2 marcadas como «funciona sin IA» las construye PacketMentor sola.
+              Sin modelo también puedes seguir: las redes de los pasos 2 marcadas como «funciona sin IA» las construye Nodo solo.
             </p>
           </>
         )}
@@ -1271,7 +1271,7 @@ function Guide({ status, checking, generating, elapsed, trainingRunning, onCheck
 
       <Step n={2} state={status.labs ? "done" : "todo"} title="Genera un laboratorio">
         <p>
-          Pulsa uno de estos ejemplos y PacketMentor lo crea entero: topología, IPs, tareas, solución oculta y el archivo
+          Pulsa uno de estos ejemplos y Nodo lo crea entero: topología, IPs, tareas, solución oculta y el archivo
           <span className="labs-mono"> .pkt</span>. También puedes escribir el tuyo en «Nuevo laboratorio», a la izquierda.
         </p>
         <div className="labs-quick">
@@ -1305,7 +1305,7 @@ function Guide({ status, checking, generating, elapsed, trainingRunning, onCheck
           </li>
           <li>
             Ve a la pestaña <strong>Corregir</strong>, ejecuta en cada equipo los <span className="labs-mono">show</span> que te pide y
-            pega la salida. PacketMentor te pone nota.
+            pega la salida. Nodo te pone nota.
           </li>
         </ol>
         <button type="button" className="labs-secondary" onClick={onOpenLast} disabled={!status.labs}>
@@ -1313,9 +1313,9 @@ function Guide({ status, checking, generating, elapsed, trainingRunning, onCheck
         </button>
       </Step>
 
-      <Step n={4} state={examples ? "done" : ready ? "todo" : "off"} title="Entrena a PacketMentor (opcional)">
+      <Step n={4} state={examples ? "done" : ready ? "todo" : "off"} title="Mejora a Nodo con ejemplos (opcional)">
         <p>
-          PacketMentor genera laboratorios ella sola, apunta los errores que comete y guarda los que le salen bien para hacerlo
+          Nodo genera laboratorios él solo, apunta los errores que comete y guarda los que le salen bien para hacerlo
           mejor la próxima vez. Tus notas del paso 3 también le enseñan. Ejemplos aprendidos: <strong>{examples}</strong>.
         </p>
         <button type="button" className="labs-button" onClick={onTrain} disabled={!ready && !trainingRunning}>

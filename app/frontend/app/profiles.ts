@@ -1,4 +1,4 @@
-// Modos de PacketMentor en la interfaz. Las instrucciones de cada modo están en
+// Modos de Nodo en la interfaz. Las instrucciones de cada modo están en
 // app/backend/assistant/profiles.py: los `id` deben coincidir (lo comprueba
 // tests/test_profiles.py del backend).
 
@@ -91,7 +91,7 @@ export const PROFILES: ProfileInfo[] = [
     accent: "#ff7a6b",
     eyebrow: "SIMULACIÓN DE INCIDENTES",
     title: "Tú eres el técnico",
-    description: "Pasa algo en la empresa y tienes que resolverlo. PacketMentor hace de sistemas, usuarios, jefe y atacante. Nadie te dice la causa.",
+    description: "Pasa algo en la empresa y tienes que resolverlo. Nodo hace de sistemas, usuarios, jefe y atacante. Nadie te dice la causa.",
     steps: [
       "Elige un incidente o deja que te sorprenda",
       "Escribe lo que harías: comandos, preguntas, decisiones",
@@ -133,7 +133,7 @@ export const PROFILES: ProfileInfo[] = [
     accent: "#60a5fa",
     eyebrow: "MODO ANALISTA SOC",
     title: "¿Qué ha pasado aquí?",
-    description: "Pega un log, un evento de Windows o una alerta y PacketMentor te enseña a leerlo como un analista de seguridad.",
+    description: "Pega un log, un evento de Windows o una alerta y Nodo te enseña a leerlo como un analista de seguridad.",
     steps: [
       "Pega el log, el evento o las cabeceras del correo",
       "Recibe el veredicto, la línea temporal y qué hacer",

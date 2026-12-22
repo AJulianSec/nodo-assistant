@@ -1,8 +1,21 @@
-# PacketMentor
+# Nodo
 
-> Asistente local para el CCNA 200-301: genera, valida y corrige laboratorios de Packet Tracer con un modelo que corre en tu PC.
+> Asistente de IA local para redes, sistemas y ciberseguridad. Todo funciona en tu PC: el modelo, las conversaciones, la memoria y los documentos no salen de tu máquina.
 
-Asistente personal que funciona **entero en tu PC**: el modelo, las conversaciones, la memoria y los documentos no salen de tu máquina. Está especializado en redes y en el **CCNA 200-301**.
+Nodo **no es un modelo de IA entrenado desde cero**. Es el sistema que hay alrededor de un modelo abierto (Qwen3.5 9B, ejecutado en local con LM Studio): instrucciones por perfil, herramientas que el modelo puede llamar, búsqueda en tus documentos (RAG), memoria a largo plazo y comprobaciones con código de lo que genera. Su punto fuerte son las redes y el **CCNA 200-301**: genera, valida y corrige laboratorios de Packet Tracer.
+
+## Cómo funciona
+
+| Capa | Qué hace | Origen |
+|---|---|---|
+| Modelo | Entiende y redacta el texto | Qwen3.5 9B, modelo abierto ya entrenado |
+| Perfiles | Le dicen cómo comportarse: general, tutor, SOC, CyberLab... | Este proyecto |
+| Herramientas | Calculan y validan con código: subredes, configuraciones IOS, fechas... | Este proyecto |
+| RAG | Busca en tus apuntes antes de responder (BM25 + embeddings) | Este proyecto |
+| Memoria | Guarda lo que confirmas con «Guardar» | Este proyecto |
+| Laboratorios | Genera el lab, lo valida, lo repara y crea el `.pkt` | Este proyecto |
+
+El modelo se equivoca en cálculos y detalles; por eso todo lo comprobable (subredes, VLAN, configuraciones) lo verifica código, no el modelo.
 
 ## Qué hace hoy
 
@@ -10,10 +23,10 @@ Asistente personal que funciona **entero en tu PC**: el modelo, las conversacion
 |---|---|
 | **Chat** | Streaming, historial, dos perfiles (General y CyberLab), adjuntos PDF/DOCX/XLSX/PPTX/ZIP e imágenes. |
 | **Herramientas** | El modelo decide cuándo usarlas: calculadora exacta, calculadora de subredes IPv4/IPv6 (con división en subredes), **validador de configuraciones IOS** (ACL mal ordenadas, NAT, SSH, wildcards, subredes solapadas y consejos de bastionado; `labs/config_audit.py`), búsqueda en tus documentos, memoria y fecha. Opcional: búsqueda web y lectura de páginas (desactivado por defecto). |
-| **Memoria** | Cuando le dices «recuerda que…», PacketMentor te propone el recuerdo y se guarda al pulsar «Guardar»; luego lo usa en todas las conversaciones. Se ven y se borran en Ajustes. |
+| **Memoria** | Cuando le dices «recuerda que…», Nodo te propone el recuerdo y se guarda al pulsar «Guardar»; luego lo usa en todas las conversaciones. Se ven y se borran en Ajustes. |
 | **Base de conocimiento (RAG)** | Sube apuntes y PDFs desde Ajustes o déjalos en `shared/knowledge/`. Búsqueda híbrida: BM25 (SQLite FTS5) + embeddings locales (`nomic-embed` en LM Studio), combinadas con Reciprocal Rank Fusion. Los fragmentos relevantes se añaden solos a la respuesta. |
 | **Laboratorios CCNA** | Genera laboratorios, los valida con código (subredes, VLAN, IOS), los repara, te corrige con las salidas `show` y crea `.pkt` nativos en Packet Tracer. Ver [docs/LABORATORIOS.md](docs/LABORATORIOS.md). |
-| **Autoentrenamiento** | Cada laboratorio deja ejemplos y errores frecuentes que mejoran los siguientes. No cambia los pesos del modelo; exporta un dataset JSONL para un fine-tuning QLoRA cuando haya ≥ 200 ejemplos. |
+| **Mejora con ejemplos** | Cada laboratorio deja ejemplos y errores frecuentes que se usan como ejemplos en los siguientes (*few-shot*). No cambia los pesos del modelo; exporta un dataset JSONL para un fine-tuning QLoRA cuando haya ≥ 200 ejemplos. |
 | **Agentes** | Integración con OpenJarvis (agentes, voz). |
 
 ## Arquitectura
@@ -71,7 +84,7 @@ cd app\backend; .\.venv\Scripts\python -m pytest -q
 - Sin autenticación: pensado solo para `localhost`. No expongas los puertos 8000 ni 3000 a la red.
 - El backend rechaza cabeceras `Host` ajenas (anti DNS rebinding) y peticiones POST/PUT/DELETE con un `Origin` que no sea la propia interfaz (anti CSRF). Ver `app/backend/security/local_guard.py`; se amplía con `ADRIA_ALLOWED_HOSTS` y `ADRIA_ALLOWED_ORIGINS`.
 - OpenJarvis (:8001) no tiene estas defensas y expone herramientas como `shell_exec`: arráncalo solo cuando lo uses (`start-local.ps1 -ConOpenJarvis`).
-- Contra prompt injection: PacketMentor solo *propone* recuerdos y tú los confirmas con «Guardar»; el texto de documentos y webs entra en el prompt entre marcas `DATOS_NO_CONFIABLES` con un id aleatorio (`app/backend/security/untrusted.py`). Reduce el riesgo, no lo elimina.
+- Contra prompt injection: Nodo solo *propone* recuerdos y tú los confirmas con «Guardar»; el texto de documentos y webs entra en el prompt entre marcas `DATOS_NO_CONFIABLES` con un id aleatorio (`app/backend/security/untrusted.py`). Reduce el riesgo, no lo elimina.
 - Dependencias: `app/backend/requirements.lock` fija las versiones exactas probadas. Audítalas con `powershell -ExecutionPolicy Bypass -File scripts\auditar-dependencias.ps1`.
 - La búsqueda semántica recorre los vectores en Python puro: va bien hasta unas decenas de miles de fragmentos.
 
@@ -84,4 +97,4 @@ cd app\backend; .\.venv\Scripts\python -m pytest -q
 
 ## Licencia
 
-[MIT](LICENSE). Las variables de entorno y la carpeta de datos conservan el prefijo `ADRIA` del nombre original del proyecto.
+[MIT](LICENSE). Las variables de entorno y la carpeta de datos conservan el prefijo `ADRIA`, el nombre con el que empezó el proyecto.
