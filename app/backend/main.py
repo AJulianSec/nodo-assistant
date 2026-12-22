@@ -1,3 +1,25 @@
+"""Backend de Nodo: API local (FastAPI) entre la interfaz y el modelo.
+
+Qué hay en este archivo, de arriba abajo:
+
+1. Configuración y defensas: proveedor del modelo (LM Studio u Ollama),
+   rutas de datos y los middleware de `security/local_guard.py` (Host y
+   Origin permitidos, contra DNS rebinding y CSRF).
+2. Base de datos SQLite: conversaciones, mensajes, ajustes y adjuntos.
+3. Adjuntos: extracción de texto de PDF, DOCX, XLSX, PPTX y ZIP, con límites
+   de tamaño para que un archivo no llene el contexto del modelo.
+4. Chat (`_stream_chat`): el corazón. Ver su docstring para el recorrido de
+   un mensaje paso a paso.
+5. Memoria, base de conocimiento y ajustes del asistente (`assistant/`).
+6. Laboratorios CCNA: se montan desde `labs/router.py` bajo `/api/labs`.
+7. OpenJarvis (opcional): agentes y voz, solo si se arranca con
+   `scripts/start-local.ps1 -ConOpenJarvis`.
+
+El texto que no escribe el usuario (documentos, páginas web, resultados de
+herramientas) se envuelve con `security/untrusted.py` para que el modelo lo
+trate como datos y no como órdenes (defensa contra inyección de prompts).
+"""
+
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
@@ -1556,6 +1578,27 @@ async def stream_chat_with_files(
 async def _stream_chat(
     request: ChatRequest, attachments: list[ChatAttachment]
 ):
+    """Responde a un mensaje en streaming (eventos SSE). Recorrido:
+
+    1. Guarda el mensaje del usuario (y el texto de sus adjuntos) en SQLite.
+    2. Si pide un laboratorio CCNA desde un perfil técnico, lo delega en
+       `labs/` y responde con el enlace en lugar de llamar al chat.
+    3. Recupera el historial y busca en la base de conocimiento (RAG híbrido:
+       BM25 + embeddings, fusionados con RRF). Los fragmentos se añaden al
+       prompt de sistema marcados como datos no confiables.
+    4. Monta el prompt de sistema: perfil + fecha + recuerdos guardados.
+    5. Bucle de herramientas (hasta MAX_TOOL_ROUNDS rondas): el modelo puede
+       pedir `calcular_subred`, `validar_config`, `buscar_conocimiento`... Las
+       ejecuta `assistant/tools.py` con código y su resultado vuelve al modelo.
+    6. Emite los eventos: `start`, `thinking`, `token` (texto), `tool_start` y
+       `tool_result`, `memory_proposal`
+       (un recuerdo que solo se guarda si el usuario pulsa «Guardar»),
+       `done` o `error`.
+    7. Al terminar, o si el usuario corta, guarda la respuesta (`finalize`).
+
+    Con modelos que razonan (Qwen3.5), si el texto final llega vacío pero el
+    razonamiento contiene la respuesta, se usa ese razonamiento.
+    """
     message = request.message.strip()
     if not message and not attachments:
         raise HTTPException(

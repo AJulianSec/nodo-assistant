@@ -30,7 +30,7 @@ def check_host_allowed(host: str) -> None:
         raise LiveError(f"'{host}' no es una IP. Usa la IP de gestión del equipo del laboratorio.") from error
     if not (address.is_private or address.is_loopback or address.is_link_local):
         raise LiveError(
-            f"{host} no es una dirección privada. Por seguridad ADRIA solo se conecta a equipos de laboratorio."
+            f"{host} no es una dirección privada. Por seguridad Nodo solo se conecta a equipos de laboratorio."
         )
 
 
@@ -135,7 +135,7 @@ async def deploy(lab: Lab, devices: dict[str, DeviceAccess], which: str) -> dict
 
 
 def inventory_from_clab(inspect_json: str, lab: Lab, username: str, password: str) -> dict[str, dict]:
-    """Convierte la salida de `containerlab inspect --format json` en el inventario de ADRIA."""
+    """Convierte la salida de `containerlab inspect --format json` en el inventario de Nodo."""
     try:
         data = json.loads(inspect_json)
     except json.JSONDecodeError as error:

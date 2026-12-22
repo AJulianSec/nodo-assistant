@@ -251,6 +251,14 @@ def _check_config_line(ctx: _Context, device: str, line: str, state: dict, where
         tokens = tokens[1:]
         first = tokens[0].lower()
 
+    # hostname y domain-name: IOS solo acepta ASCII (letras, números, guion, punto)
+    name_cmd = " ".join(t.lower() for t in tokens[:2])
+    if first == "hostname" or name_cmd in ("ip domain-name", "ip domain") or first == "domain-name":
+        value = tokens[-1]
+        if len(tokens) >= 2 and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.-]*", value):
+            ctx.error(where, f"'{stripped}': '{value}' no es válido en IOS; usa solo letras sin tilde, números, guion y punto.")
+            return
+
     if "/" in stripped and re.search(r"\bip address \d+\.\d+\.\d+\.\d+/\d+", stripped):
         ctx.error(where, f"'{stripped}': IOS no acepta prefijos /n en 'ip address'; usa máscara (255.255.255.0).")
         return

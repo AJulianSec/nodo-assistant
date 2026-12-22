@@ -30,7 +30,7 @@ body{font:14px sans-serif;background:#101827;color:#e5e7eb;padding:16px}
 #state{color:#93c5fd}#detail{color:#9ca3af;white-space:pre-wrap}
 </style></head>
 <body><strong>ADRIA · Packet Tracer</strong>
-<p id="state">Conectando con ADRIA…</p><pre id="detail"></pre>
+<p id="state">Conectando con Nodo…</p><pre id="detail"></pre>
 <script>
 var state = document.getElementById("state");
 var detail = document.getElementById("detail");
@@ -60,9 +60,9 @@ window.adriaChecksComplete = async function(result) {
     });
     var body = await response.json();
     if (!response.ok) throw new Error(body.detail || "No se pudo registrar la corrección.");
-    show("Corregido: " + body.score + "% (" + body.passed + "/" + body.evaluated + ")", "Mira el resultado en ADRIA.");
+    show("Corregido: " + body.score + "% (" + body.passed + "/" + body.evaluated + ")", "Mira el resultado en Nodo.");
   } catch (error) {
-    show("No se pudo enviar la corrección a ADRIA.", error.message);
+    show("No se pudo enviar la corrección a Nodo.", error.message);
   } finally {
     busy = false;
   }
@@ -87,7 +87,7 @@ async function poll() {
       $se("buildLab", JSON.stringify(body.job), id);
     });
   } catch (error) {
-    show("Esperando la conexión con ADRIA.", error.message);
+    show("Esperando la conexión con Nodo.", error.message);
   }
 }
 window.adriaJobComplete = async function(result) {
@@ -103,7 +103,7 @@ window.adriaJobComplete = async function(result) {
     show(result.status === "succeeded" ? "Archivo .pkt creado." : "No se pudo crear el archivo .pkt.",
       result.status === "succeeded" ? body.output_path : (result.error || body.error || ""));
   } catch (error) {
-    show("No se pudo comunicar el resultado a ADRIA.", error.message);
+    show("No se pudo comunicar el resultado a Nodo.", error.message);
   } finally {
     busy = false;
   }
@@ -226,8 +226,8 @@ def _reward(lab_id: str, result: dict) -> None:
 
 def _template_lab() -> Lab:
     return Lab(
-        title="Plantilla de modelos de ADRIA",
-        scenario="Un equipo de cada modelo para que ADRIA genere archivos .pkt sin abrir Packet Tracer.",
+        title="Plantilla de modelos de Nodo",
+        scenario="Un equipo de cada modelo para que Nodo genere archivos .pkt sin abrir Packet Tracer.",
         topic_ids=["2.1"], difficulty="basico", platform="packet_tracer", objectives=["Plantilla"],
         devices=pktbuilder.TEMPLATE_DEVICES, links=[], addressing=[], tasks=[], solution_configs=[],
     )
@@ -372,7 +372,7 @@ class SelfTrainRequest(BaseModel):
 
 @router.get("/selftrain")
 async def selftrain_status():
-    """Lo que ADRIA ha aprendido: ejemplos buenos, errores frecuentes y estado del bucle."""
+    """Lo que Nodo ha aprendido: ejemplos buenos, errores frecuentes y estado del bucle."""
     return selftrain.stats()
 
 

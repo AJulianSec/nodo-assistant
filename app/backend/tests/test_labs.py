@@ -132,6 +132,34 @@ class ValidatorTests(unittest.TestCase):
         self.assertIn("prefijos /n", found)
         self.assertIn("no coincide con la tabla", found)
 
+    def test_detects_non_ascii_hostname_and_domain(self):
+        data = copy.deepcopy(GOOD_LAB)
+        data["solution_configs"][0]["config"] = "hostname Córdoba-R1\nip domain-name Nóvalia.local"
+        found = " ".join(errors(validator.validate(Lab.model_validate(data))))
+        self.assertIn("Córdoba-R1", found)
+        self.assertIn("Nóvalia.local", found)
+
+    def test_design_turns_company_into_a_dns_label(self):
+        from labs import design
+
+        def intent(company):
+            return design.Intent(
+                title="Prueba", scenario="Prueba", company=company,
+                sites=[{"name": "Madrid", "departments": [{"name": "Ventas"}]}],
+            )
+
+        self.assertEqual(intent("Nóvalia S.L.").company, "novalia-s-l")
+        self.assertEqual(intent("¡¡!!").company, "empresa")
+
+    def test_topology_svg_is_layered_with_legend(self):
+        lab = Lab.model_validate(GOOD_LAB)
+        svg = "\n".join(export.topology_svg(lab))
+        self.assertTrue(svg.startswith("<svg"))
+        self.assertIn(f"{len(lab.devices)} equipos", svg)
+        self.assertIn("Router", svg)  # leyenda
+        self.assertNotIn("GigabitEthernet", svg)  # interfaces abreviadas como en IOS
+        self.assertEqual(export._short_if("GigabitEthernet0/1"), "Gi0/1")
+
     def test_detects_bad_mask_wildcard_and_route(self):
         data = copy.deepcopy(GOOD_LAB)
         data["solution_configs"][0]["config"] += (

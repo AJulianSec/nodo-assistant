@@ -1,5 +1,9 @@
 "use client";
 
+// Laboratorios CCNA: guía de 4 pasos, generación (POST /api/labs/generate), pestañas
+// Enunciado / Corregir / Laboratorio en vivo / Solución, progreso por dominio del
+// temario y «Mejora con ejemplos». El backend de esta página está en app/backend/labs/.
+
 import Link from "next/link";
 import { type FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import "./labs.css";
@@ -968,7 +972,7 @@ export default function LabsPage() {
                   <div className="labs-pt-live">
                     <strong>Corregir desde Packet Tracer (en directo)</strong>
                     <p className="labs-hint">
-                      Deja abierto en Packet Tracer el .pkt de este laboratorio con el módulo de ADRIA activo. ADRIA
+                      Deja abierto en Packet Tracer el .pkt de este laboratorio con el módulo de ADRIA activo. Nodo
                       ejecuta los <span className="labs-mono">show</span> en tus routers y switches y te dice qué tareas
                       están bien, sin copiar ni pegar nada.
                     </p>

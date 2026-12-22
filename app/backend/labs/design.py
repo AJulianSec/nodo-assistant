@@ -19,7 +19,7 @@ import unicodedata
 from dataclasses import dataclass, field
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from .models import Check, Device, DeviceConfig, Fault, Lab, Link, Address, Task, Vlan
 
@@ -59,6 +59,14 @@ class Intent(BaseModel):
     port_security: bool = False
     pcs_per_department: int = Field(default=2, ge=1, le=24)
     company: str = Field(default="norvalia", description="Nombre corto para el dominio, sin espacios")
+
+    @field_validator("company")
+    @classmethod
+    def _company_as_dns_label(cls, value: str) -> str:
+        """El modelo puede devolver «Nóvalia S.L.»; IOS solo acepta ASCII en
+        `ip domain-name`, así que se deja una etiqueta DNS válida: «novalia-sl»."""
+        label = re.sub(r"[^a-z0-9-]+", "-", _ascii(value).lower()).strip("-")
+        return label[:30].strip("-") or "empresa"
 
 
 class DesignError(ValueError):

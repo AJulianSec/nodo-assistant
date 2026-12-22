@@ -4,6 +4,13 @@
 
 Nodo **no es un modelo de IA entrenado desde cero**. Es el sistema que hay alrededor de un modelo abierto (Qwen3.5 9B, ejecutado en local con LM Studio): instrucciones por perfil, herramientas que el modelo puede llamar, búsqueda en tus documentos (RAG), memoria a largo plazo y comprobaciones con código de lo que genera. Su punto fuerte son las redes y el **CCNA 200-301**: genera, valida y corrige laboratorios de Packet Tracer.
 
+> 📚 **Documentación paso a paso** (instalación, uso, laboratorios y cómo funciona por dentro, con capturas): **[Español](docs/es/README.md)** · **[English](docs/en/README.md)**
+>
+> 🇬🇧 *Nodo is a local AI assistant for networking and cybersecurity built around an open model (Qwen3.5 9B). It generates and validates CCNA labs for Packet Tracer. [Read the English guide](docs/en/README.md).*
+
+<p align="center"><img src="docs/img/topologia-3-sedes.png" alt="Red de 3 sedes generada y validada por Nodo" width="100%"></p>
+<p align="center"><i>Red de 3 sedes generada por Nodo a partir de una frase: 51 equipos, 2039 líneas IOS y 0 errores de validación. <a href="docs/es/06-generacion-de-redes.md">Cómo lo hace</a>.</i></p>
+
 ## Cómo funciona
 
 | Capa | Qué hace | Origen |
@@ -49,7 +56,7 @@ Capturas reales de Nodo funcionando en local con Qwen3.5 9B. Los apuntes, recuer
 | **Herramientas** | El modelo decide cuándo usarlas: calculadora exacta, calculadora de subredes IPv4/IPv6 (con división en subredes), **validador de configuraciones IOS** (ACL mal ordenadas, NAT, SSH, wildcards, subredes solapadas y consejos de bastionado; `labs/config_audit.py`), búsqueda en tus documentos, memoria y fecha. Opcional: búsqueda web y lectura de páginas (desactivado por defecto). |
 | **Memoria** | Cuando le dices «recuerda que…», Nodo te propone el recuerdo y se guarda al pulsar «Guardar»; luego lo usa en todas las conversaciones. Se ven y se borran en Ajustes. |
 | **Base de conocimiento (RAG)** | Sube apuntes y PDFs desde Ajustes o déjalos en `shared/knowledge/`. Búsqueda híbrida: BM25 (SQLite FTS5) + embeddings locales (`nomic-embed` en LM Studio), combinadas con Reciprocal Rank Fusion. Los fragmentos relevantes se añaden solos a la respuesta. |
-| **Laboratorios CCNA** | Genera laboratorios, los valida con código (subredes, VLAN, IOS), los repara, te corrige con las salidas `show` y crea `.pkt` nativos en Packet Tracer. Ver [docs/LABORATORIOS.md](docs/LABORATORIOS.md). |
+| **Laboratorios CCNA** | Genera laboratorios, los valida con código (subredes, VLAN, IOS), los repara, te corrige con las salidas `show` y crea `.pkt` nativos en Packet Tracer. Ver la [guía de laboratorios](docs/es/05-laboratorios-ccna.md). |
 | **Mejora con ejemplos** | Cada laboratorio deja ejemplos y errores frecuentes que se usan como ejemplos en los siguientes (*few-shot*). No cambia los pesos del modelo; exporta un dataset JSONL para un fine-tuning QLoRA cuando haya ≥ 200 ejemplos. |
 | **Agentes** | Integración con OpenJarvis (agentes, voz). |
 
@@ -60,7 +67,7 @@ app/backend/     FastAPI (Python 3.13)
   main.py          chat, conversaciones, modelos, ajustes, OpenJarvis
   assistant/       memoria, base de conocimiento y herramientas del chat
   labs/            generador, validador y corrector de laboratorios CCNA
-  tests/           pytest (100 tests)
+  tests/           pytest (140 tests)
 app/frontend/    Next.js 16 + React 19
 bench/           banco de pruebas con nota automática
 scripts/         arranque y autoentrenamiento
@@ -72,9 +79,12 @@ Modelo por defecto: **Qwen3.5 9B** en LM Studio (16k de contexto) y `text-embedd
 
 ## Puesta en marcha
 
+Guía completa, probada desde un clon limpio: [docs/es/01-instalacion.md](docs/es/01-instalacion.md). En resumen:
+
 1. En LM Studio, descarga `qwen3.5-9b` y `text-embedding-nomic-embed-text-v1.5`.
-2. Arranca todo: `powershell -ExecutionPolicy Bypass -File scripts\start-local.ps1` (añade `-ConOpenJarvis` solo si vas a usar los agentes y la voz)
-3. Abre http://127.0.0.1:3000
+2. Prepara el backend y la interfaz: `cd app\backend; python -m venv .venv; .\.venv\Scripts\python -m pip install -r requirements.txt` y `cd ..\frontend; npm ci; npx next build`.
+3. Arranca todo: `powershell -ExecutionPolicy Bypass -File scripts\start-local.ps1` (añade `-ConOpenJarvis` solo si vas a usar los agentes y la voz)
+4. Abre http://127.0.0.1:3000
 
 Tras cambiar el frontend: `cd app\frontend; npx next build`.
 
@@ -98,7 +108,9 @@ Con el backend encendido, genera laboratorios de todo el temario en segundo plan
 ## Tests
 
 ```powershell
-cd app\backend; .\.venv\Scripts\python -m pytest -q
+cd app\backend
+.\.venv\Scripts\python -m pip install -r requirements-dev.txt   # añade pytest
+.\.venv\Scripts\python -m pytest -q                              # 140 passed
 ```
 
 ## Límites conocidos
@@ -114,7 +126,7 @@ cd app\backend; .\.venv\Scripts\python -m pytest -q
 
 ## Próximos pasos
 
-- Fine-tuning QLoRA con el dataset del autoentrenamiento cuando haya ≥ 200 ejemplos buenos.
+- Fine-tuning QLoRA con el dataset de «Mejora con ejemplos» cuando haya ≥ 200 ejemplos buenos.
 - Resumen automático de conversaciones largas para no perder contexto.
 - Ejecución de código Python en un sandbox real.
 - Partir `main.py` en routers.

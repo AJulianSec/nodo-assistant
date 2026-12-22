@@ -1,4 +1,4 @@
-"""Persistencia de laboratorios e intentos en la misma base SQLite de ADRIA."""
+"""Persistencia de laboratorios e intentos en la misma base SQLite de Nodo."""
 
 import json
 import sqlite3
@@ -224,7 +224,7 @@ def enqueue_packet_tracer_job(lab_id: str) -> dict:
 
 
 def record_direct_packet_tracer_file(lab_id: str, output_path: str) -> dict:
-    """Registra un .pkt escrito directamente por ADRIA, sin pasar por Packet Tracer."""
+    """Registra un .pkt escrito directamente por Nodo, sin pasar por Packet Tracer."""
     job_id = str(uuid.uuid4())
     now = _now()
     with _db() as db:

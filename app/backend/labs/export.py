@@ -5,7 +5,7 @@ import json
 import os
 import zipfile
 
-from . import interfaces
+from . import interfaces, layout
 from .models import Lab, PLATFORM_LABELS
 from .validator import clean_config
 
@@ -46,7 +46,7 @@ def containerlab_files(lab: Lab, lab_id: str) -> dict[str, str]:
 
     lines = [
         f"# {lab.title}",
-        "# Generado por ADRIA AI. Despliegue: sudo containerlab deploy -t lab.clab.yml",
+        "# Generado por Nodo. Despliegue: sudo containerlab deploy -t lab.clab.yml",
         f"name: {name}",
         "topology:",
         "  nodes:",
@@ -91,7 +91,7 @@ def containerlab_files(lab: Lab, lab_id: str) -> dict[str, str]:
         "2. Las imágenes IOL salen de Cisco Modeling Labs (refplat) y se preparan con vrnetlab.\n"
         f"   Por defecto se esperan `{IOL_IMAGE}` y `{IOL_L2_IMAGE}`; cámbialas en lab.clab.yml si las tuyas se llaman distinto.\n"
         "3. `sudo containerlab deploy -t lab.clab.yml`\n"
-        "4. `sudo containerlab inspect -t lab.clab.yml --format json` y pega la salida en ADRIA para corregir en vivo.\n"
+        "4. `sudo containerlab inspect -t lab.clab.yml --format json` y pega la salida en Nodo para corregir en vivo.\n"
         "5. Al terminar: `sudo containerlab destroy -t lab.clab.yml`\n"
     )
     return files
@@ -111,6 +111,93 @@ def _xml(value: str) -> str:
             .replace('"', "&quot;").replace("'", "&apos;"))
 
 
+# Colores por tipo de equipo en el diagrama: (relleno, borde, etiqueta de la leyenda)
+_ROLE_STYLE = {
+    "router": ("#dbeafe", "#2563eb", "Router"),
+    "l3switch": ("#ede9fe", "#7c3aed", "Switch multicapa (core)"),
+    "switch": ("#dcfce7", "#16a34a", "Switch de acceso"),
+    "server": ("#fef3c7", "#d97706", "Servidor"),
+    "pc": ("#f1f5f9", "#64748b", "PC"),
+}
+
+
+def _short_if(name: str) -> str:
+    """GigabitEthernet0/1 -> Gi0/1, como lo abrevia IOS."""
+    for long, short in (("GigabitEthernet", "Gi"), ("FastEthernet", "Fa"), ("Ethernet", "Eth"),
+                        ("Serial", "Se"), ("Port-channel", "Po")):
+        if name.startswith(long):
+            return short + name[len(long):]
+    return name
+
+
+def topology_svg(lab: Lab) -> list[str]:
+    """Dibuja la topología por capas, como un diagrama de red de verdad.
+
+    Reutiliza `layout.positions()`, la misma colocación que se usa para el
+    `.pkt`: Internet y borde arriba, después routers de sede, cores, acceso y,
+    debajo de cada switch, sus PCs. Los equipos finales se dibujan más pequeños
+    y, en redes grandes, se omiten las etiquetas de interfaz para que se lea.
+    Devuelve las líneas del SVG.
+    """
+    top = 50  # espacio para el título y la leyenda
+    positions = {name: (x, y + top) for name, (x, y) in layout.positions(lab).items()}
+    roles = {d.name: d.role for d in lab.devices}
+    xs = [x for x, _ in positions.values()] or [0]
+    ys = [y for _, y in positions.values()] or [0]
+    width = max(800, max(xs) + 140)
+    height = max(360, max(ys) + 90)
+    label_links = len(lab.links) <= 25
+    hosts = {name for name, role in roles.items() if role in {"pc", "server"}}
+
+    svg = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
+        '<rect width="100%" height="100%" fill="#f8fafc"/>',
+        f'<text x="24" y="32" font-family="Arial" font-size="18" font-weight="bold">{_xml(lab.title)}</text>',
+        f'<text x="24" y="54" font-family="Arial" font-size="12" fill="#475569">'
+        f"{len(lab.devices)} equipos · {len(lab.links)} enlaces · {len(lab.vlans)} VLAN</text>",
+    ]
+    # Leyenda en una fila bajo el título, solo con los tipos que aparecen
+    used = [role for role in _ROLE_STYLE if role in roles.values()]
+    for i, role in enumerate(used):
+        fill, stroke, label = _ROLE_STYLE[role]
+        lx, ly = 24 + i * 190, 66
+        svg += [
+            f'<rect x="{lx}" y="{ly}" width="14" height="14" rx="3" fill="{fill}" stroke="{stroke}"/>',
+            f'<text x="{lx + 20}" y="{ly + 11}" font-family="Arial" font-size="12">{label}</text>',
+        ]
+    for link in lab.links:
+        if link.a not in positions or link.b not in positions:
+            continue
+        ax, ay = positions[link.a]
+        bx, by = positions[link.b]
+        svg.append(f'<line x1="{ax}" y1="{ay}" x2="{bx}" y2="{by}" stroke="#94a3b8" stroke-width="2"/>')
+        # Solo se rotulan los enlaces entre equipos de red: los de los PCs se amontonarían
+        if label_links and link.a not in hosts and link.b not in hosts:
+            svg.append(
+                f'<text x="{(ax + bx) / 2}" y="{(ay + by) / 2 - 6}" text-anchor="middle" font-family="Arial" '
+                f'font-size="11" fill="#334155">{_xml(_short_if(link.a_if))} ↔ {_xml(_short_if(link.b_if))}</text>'
+            )
+    for device in lab.devices:
+        if device.name not in positions:
+            continue
+        x, y = positions[device.name]
+        fill, stroke, _ = _ROLE_STYLE.get(device.role, _ROLE_STYLE["pc"])
+        if device.role in {"pc", "server"}:
+            svg += [
+                f'<rect x="{x - 36}" y="{y - 16}" width="72" height="32" rx="6" fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>',
+                f'<text x="{x}" y="{y + 4}" text-anchor="middle" font-family="Arial" font-size="9">{_xml(device.name)}</text>',
+            ]
+        else:
+            svg += [
+                f'<rect x="{x - 58}" y="{y - 24}" width="116" height="48" rx="8" fill="{fill}" stroke="{stroke}" stroke-width="2"/>',
+                f'<text x="{x}" y="{y - 3}" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">{_xml(device.name)}</text>',
+                f'<text x="{x}" y="{y + 13}" text-anchor="middle" font-family="Arial" font-size="10">{_xml(device.model or device.role)}</text>',
+            ]
+    svg.append("</svg>")
+    return svg
+
+
+
 def packet_tracer_files(lab: Lab) -> dict[str, str]:
     """Crea un kit de montaje para Packet Tracer; no genera el formato binario .pkt."""
     guide = markdown_guide(lab)
@@ -126,33 +213,7 @@ def packet_tracer_files(lab: Lab) -> dict[str, str]:
         ],
     ]
 
-    positions = {}
-    width = max(800, len(lab.devices) * 190)
-    for index, device in enumerate(lab.devices):
-        positions[device.name] = (100 + index * 180, 125 + (index % 2) * 110)
-    svg = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="360" viewBox="0 0 {width} 360">',
-        "<rect width=\"100%\" height=\"100%\" fill=\"#f8fafc\"/>",
-        f"<text x=\"24\" y=\"32\" font-family=\"Arial\" font-size=\"18\" font-weight=\"bold\">{_xml(lab.title)}</text>",
-    ]
-    for link in lab.links:
-        if link.a not in positions or link.b not in positions:
-            continue
-        ax, ay = positions[link.a]
-        bx, by = positions[link.b]
-        svg += [
-            f'<line x1="{ax}" y1="{ay}" x2="{bx}" y2="{by}" stroke="#64748b" stroke-width="3"/>',
-            f'<text x="{(ax + bx) / 2}" y="{(ay + by) / 2 - 7}" text-anchor="middle" font-family="Arial" font-size="11">'
-            f'{_xml(link.a_if)} ↔ {_xml(link.b_if)}</text>',
-        ]
-    for device in lab.devices:
-        x, y = positions[device.name]
-        svg += [
-            f'<rect x="{x - 55}" y="{y - 25}" width="110" height="50" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>',
-            f'<text x="{x}" y="{y - 2}" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold">{_xml(device.name)}</text>',
-            f'<text x="{x}" y="{y + 15}" text-anchor="middle" font-family="Arial" font-size="10">{_xml(device.model or device.role)}</text>',
-        ]
-    svg.append("</svg>")
+    svg = topology_svg(lab)
 
     files = {
         "README.md": (

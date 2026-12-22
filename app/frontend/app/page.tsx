@@ -1,5 +1,10 @@
 "use client";
 
+// Pantalla principal de Nodo: menú de perfiles, historial, chat en streaming y ajustes.
+// Flujo de un mensaje: sendMessage() -> POST /api/chat/stream -> lee los eventos SSE
+// (start, thinking, token, tool_start, tool_result, memory_proposal, done, error)
+// y va pintando la respuesta. Los perfiles y sus tarjetas de inicio están en ./profiles.ts.
+
 import React, { type FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import ReactMarkdown from "react-markdown";

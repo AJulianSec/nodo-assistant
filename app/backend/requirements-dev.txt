@@ -1,0 +1,3 @@
+# Dependencias para desarrollar y pasar los tests (además de las de uso).
+-r requirements.txt
+pytest
