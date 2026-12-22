@@ -95,6 +95,7 @@ If you have Linux or **WSL2 with Docker**, Containerlab and the **Cisco IOL** im
 | `NODO_LABS_TIMEOUT` | 900 | Seconds to wait for the model |
 | `NODO_LABS_TEMPERATURE` | 0.4 | Model creativity when generating |
 | `NODO_IOL_IMAGE` / `NODO_IOL_L2_IMAGE` | `vrnetlab/cisco_iol:17.12.01` / `…:L2-17.12.01` | Containerlab images |
+| `NODO_LAB_PASSWORD` | practice password | The one generated labs use (`enable secret`, `admin` user). Practice only |
 
 The old variables with the `ADRIA_` prefix (from before the rename) still work; if both are set, the `NODO_` one wins.
 

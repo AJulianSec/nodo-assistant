@@ -21,6 +21,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator
 
+from naming import env
+
 from .models import Check, Device, DeviceConfig, Fault, Lab, Link, Address, Task, Vlan
 
 MAX_SITES = 8
@@ -211,7 +213,10 @@ class _Build:
 ROUTER_MODEL, SWITCH_MODEL, L3_MODEL = "2911", "2960-24TT", "3650-24PS"
 CORE_UPLINK = "GigabitEthernet1/0/24"
 CORE_PEER_PORTS = ("GigabitEthernet1/0/22", "GigabitEthernet1/0/23")
-PASSWORD = "Cisco123!"
+# Contraseña de PRÁCTICA que llevan los laboratorios generados (enable secret y usuario admin).
+# Es pública a propósito, como el «cisco»/«class» de los apuntes: nunca la uses en un equipo real.
+# Se puede cambiar con la variable de entorno NODO_LAB_PASSWORD.
+PASSWORD = env("LAB_PASSWORD", "Cisco123!")
 
 
 # --------------------------------------------------------------------------- planificación
