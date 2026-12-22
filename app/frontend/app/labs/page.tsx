@@ -680,14 +680,14 @@ export default function LabsPage() {
 
         {training && (
           <div className="labs-section">
-            <div className="labs-section-title">Autoentrenamiento CCNA</div>
+            <div className="labs-section-title">Mejora con ejemplos</div>
             <div className="labs-hint">
               Ejemplos aprendidos: {Object.values(training.examples).reduce((n, e) => n + e.count, 0)}
               {" · "}errores recordados: {Object.values(training.mistakes_by_topic).reduce((n, e) => n + e, 0)}
             </div>
             {training.training.total > 0 && (
               <div className="labs-hint">
-                {training.training.running ? "Entrenando" : "Última sesión"}: {training.training.done}/{training.training.total}
+                {training.training.running ? "Generando ejemplos" : "Última sesión"}: {training.training.done}/{training.training.total}
                 {" · "}aceptados {training.training.accepted}
                 {training.training.last && <><br />{training.training.last}</>}
                 {training.training.error && <><br />{training.training.error}</>}
@@ -703,11 +703,11 @@ export default function LabsPage() {
                   value={trainRounds}
                   onChange={(e) => setTrainRounds(Math.max(1, Math.min(500, Number(e.target.value) || 1)))}
                   style={{ width: 80 }}
-                  aria-label="Rondas de autoentrenamiento"
+                  aria-label="Rondas de ejemplos"
                 />
               )}
               <button type="button" className="labs-button" onClick={() => void toggleTraining()}>
-                {training.training.running ? "Detener" : "Entrenar"}
+                {training.training.running ? "Detener" : "Generar"}
               </button>
               <button
                 type="button"
@@ -1250,7 +1250,7 @@ function Guide({ status, checking, generating, elapsed, trainingRunning, onCheck
 
       <Step n={1} state={modelState} title={ready ? `Modelo local listo (${model.model})` : "Enciende el modelo local"}>
         {ready ? (
-          <p>LM Studio responde y tiene {model.model} cargado. La IA puede escribir laboratorios y entrenarse.</p>
+          <p>LM Studio responde y tiene {model.model} cargado. La IA puede escribir laboratorios y mejorar con ejemplos.</p>
         ) : (
           <>
             <p>{model.online ? model.detail : "LM Studio no está encendido (o su servidor está parado)."} Para encenderlo:</p>
@@ -1319,9 +1319,9 @@ function Guide({ status, checking, generating, elapsed, trainingRunning, onCheck
           mejor la próxima vez. Tus notas del paso 3 también le enseñan. Ejemplos aprendidos: <strong>{examples}</strong>.
         </p>
         <button type="button" className="labs-button" onClick={onTrain} disabled={!ready && !trainingRunning}>
-          {trainingRunning ? "Detener entrenamiento" : ready ? "Entrenar 20 rondas" : "Necesita el paso 1"}
+          {trainingRunning ? "Detener" : ready ? "Generar 20 ejemplos" : "Necesita el paso 1"}
         </button>
-        {trainingRunning && <p className="labs-hint">Entrenando en segundo plano. Puedes seguir usando la página.</p>}
+        {trainingRunning && <p className="labs-hint">Generando ejemplos en segundo plano. Puedes seguir usando la página.</p>}
       </Step>
 
       <p className="labs-hint">

@@ -24,7 +24,7 @@ from pydantic import Field
 from fastapi.responses import StreamingResponse
 
 app = FastAPI(
-    title="ADRIA AI",
+    title="Nodo",
     description="Local Personal AI Assistant",
     version="0.2.0"
 )
@@ -566,7 +566,7 @@ async def health():
         selected_model = read_settings(db)["model"]
     return {
         "status": "online",
-        "assistant": "ADRIA AI",
+        "assistant": "Nodo",
         "model": selected_model,
         "database": "connected"
     }
@@ -805,7 +805,7 @@ async def start_openjarvis():
             status_code=409,
             detail=(
                 "OpenJarvis no está instalado. Sigue las instrucciones "
-                "de instalación de su espacio en ADRIA AI."
+                "de instalación de su espacio en Nodo."
             ),
         )
     if openjarvis_gui_process and openjarvis_gui_process.poll() is None:
@@ -2324,7 +2324,7 @@ async def chat(request: ChatRequest):
             """, (make_title(message), now(), conversation_id))
 
         return {
-            "assistant": "ADRIA AI",
+            "assistant": "Nodo",
             "model": settings["model"],
             "conversation_id": conversation_id,
             "profile": request.profile,

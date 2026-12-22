@@ -17,6 +17,30 @@ Nodo **no es un modelo de IA entrenado desde cero**. Es el sistema que hay alred
 
 El modelo se equivoca en cálculos y detalles; por eso todo lo comprobable (subredes, VLAN, configuraciones) lo verifica código, no el modelo.
 
+## En imágenes
+
+Capturas reales de Nodo funcionando en local con Qwen3.5 9B. Los apuntes, recuerdos y preguntas son de demostración.
+
+**Subredes con herramientas.** El modelo no calcula de cabeza: llama a la calculadora de subredes y presenta el resultado del código.
+
+![Chat dividiendo 192.168.10.0/24 con VLSM usando la herramienta de subredes](docs/img/chat-subredes.png)
+
+**Revisión de configuraciones IOS (perfil CyberLab).** El validador detecta la ACL mal ordenada, la contraseña en claro y Telnet; el modelo lo explica.
+
+![CyberLab revisando una configuración de router con el validador IOS](docs/img/validador-ios.png)
+
+**Análisis de logs (perfil SOC).** Lee un `auth.log` con fuerza bruta SSH y monta la línea temporal y el veredicto.
+
+![Análisis de un log de SSH con intentos fallidos y un acceso aceptado](docs/img/analisis-logs.png)
+
+**Memoria y base de conocimiento.** Lo que Nodo recuerda de ti y los apuntes en los que busca antes de responder, todo visible y borrable.
+
+![Ajustes con herramientas, memoria y documentos indexados](docs/img/memoria-conocimiento.png)
+
+**Laboratorios CCNA.** Un laboratorio generado y validado: objetivos, cableado, direccionamiento, corrección con salidas `show` y el `.pkt` para Packet Tracer.
+
+![Laboratorio de router-on-a-stick generado por Nodo](docs/img/laboratorio.png)
+
 ## Qué hace hoy
 
 | Capacidad | Cómo funciona |
@@ -63,7 +87,7 @@ app\backend\.venv\Scripts\python bench\run_bench.py --sin-herramientas # para co
 
 Banco básico: 31 preguntas en 9 categorías (subredes, teoría CCNA, cálculo, razonamiento, cultura general, honestidad, documentos, memoria), corregidas automáticamente. Banco difícil (`--banco dificil`, 32 preguntas): VLSM encadenado, depurar configuraciones, trampas de examen, SOC, honestidad y prompt injection. Usa una base de datos temporal y guarda cada resultado en `bench/resultados/`. Pásalo antes y después de cada cambio importante.
 
-## Autoentrenamiento
+## Generar ejemplos en bloque
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\autoentrenar.ps1 -Rondas 60
