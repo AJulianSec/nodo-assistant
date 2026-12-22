@@ -66,7 +66,9 @@ Capturas reales de Nodo funcionando en local con Qwen3.5 9B. Los apuntes, recuer
 
 ```
 app/backend/     FastAPI (Python 3.13)
-  main.py          chat, conversaciones, modelos, ajustes, OpenJarvis
+  main.py          chat, conversaciones, modelos y ajustes
+  chat_attachments.py  adjuntos del chat: límites de ZIP y extracción de texto
+  local_services.py    estado de LM Studio/Ollama y OpenJarvis (APIRouter)
   assistant/       memoria, base de conocimiento y herramientas del chat
   labs/            generador, validador y corrector de laboratorios CCNA
   tests/           pytest (140 tests)
@@ -144,7 +146,7 @@ cd app\backend
 - Fine-tuning QLoRA con el dataset de «Mejora con ejemplos» cuando haya ≥ 200 ejemplos buenos.
 - Resumen automático de conversaciones largas para no perder contexto.
 - Ejecución de código Python en un sandbox real.
-- Partir `main.py` en routers.
+- Seguir partiendo `main.py`: conversaciones y conocimiento en sus propios routers.
 
 ## Seguridad
 

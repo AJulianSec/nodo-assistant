@@ -158,7 +158,9 @@ Nodo es un servicio local, pero «local» no significa «seguro por defecto»: u
 nodo-assistant/
 ├── app/
 │   ├── backend/                 FastAPI (Python 3.13)
-│   │   ├── main.py              chat, conversaciones, adjuntos, ajustes
+│   │   ├── main.py              chat, conversaciones, modelos y ajustes
+│   │   ├── chat_attachments.py  adjuntos: límites de ZIP y extracción de texto
+│   │   ├── local_services.py    estado de LM Studio/Ollama y OpenJarvis (APIRouter)
 │   │   ├── assistant/           perfiles, memoria, RAG y herramientas del chat
 │   │   ├── labs/                generador, diseñador, validador y corrector CCNA
 │   │   ├── security/            defensas del servicio local

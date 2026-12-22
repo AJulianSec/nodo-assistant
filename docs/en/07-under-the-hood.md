@@ -158,7 +158,9 @@ Nodo is a local service, but "local" does not mean "secure by default": a malici
 nodo-assistant/
 ├── app/
 │   ├── backend/                 FastAPI (Python 3.13)
-│   │   ├── main.py              chat, conversations, attachments, settings
+│   │   ├── main.py              chat, conversations, models and settings
+│   │   ├── chat_attachments.py  attachments: ZIP limits and text extraction
+│   │   ├── local_services.py    LM Studio/Ollama and OpenJarvis status (APIRouter)
 │   │   ├── assistant/           profiles, memory, RAG and chat tools
 │   │   ├── labs/                CCNA generator, designer, validator and grader
 │   │   ├── security/            local-service defences
