@@ -10,6 +10,11 @@
   <img src="../img/inicio.png" alt="Pantalla principal de Nodo" width="90%">
 </p>
 
+<p align="center">
+  <img src="../img/demo-laboratorio.gif" alt="Demo: se escribe una frase, Nodo genera el laboratorio y aparece el cableado de las tres sedes" width="90%">
+</p>
+<p align="center"><i>Grabación real; solo se acorta la espera: una frase, unos 60 segundos de IA local y el laboratorio listo con todo su cableado.</i></p>
+
 ## 🧭 Por dónde empiezo
 
 Sigue la guía en orden la primera vez. Cada página termina con un enlace a la siguiente.

@@ -12,6 +12,11 @@
   <img src="../img/inicio.png" alt="Nodo main screen" width="90%">
 </p>
 
+<p align="center">
+  <img src="../img/demo-laboratorio.gif" alt="Demo: one sentence in, Nodo generates the lab and shows the cabling of the three sites" width="90%">
+</p>
+<p align="center"><i>Real recording, only the wait is shortened: one sentence, about 60 seconds of local AI, and the lab is ready with all its cabling.</i></p>
+
 ## 🧭 Where to start
 
 Follow the guide in order the first time. Every page ends with a link to the next one.
