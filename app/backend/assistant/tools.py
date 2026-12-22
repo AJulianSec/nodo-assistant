@@ -28,7 +28,7 @@ from . import knowledge, memory
 
 MAX_TOOL_RESULT_CHARS = 8000
 WEB_TIMEOUT = httpx.Timeout(15.0, connect=5.0)
-WEB_HEADERS = {"User-Agent": "Mozilla/5.0 (ADRIA local assistant)"}
+WEB_HEADERS = {"User-Agent": "Mozilla/5.0 (Nodo local assistant)"}
 
 
 @dataclass
@@ -323,7 +323,7 @@ LOCAL_TOOLS = [
     ),
     _fn(
         "buscar_conocimiento",
-        "Busca en los documentos y apuntes que el usuario ha subido a la base de conocimiento de ADRIA.",
+        "Busca en los documentos y apuntes que el usuario ha subido a la base de conocimiento de Nodo.",
         {"consulta": {"type": "string", "description": "Qué buscar, con palabras clave concretas"}},
         ["consulta"],
     ),

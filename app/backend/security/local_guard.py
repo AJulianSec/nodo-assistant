@@ -68,7 +68,7 @@ class OriginCheckMiddleware:
                     scope["method"], scope["path"], origin.decode("latin-1", "replace"),
                 )
                 response = JSONResponse(
-                    {"detail": "Origen no permitido: ADRIA solo acepta peticiones de su propia interfaz."},
+                    {"detail": "Origen no permitido: Nodo solo acepta peticiones de su propia interfaz."},
                     status_code=403,
                 )
                 await response(scope, receive, send)
