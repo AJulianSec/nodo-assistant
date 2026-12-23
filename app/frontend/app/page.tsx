@@ -1138,7 +1138,7 @@ export default function Home() {
         aria-label="Navegación principal"
       >
         <div className="brand">
-          <div className="brand-mark">A</div>
+          <div className="brand-mark" aria-hidden="true" />
           <div>
             <div className="brand-name">Nodo<span> AI</span></div>
             <div className="brand-caption">TU IA, TU ESPACIO</div>
@@ -1615,7 +1615,9 @@ export default function Home() {
               style={{ "--mode-accent": currentProfile.accent } as React.CSSProperties}
             >
               <div className="welcome-orb">
-                <div className="orb-core">{currentProfile.id === "general" ? "A" : currentProfile.icon}</div>
+                {currentProfile.id === "general"
+                  ? <div className="orb-core nodo-mark" aria-hidden="true" />
+                  : <div className="orb-core">{currentProfile.icon}</div>}
                 <div className="orb-ring ring-one" />
                 <div className="orb-ring ring-two" />
               </div>
@@ -1650,7 +1652,9 @@ export default function Home() {
             <div className="messages">
               {messages.map((message, index) => (
                 <article className={`message ${message.role}`} key={message.id ?? `${message.role}-${index}`}>
-                  <div className="message-avatar">{message.role === "assistant" ? "A" : "AJ"}</div>
+                  {message.role === "assistant"
+                    ? <div className="message-avatar nodo-mark" aria-hidden="true" />
+                    : <div className="message-avatar">AJ</div>}
                   <div className="message-body">
                     <div className="message-author">
                       {message.role === "assistant"
@@ -1737,7 +1741,7 @@ export default function Home() {
               ))}
               {loading && messages[messages.length - 1]?.role !== "assistant" && (
                 <article className="message assistant">
-                  <div className="message-avatar">A</div>
+                  <div className="message-avatar nodo-mark" aria-hidden="true" />
                   <div className="message-body">
                     <div className="message-author" aria-live="polite">
                       Nodo <span>{streamingStarted ? "GENERANDO" : "CONECTANDO"}</span>

@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/img/nodo-icono.png" alt="Icono de Nodo: una N formada por cuatro nodos de red conectados" width="128"></p>
+
 # Nodo
 
 [![CI](https://github.com/AJulianSec/nodo-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/AJulianSec/nodo-assistant/actions/workflows/ci.yml) [![CodeQL](https://github.com/AJulianSec/nodo-assistant/actions/workflows/codeql.yml/badge.svg)](https://github.com/AJulianSec/nodo-assistant/actions/workflows/codeql.yml) ![Tests](https://img.shields.io/badge/tests-151-brightgreen) ![Licencia MIT](https://img.shields.io/badge/licencia-MIT-blue)

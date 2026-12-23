@@ -61,17 +61,10 @@ button, input, textarea, select { font-family: inherit; }
 
 .brand { display: flex; align-items: center; gap: 12px; padding: 0 7px 31px; }
 .brand-mark {
-  display: grid;
-  place-items: center;
+  flex-shrink: 0;
   width: 39px;
   height: 39px;
-  border: 1px solid rgba(80, 227, 207, 0.5);
-  border-radius: 12px;
-  color: var(--accent);
-  background: linear-gradient(145deg, rgba(80, 227, 207, 0.18), rgba(80, 227, 207, 0.025));
-  font-size: 21px;
-  font-weight: 700;
-  box-shadow: 0 0 25px rgba(80, 227, 207, 0.08);
+  background: url("/nodo.svg") center / contain no-repeat;
 }
 .brand-name { font-size: 16px; font-weight: 700; letter-spacing: 1.6px; }
 .brand-name span { color: var(--accent); }
@@ -1187,3 +1180,6 @@ button, input, textarea, select { font-family: inherit; }
 @media (max-width: 640px) {
   .mode-steps { flex-direction: column; align-items: flex-start; text-align: left; }
 }
+
+/* Icono de Nodo en lugar de una letra: bienvenida y avatar de las respuestas. */
+.orb-core.nodo-mark, .message-avatar.nodo-mark { border: 0; background: url("/nodo.svg") center / contain no-repeat !important; }
