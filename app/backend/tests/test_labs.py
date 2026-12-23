@@ -157,6 +157,9 @@ class ValidatorTests(unittest.TestCase):
         self.assertTrue(svg.startswith("<svg"))
         self.assertIn(f"{len(lab.devices)} equipos", svg)
         self.assertIn("Router", svg)  # leyenda
+        for device in lab.devices:  # cada equipo con su icono y su nombre
+            self.assertIn(f'href="#ico-{device.role}"', svg)
+            self.assertIn(f">{device.name}</text>", svg)
         self.assertNotIn("GigabitEthernet", svg)  # interfaces abreviadas como en IOS
         self.assertEqual(export._short_if("GigabitEthernet0/1"), "Gi0/1")
 

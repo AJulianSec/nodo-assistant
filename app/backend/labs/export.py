@@ -2,9 +2,10 @@
 
 import io
 import json
+import math
 import zipfile
 
-from . import interfaces, layout
+from . import icons, interfaces, layout
 from .models import Lab, PLATFORM_LABELS
 from naming import env
 
@@ -112,14 +113,16 @@ def _xml(value: str) -> str:
             .replace('"', "&quot;").replace("'", "&apos;"))
 
 
-# Colores por tipo de equipo en el diagrama: (relleno, borde, etiqueta de la leyenda)
-_ROLE_STYLE = {
-    "router": ("#dbeafe", "#2563eb", "Router"),
-    "l3switch": ("#ede9fe", "#7c3aed", "Switch multicapa (core)"),
-    "switch": ("#dcfce7", "#16a34a", "Switch de acceso"),
-    "server": ("#fef3c7", "#d97706", "Servidor"),
-    "pc": ("#f1f5f9", "#64748b", "PC"),
+# Etiqueta de cada tipo de equipo en la leyenda del diagrama
+_ROLE_LABEL = {
+    "router": "Router",
+    "l3switch": "Switch multicapa (core)",
+    "switch": "Switch de acceso",
+    "server": "Servidor",
+    "pc": "PC",
 }
+
+_ICON_SCALE = 1.5
 
 
 def _short_if(name: str) -> str:
@@ -131,69 +134,84 @@ def _short_if(name: str) -> str:
     return name
 
 
+def _label(x: float, y: float, text: str, size: int, color: str, bold: bool = False) -> str:
+    """Texto centrado con un borde del color del fondo, legible encima de los cables."""
+    weight = ' font-weight="bold"' if bold else ""
+    return (f'<text x="{x:g}" y="{y:g}" text-anchor="middle" font-family="Arial" font-size="{size}"{weight} fill="{color}" '
+            f'stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">{_xml(text)}</text>')
+
+
 def topology_svg(lab: Lab) -> list[str]:
     """Dibuja la topología por capas, como un diagrama de red de verdad.
 
     Reutiliza `layout.positions()`, la misma colocación que se usa para el
     `.pkt`: Internet y borde arriba, después routers de sede, cores, acceso y,
-    debajo de cada switch, sus PCs. Los equipos finales se dibujan más pequeños
-    y, en redes grandes, se omiten las etiquetas de interfaz para que se lea.
+    debajo de cada switch, sus PCs. Cada equipo lleva su icono (`icons.py`) y,
+    en redes grandes, se omiten las etiquetas de interfaz para que se lea.
     Devuelve las líneas del SVG.
     """
-    top = 50  # espacio para el título y la leyenda
+    top = 60  # espacio para el título y la leyenda
     positions = {name: (x, y + top) for name, (x, y) in layout.positions(lab).items()}
     roles = {d.name: d.role for d in lab.devices}
     xs = [x for x, _ in positions.values()] or [0]
     ys = [y for _, y in positions.values()] or [0]
     width = max(800, max(xs) + 140)
-    height = max(360, max(ys) + 90)
+    height = max(360, max(ys) + 100)
     label_links = len(lab.links) <= 25
     hosts = {name for name, role in roles.items() if role in {"pc", "server"}}
 
     svg = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
         '<rect width="100%" height="100%" fill="#f8fafc"/>',
-        f'<text x="24" y="32" font-family="Arial" font-size="18" font-weight="bold">{_xml(lab.title)}</text>',
-        f'<text x="24" y="54" font-family="Arial" font-size="12" fill="#475569">'
+        f'<text x="24" y="32" font-family="Arial" font-size="22" font-weight="bold">{_xml(lab.title)}</text>',
+        f'<text x="24" y="55" font-family="Arial" font-size="14" fill="#475569">'
         f"{len(lab.devices)} equipos · {len(lab.links)} enlaces · {len(lab.vlans)} VLAN</text>",
     ]
+    used = [role for role in _ROLE_LABEL if role in roles.values()]
+    svg.append(icons.defs(used))
     # Leyenda en una fila bajo el título, solo con los tipos que aparecen
-    used = [role for role in _ROLE_STYLE if role in roles.values()]
     for i, role in enumerate(used):
-        fill, stroke, label = _ROLE_STYLE[role]
-        lx, ly = 24 + i * 190, 66
+        lx, ly = 40 + i * 215, 84
         svg += [
-            f'<rect x="{lx}" y="{ly}" width="14" height="14" rx="3" fill="{fill}" stroke="{stroke}"/>',
-            f'<text x="{lx + 20}" y="{ly + 11}" font-family="Arial" font-size="12">{label}</text>',
+            f'<use href="#ico-{role}" transform="translate({lx} {ly}) scale(.42)"/>',
+            f'<text x="{lx + 24}" y="{ly + 5}" font-family="Arial" font-size="14">{_ROLE_LABEL[role]}</text>',
         ]
+    # Varios enlaces entre los mismos equipos (EtherChannel) se dibujan en paralelo
+    pairs: dict[frozenset, int] = {}
+    for link in lab.links:
+        key = frozenset((link.a, link.b))
+        pairs[key] = pairs.get(key, 0) + 1
+    drawn: dict[frozenset, int] = {}
+    captions = []
     for link in lab.links:
         if link.a not in positions or link.b not in positions:
             continue
-        ax, ay = positions[link.a]
-        bx, by = positions[link.b]
-        svg.append(f'<line x1="{ax}" y1="{ay}" x2="{bx}" y2="{by}" stroke="#94a3b8" stroke-width="2"/>')
+        key = frozenset((link.a, link.b))
+        index = drawn[key] = drawn.get(key, -1) + 1
+        (ax, ay), (bx, by) = (positions[name] for name in sorted(key)) if len(key) == 2 else (positions[link.a],) * 2
+        length = math.hypot(bx - ax, by - ay) or 1
+        shift = (index - (pairs[key] - 1) / 2) * 14
+        dx, dy = -(by - ay) / length * shift, (bx - ax) / length * shift
+        svg.append(
+            f'<line x1="{ax + dx:.1f}" y1="{ay + dy:.1f}" x2="{bx + dx:.1f}" y2="{by + dy:.1f}" '
+            'stroke="#8fa3b0" stroke-width="2.5"/>'
+        )
         # Solo se rotulan los enlaces entre equipos de red: los de los PCs se amontonarían
         if label_links and link.a not in hosts and link.b not in hosts:
-            svg.append(
-                f'<text x="{(ax + bx) / 2}" y="{(ay + by) / 2 - 6}" text-anchor="middle" font-family="Arial" '
-                f'font-size="11" fill="#334155">{_xml(_short_if(link.a_if))} ↔ {_xml(_short_if(link.b_if))}</text>'
-            )
+            captions.append(_label((ax + bx) / 2, (ay + by) / 2 + 8 + index * 16,
+                                   f"{_short_if(link.a_if)} ↔ {_short_if(link.b_if)}", 12, "#334155"))
     for device in lab.devices:
         if device.name not in positions:
             continue
         x, y = positions[device.name]
-        fill, stroke, _ = _ROLE_STYLE.get(device.role, _ROLE_STYLE["pc"])
-        if device.role in {"pc", "server"}:
-            svg += [
-                f'<rect x="{x - 36}" y="{y - 16}" width="72" height="32" rx="6" fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>',
-                f'<text x="{x}" y="{y + 4}" text-anchor="middle" font-family="Arial" font-size="9">{_xml(device.name)}</text>',
-            ]
+        role = device.role if device.role in icons.ICONS else "pc"
+        base = y + icons.LABEL_OFFSET[role] * _ICON_SCALE
+        svg.append(f'<use href="#ico-{role}" transform="translate({x} {y}) scale({_ICON_SCALE})"/>')
+        if role in {"pc", "server"}:
+            captions.append(_label(x, base, device.name, 12, "#334155"))
         else:
-            svg += [
-                f'<rect x="{x - 58}" y="{y - 24}" width="116" height="48" rx="8" fill="{fill}" stroke="{stroke}" stroke-width="2"/>',
-                f'<text x="{x}" y="{y - 3}" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">{_xml(device.name)}</text>',
-                f'<text x="{x}" y="{y + 13}" text-anchor="middle" font-family="Arial" font-size="10">{_xml(device.model or device.role)}</text>',
-            ]
+            captions.append(_label(x, base, device.name, 19, "#10212b", bold=True))
+    svg += captions  # al final, para que ningún cable tape un nombre
     svg.append("</svg>")
     return svg
 

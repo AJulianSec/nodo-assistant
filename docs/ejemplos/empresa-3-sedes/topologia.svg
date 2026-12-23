@@ -1,213 +1,187 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="3255" height="1070" viewBox="0 0 3255 1070">
+<svg xmlns="http://www.w3.org/2000/svg" width="3255" height="1090" viewBox="0 0 3255 1090">
 <rect width="100%" height="100%" fill="#f8fafc"/>
-<text x="24" y="32" font-family="Arial" font-size="18" font-weight="bold">Red Corporativa Grupo Norvalia - Multi-sede con Redundancia HSRP y OSPF</text>
-<text x="24" y="54" font-family="Arial" font-size="12" fill="#475569">51 equipos · 71 enlaces · 5 VLAN</text>
-<rect x="24" y="66" width="14" height="14" rx="3" fill="#dbeafe" stroke="#2563eb"/>
-<text x="44" y="77" font-family="Arial" font-size="12">Router</text>
-<rect x="214" y="66" width="14" height="14" rx="3" fill="#ede9fe" stroke="#7c3aed"/>
-<text x="234" y="77" font-family="Arial" font-size="12">Switch multicapa (core)</text>
-<rect x="404" y="66" width="14" height="14" rx="3" fill="#dcfce7" stroke="#16a34a"/>
-<text x="424" y="77" font-family="Arial" font-size="12">Switch de acceso</text>
-<rect x="594" y="66" width="14" height="14" rx="3" fill="#f1f5f9" stroke="#64748b"/>
-<text x="614" y="77" font-family="Arial" font-size="12">PC</text>
-<line x1="600" y1="470" x2="525" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="600" y1="470" x2="1005" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="525" y1="640" x2="1005" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="525" y1="640" x2="1005" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="205" y1="810" x2="525" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="205" y1="810" x2="1005" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="375" y1="810" x2="525" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="375" y1="810" x2="1005" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="545" y1="810" x2="525" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="545" y1="810" x2="1005" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="705" y1="810" x2="525" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="705" y1="810" x2="1005" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="855" y1="810" x2="525" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="855" y1="810" x2="1005" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="162" y1="980" x2="205" y2="810" stroke="#94a3b8" stroke-width="2"/>
-<line x1="332" y1="980" x2="375" y2="810" stroke="#94a3b8" stroke-width="2"/>
-<line x1="502" y1="980" x2="545" y2="810" stroke="#94a3b8" stroke-width="2"/>
-<line x1="705" y1="980" x2="705" y2="810" stroke="#94a3b8" stroke-width="2"/>
-<line x1="855" y1="980" x2="855" y2="810" stroke="#94a3b8" stroke-width="2"/>
-<line x1="247" y1="980" x2="205" y2="810" stroke="#94a3b8" stroke-width="2"/>
-<line x1="417" y1="980" x2="375" y2="810" stroke="#94a3b8" stroke-width="2"/>
-<line x1="587" y1="980" x2="545" y2="810" stroke="#94a3b8" stroke-width="2"/>
-<line x1="1560" y1="470" x2="1485" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="1560" y1="470" x2="1965" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="1485" y1="640" x2="1965" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="1485" y1="640" x2="1965" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="1165" y1="810" x2="1485" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="1165" y1="810" x2="1965" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="1335" y1="810" x2="1485" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="1335" y1="810" x2="1965" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="1505" y1="810" x2="1485" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="1505" y1="810" x2="1965" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="1665" y1="810" x2="1485" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="1665" y1="810" x2="1965" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="1815" y1="810" x2="1485" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="1815" y1="810" x2="1965" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="1122" y1="980" x2="1165" y2="810" stroke="#94a3b8" stroke-width="2"/>
-<line x1="1292" y1="980" x2="1335" y2="810" stroke="#94a3b8" stroke-width="2"/>
-<line x1="1462" y1="980" x2="1505" y2="810" stroke="#94a3b8" stroke-width="2"/>
-<line x1="1665" y1="980" x2="1665" y2="810" stroke="#94a3b8" stroke-width="2"/>
-<line x1="1815" y1="980" x2="1815" y2="810" stroke="#94a3b8" stroke-width="2"/>
-<line x1="1207" y1="980" x2="1165" y2="810" stroke="#94a3b8" stroke-width="2"/>
-<line x1="1377" y1="980" x2="1335" y2="810" stroke="#94a3b8" stroke-width="2"/>
-<line x1="1547" y1="980" x2="1505" y2="810" stroke="#94a3b8" stroke-width="2"/>
-<line x1="2520" y1="470" x2="2445" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="2520" y1="470" x2="2925" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="2445" y1="640" x2="2925" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="2445" y1="640" x2="2925" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="2125" y1="810" x2="2445" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="2125" y1="810" x2="2925" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="2295" y1="810" x2="2445" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="2295" y1="810" x2="2925" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="2465" y1="810" x2="2445" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="2465" y1="810" x2="2925" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="2625" y1="810" x2="2445" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="2625" y1="810" x2="2925" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="2775" y1="810" x2="2445" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="2775" y1="810" x2="2925" y2="640" stroke="#94a3b8" stroke-width="2"/>
-<line x1="2082" y1="980" x2="2125" y2="810" stroke="#94a3b8" stroke-width="2"/>
-<line x1="2252" y1="980" x2="2295" y2="810" stroke="#94a3b8" stroke-width="2"/>
-<line x1="2422" y1="980" x2="2465" y2="810" stroke="#94a3b8" stroke-width="2"/>
-<line x1="2625" y1="980" x2="2625" y2="810" stroke="#94a3b8" stroke-width="2"/>
-<line x1="2775" y1="980" x2="2775" y2="810" stroke="#94a3b8" stroke-width="2"/>
-<line x1="2167" y1="980" x2="2125" y2="810" stroke="#94a3b8" stroke-width="2"/>
-<line x1="2337" y1="980" x2="2295" y2="810" stroke="#94a3b8" stroke-width="2"/>
-<line x1="2507" y1="980" x2="2465" y2="810" stroke="#94a3b8" stroke-width="2"/>
-<line x1="600" y1="470" x2="1560" y2="300" stroke="#94a3b8" stroke-width="2"/>
-<line x1="1560" y1="470" x2="1560" y2="300" stroke="#94a3b8" stroke-width="2"/>
-<line x1="2520" y1="470" x2="1560" y2="300" stroke="#94a3b8" stroke-width="2"/>
-<line x1="1560" y1="130" x2="1560" y2="300" stroke="#94a3b8" stroke-width="2"/>
-<line x1="1560" y1="130" x2="3115" y2="130" stroke="#94a3b8" stroke-width="2"/>
-<rect x="542" y="446" width="116" height="48" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
-<text x="600" y="467" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">R-CEN</text>
-<text x="600" y="483" text-anchor="middle" font-family="Arial" font-size="10">2911</text>
-<rect x="147" y="786" width="116" height="48" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-<text x="205" y="807" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">SW1-CEN</text>
-<text x="205" y="823" text-anchor="middle" font-family="Arial" font-size="10">2960-24TT</text>
-<rect x="317" y="786" width="116" height="48" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-<text x="375" y="807" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">SW2-CEN</text>
-<text x="375" y="823" text-anchor="middle" font-family="Arial" font-size="10">2960-24TT</text>
-<rect x="487" y="786" width="116" height="48" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-<text x="545" y="807" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">SW3-CEN</text>
-<text x="545" y="823" text-anchor="middle" font-family="Arial" font-size="10">2960-24TT</text>
-<rect x="647" y="786" width="116" height="48" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-<text x="705" y="807" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">SW4-CEN</text>
-<text x="705" y="823" text-anchor="middle" font-family="Arial" font-size="10">2960-24TT</text>
-<rect x="797" y="786" width="116" height="48" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-<text x="855" y="807" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">SW5-CEN</text>
-<text x="855" y="823" text-anchor="middle" font-family="Arial" font-size="10">2960-24TT</text>
-<rect x="467" y="616" width="116" height="48" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
-<text x="525" y="637" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">CORE1-CEN</text>
-<text x="525" y="653" text-anchor="middle" font-family="Arial" font-size="10">3650-24PS</text>
-<rect x="947" y="616" width="116" height="48" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
-<text x="1005" y="637" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">CORE2-CEN</text>
-<text x="1005" y="653" text-anchor="middle" font-family="Arial" font-size="10">3650-24PS</text>
-<rect x="126" y="964" width="72" height="32" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
-<text x="162" y="984" text-anchor="middle" font-family="Arial" font-size="9">PC-CEN-10-1</text>
-<rect x="296" y="964" width="72" height="32" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
-<text x="332" y="984" text-anchor="middle" font-family="Arial" font-size="9">PC-CEN-10-2</text>
-<rect x="466" y="964" width="72" height="32" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
-<text x="502" y="984" text-anchor="middle" font-family="Arial" font-size="9">PC-CEN-20-1</text>
-<rect x="669" y="964" width="72" height="32" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
-<text x="705" y="984" text-anchor="middle" font-family="Arial" font-size="9">PC-CEN-20-2</text>
-<rect x="819" y="964" width="72" height="32" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
-<text x="855" y="984" text-anchor="middle" font-family="Arial" font-size="9">PC-CEN-30-1</text>
-<rect x="211" y="964" width="72" height="32" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
-<text x="247" y="984" text-anchor="middle" font-family="Arial" font-size="9">PC-CEN-30-2</text>
-<rect x="381" y="964" width="72" height="32" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
-<text x="417" y="984" text-anchor="middle" font-family="Arial" font-size="9">PC-CEN-40-1</text>
-<rect x="551" y="964" width="72" height="32" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
-<text x="587" y="984" text-anchor="middle" font-family="Arial" font-size="9">PC-CEN-40-2</text>
-<rect x="1502" y="446" width="116" height="48" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
-<text x="1560" y="467" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">R-VAL</text>
-<text x="1560" y="483" text-anchor="middle" font-family="Arial" font-size="10">2911</text>
-<rect x="1107" y="786" width="116" height="48" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-<text x="1165" y="807" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">SW1-VAL</text>
-<text x="1165" y="823" text-anchor="middle" font-family="Arial" font-size="10">2960-24TT</text>
-<rect x="1277" y="786" width="116" height="48" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-<text x="1335" y="807" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">SW2-VAL</text>
-<text x="1335" y="823" text-anchor="middle" font-family="Arial" font-size="10">2960-24TT</text>
-<rect x="1447" y="786" width="116" height="48" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-<text x="1505" y="807" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">SW3-VAL</text>
-<text x="1505" y="823" text-anchor="middle" font-family="Arial" font-size="10">2960-24TT</text>
-<rect x="1607" y="786" width="116" height="48" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-<text x="1665" y="807" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">SW4-VAL</text>
-<text x="1665" y="823" text-anchor="middle" font-family="Arial" font-size="10">2960-24TT</text>
-<rect x="1757" y="786" width="116" height="48" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-<text x="1815" y="807" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">SW5-VAL</text>
-<text x="1815" y="823" text-anchor="middle" font-family="Arial" font-size="10">2960-24TT</text>
-<rect x="1427" y="616" width="116" height="48" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
-<text x="1485" y="637" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">CORE1-VAL</text>
-<text x="1485" y="653" text-anchor="middle" font-family="Arial" font-size="10">3650-24PS</text>
-<rect x="1907" y="616" width="116" height="48" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
-<text x="1965" y="637" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">CORE2-VAL</text>
-<text x="1965" y="653" text-anchor="middle" font-family="Arial" font-size="10">3650-24PS</text>
-<rect x="1086" y="964" width="72" height="32" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
-<text x="1122" y="984" text-anchor="middle" font-family="Arial" font-size="9">PC-VAL-10-1</text>
-<rect x="1256" y="964" width="72" height="32" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
-<text x="1292" y="984" text-anchor="middle" font-family="Arial" font-size="9">PC-VAL-10-2</text>
-<rect x="1426" y="964" width="72" height="32" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
-<text x="1462" y="984" text-anchor="middle" font-family="Arial" font-size="9">PC-VAL-20-1</text>
-<rect x="1629" y="964" width="72" height="32" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
-<text x="1665" y="984" text-anchor="middle" font-family="Arial" font-size="9">PC-VAL-20-2</text>
-<rect x="1779" y="964" width="72" height="32" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
-<text x="1815" y="984" text-anchor="middle" font-family="Arial" font-size="9">PC-VAL-30-1</text>
-<rect x="1171" y="964" width="72" height="32" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
-<text x="1207" y="984" text-anchor="middle" font-family="Arial" font-size="9">PC-VAL-30-2</text>
-<rect x="1341" y="964" width="72" height="32" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
-<text x="1377" y="984" text-anchor="middle" font-family="Arial" font-size="9">PC-VAL-40-1</text>
-<rect x="1511" y="964" width="72" height="32" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
-<text x="1547" y="984" text-anchor="middle" font-family="Arial" font-size="9">PC-VAL-40-2</text>
-<rect x="2462" y="446" width="116" height="48" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
-<text x="2520" y="467" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">R-SEV</text>
-<text x="2520" y="483" text-anchor="middle" font-family="Arial" font-size="10">2911</text>
-<rect x="2067" y="786" width="116" height="48" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-<text x="2125" y="807" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">SW1-SEV</text>
-<text x="2125" y="823" text-anchor="middle" font-family="Arial" font-size="10">2960-24TT</text>
-<rect x="2237" y="786" width="116" height="48" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-<text x="2295" y="807" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">SW2-SEV</text>
-<text x="2295" y="823" text-anchor="middle" font-family="Arial" font-size="10">2960-24TT</text>
-<rect x="2407" y="786" width="116" height="48" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-<text x="2465" y="807" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">SW3-SEV</text>
-<text x="2465" y="823" text-anchor="middle" font-family="Arial" font-size="10">2960-24TT</text>
-<rect x="2567" y="786" width="116" height="48" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-<text x="2625" y="807" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">SW4-SEV</text>
-<text x="2625" y="823" text-anchor="middle" font-family="Arial" font-size="10">2960-24TT</text>
-<rect x="2717" y="786" width="116" height="48" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-<text x="2775" y="807" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">SW5-SEV</text>
-<text x="2775" y="823" text-anchor="middle" font-family="Arial" font-size="10">2960-24TT</text>
-<rect x="2387" y="616" width="116" height="48" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
-<text x="2445" y="637" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">CORE1-SEV</text>
-<text x="2445" y="653" text-anchor="middle" font-family="Arial" font-size="10">3650-24PS</text>
-<rect x="2867" y="616" width="116" height="48" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
-<text x="2925" y="637" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">CORE2-SEV</text>
-<text x="2925" y="653" text-anchor="middle" font-family="Arial" font-size="10">3650-24PS</text>
-<rect x="2046" y="964" width="72" height="32" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
-<text x="2082" y="984" text-anchor="middle" font-family="Arial" font-size="9">PC-SEV-10-1</text>
-<rect x="2216" y="964" width="72" height="32" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
-<text x="2252" y="984" text-anchor="middle" font-family="Arial" font-size="9">PC-SEV-10-2</text>
-<rect x="2386" y="964" width="72" height="32" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
-<text x="2422" y="984" text-anchor="middle" font-family="Arial" font-size="9">PC-SEV-20-1</text>
-<rect x="2589" y="964" width="72" height="32" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
-<text x="2625" y="984" text-anchor="middle" font-family="Arial" font-size="9">PC-SEV-20-2</text>
-<rect x="2739" y="964" width="72" height="32" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
-<text x="2775" y="984" text-anchor="middle" font-family="Arial" font-size="9">PC-SEV-30-1</text>
-<rect x="2131" y="964" width="72" height="32" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
-<text x="2167" y="984" text-anchor="middle" font-family="Arial" font-size="9">PC-SEV-30-2</text>
-<rect x="2301" y="964" width="72" height="32" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
-<text x="2337" y="984" text-anchor="middle" font-family="Arial" font-size="9">PC-SEV-40-1</text>
-<rect x="2471" y="964" width="72" height="32" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
-<text x="2507" y="984" text-anchor="middle" font-family="Arial" font-size="9">PC-SEV-40-2</text>
-<rect x="1502" y="276" width="116" height="48" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-<text x="1560" y="297" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">SW-WAN</text>
-<text x="1560" y="313" text-anchor="middle" font-family="Arial" font-size="10">2960-24TT</text>
-<rect x="1502" y="106" width="116" height="48" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
-<text x="1560" y="127" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">R-EDGE</text>
-<text x="1560" y="143" text-anchor="middle" font-family="Arial" font-size="10">2911</text>
-<rect x="3057" y="106" width="116" height="48" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
-<text x="3115" y="127" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">ISP</text>
-<text x="3115" y="143" text-anchor="middle" font-family="Arial" font-size="10">2911</text>
+<text x="24" y="32" font-family="Arial" font-size="22" font-weight="bold">Red Corporativa Grupo Norvalia - Multi-sede con Redundancia HSRP y OSPF</text>
+<text x="24" y="55" font-family="Arial" font-size="14" fill="#475569">51 equipos · 71 enlaces · 5 VLAN</text>
+<defs><g id="ico-router"><path d="M-34 -8V10A34 14 0 0 0 34 10V-8Z" fill="#2f7fc1"/><ellipse cy="-8" rx="34" ry="14" fill="#5aa5e0"/><path d="M-22.0 -14.0L-7.0 -10.0M-9.9 -13.4L-7.0 -10.0L-11.2 -8.5M22.0 -2.0L7.0 -6.0M9.9 -2.6L7.0 -6.0L11.2 -7.5M-6.0 -5.0L-20.0 -1.5M-15.8 0.1L-20.0 -1.5L-17.0 -4.9M6.0 -11.0L20.0 -14.5M15.8 -16.1L20.0 -14.5L17.0 -11.1" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g><g id="ico-l3switch"><path d="M-30 -15L-19 -26H33L22 -15Z" fill="#3cc4b1"/><path d="M22 -15L33 -26V14L22 25Z" fill="#0d7a6c"/><path d="M-30 -15H22V25H-30Z" fill="#129c8a"/><path d="M2.0 5.0L12.0 5.0M8.7 2.7L12.0 5.0L8.7 7.3M0.2 9.2L7.3 16.3M6.6 12.4L7.3 16.3L3.4 15.6M-4.0 11.0L-4.0 21.0M-1.7 17.7L-4.0 21.0L-6.3 17.7M-8.2 9.2L-15.3 16.3M-11.4 15.6L-15.3 16.3L-14.6 12.4M-10.0 5.0L-20.0 5.0M-16.7 7.3L-20.0 5.0L-16.7 2.7M-8.2 0.8L-15.3 -6.3M-14.6 -2.4L-15.3 -6.3L-11.4 -5.6M-4.0 -1.0L-4.0 -11.0M-6.3 -7.7L-4.0 -11.0L-1.7 -7.7M0.2 0.8L7.3 -6.3M3.4 -5.6L7.3 -6.3L6.6 -2.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-4" cy="5" r="3" fill="#fff"/></g><g id="ico-switch"><path d="M-39 3L-23 -15H39L23 3Z" fill="#7ba7bb"/><path d="M23 3L39 -15V-3L23 15Z" fill="#3d6478"/><path d="M-39 3H23V15H-39Z" fill="#4f7f96"/><path d="M-10.0 -10.0L20.0 -10.0M16.3 -12.5L20.0 -10.0L16.3 -7.5M10.0 -3.0L-20.0 -3.0M-16.3 -0.5L-20.0 -3.0L-16.3 -5.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-32" cy="9" r="1.9" fill="#fff"/><circle cx="-24" cy="9" r="1.9" fill="#fff"/><circle cx="-16" cy="9" r="1.9" fill="#fff"/><circle cx="-8" cy="9" r="1.9" fill="#fff"/><circle cx="0" cy="9" r="1.9" fill="#fff"/><circle cx="8" cy="9" r="1.9" fill="#fff"/><circle cx="16" cy="9" r="1.9" fill="#fff"/></g><g id="ico-pc"><path d="M-5 9H5L7 17H-7Z" fill="#8aa1ad"/><rect x="-13" y="16" width="26" height="3.4" rx="1.7" fill="#5f7885"/><rect x="-20" y="-17" width="40" height="27" rx="3" fill="#5f7885"/><rect x="-16.5" y="-13.5" width="33" height="20" rx="1" fill="#e8f1f5"/></g></defs>
+<use href="#ico-router" transform="translate(40 84) scale(.42)"/>
+<text x="64" y="89" font-family="Arial" font-size="14">Router</text>
+<use href="#ico-l3switch" transform="translate(255 84) scale(.42)"/>
+<text x="279" y="89" font-family="Arial" font-size="14">Switch multicapa (core)</text>
+<use href="#ico-switch" transform="translate(470 84) scale(.42)"/>
+<text x="494" y="89" font-family="Arial" font-size="14">Switch de acceso</text>
+<use href="#ico-pc" transform="translate(685 84) scale(.42)"/>
+<text x="709" y="89" font-family="Arial" font-size="14">PC</text>
+<line x1="525.0" y1="650.0" x2="600.0" y2="480.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="1005.0" y1="650.0" x2="600.0" y2="480.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="525.0" y1="643.0" x2="1005.0" y2="643.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="525.0" y1="657.0" x2="1005.0" y2="657.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="525.0" y1="650.0" x2="205.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="1005.0" y1="650.0" x2="205.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="525.0" y1="650.0" x2="375.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="1005.0" y1="650.0" x2="375.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="525.0" y1="650.0" x2="545.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="1005.0" y1="650.0" x2="545.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="525.0" y1="650.0" x2="705.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="1005.0" y1="650.0" x2="705.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="525.0" y1="650.0" x2="855.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="1005.0" y1="650.0" x2="855.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="162.0" y1="990.0" x2="205.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="332.0" y1="990.0" x2="375.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="502.0" y1="990.0" x2="545.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="705.0" y1="990.0" x2="705.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="855.0" y1="990.0" x2="855.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="247.0" y1="990.0" x2="205.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="417.0" y1="990.0" x2="375.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="587.0" y1="990.0" x2="545.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="1485.0" y1="650.0" x2="1560.0" y2="480.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="1965.0" y1="650.0" x2="1560.0" y2="480.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="1485.0" y1="643.0" x2="1965.0" y2="643.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="1485.0" y1="657.0" x2="1965.0" y2="657.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="1485.0" y1="650.0" x2="1165.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="1965.0" y1="650.0" x2="1165.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="1485.0" y1="650.0" x2="1335.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="1965.0" y1="650.0" x2="1335.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="1485.0" y1="650.0" x2="1505.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="1965.0" y1="650.0" x2="1505.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="1485.0" y1="650.0" x2="1665.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="1965.0" y1="650.0" x2="1665.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="1485.0" y1="650.0" x2="1815.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="1965.0" y1="650.0" x2="1815.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="1122.0" y1="990.0" x2="1165.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="1292.0" y1="990.0" x2="1335.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="1462.0" y1="990.0" x2="1505.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="1665.0" y1="990.0" x2="1665.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="1815.0" y1="990.0" x2="1815.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="1207.0" y1="990.0" x2="1165.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="1377.0" y1="990.0" x2="1335.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="1547.0" y1="990.0" x2="1505.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="2445.0" y1="650.0" x2="2520.0" y2="480.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="2925.0" y1="650.0" x2="2520.0" y2="480.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="2445.0" y1="643.0" x2="2925.0" y2="643.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="2445.0" y1="657.0" x2="2925.0" y2="657.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="2445.0" y1="650.0" x2="2125.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="2925.0" y1="650.0" x2="2125.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="2445.0" y1="650.0" x2="2295.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="2925.0" y1="650.0" x2="2295.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="2445.0" y1="650.0" x2="2465.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="2925.0" y1="650.0" x2="2465.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="2445.0" y1="650.0" x2="2625.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="2925.0" y1="650.0" x2="2625.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="2445.0" y1="650.0" x2="2775.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="2925.0" y1="650.0" x2="2775.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="2082.0" y1="990.0" x2="2125.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="2252.0" y1="990.0" x2="2295.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="2422.0" y1="990.0" x2="2465.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="2625.0" y1="990.0" x2="2625.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="2775.0" y1="990.0" x2="2775.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="2167.0" y1="990.0" x2="2125.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="2337.0" y1="990.0" x2="2295.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="2507.0" y1="990.0" x2="2465.0" y2="820.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="600.0" y1="480.0" x2="1560.0" y2="310.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="1560.0" y1="480.0" x2="1560.0" y2="310.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="2520.0" y1="480.0" x2="1560.0" y2="310.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="1560.0" y1="140.0" x2="1560.0" y2="310.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<line x1="3115.0" y1="140.0" x2="1560.0" y2="140.0" stroke="#8fa3b0" stroke-width="2.5"/>
+<use href="#ico-router" transform="translate(600 480) scale(1.5)"/>
+<use href="#ico-switch" transform="translate(205 820) scale(1.5)"/>
+<use href="#ico-switch" transform="translate(375 820) scale(1.5)"/>
+<use href="#ico-switch" transform="translate(545 820) scale(1.5)"/>
+<use href="#ico-switch" transform="translate(705 820) scale(1.5)"/>
+<use href="#ico-switch" transform="translate(855 820) scale(1.5)"/>
+<use href="#ico-l3switch" transform="translate(525 650) scale(1.5)"/>
+<use href="#ico-l3switch" transform="translate(1005 650) scale(1.5)"/>
+<use href="#ico-pc" transform="translate(162 990) scale(1.5)"/>
+<use href="#ico-pc" transform="translate(332 990) scale(1.5)"/>
+<use href="#ico-pc" transform="translate(502 990) scale(1.5)"/>
+<use href="#ico-pc" transform="translate(705 990) scale(1.5)"/>
+<use href="#ico-pc" transform="translate(855 990) scale(1.5)"/>
+<use href="#ico-pc" transform="translate(247 990) scale(1.5)"/>
+<use href="#ico-pc" transform="translate(417 990) scale(1.5)"/>
+<use href="#ico-pc" transform="translate(587 990) scale(1.5)"/>
+<use href="#ico-router" transform="translate(1560 480) scale(1.5)"/>
+<use href="#ico-switch" transform="translate(1165 820) scale(1.5)"/>
+<use href="#ico-switch" transform="translate(1335 820) scale(1.5)"/>
+<use href="#ico-switch" transform="translate(1505 820) scale(1.5)"/>
+<use href="#ico-switch" transform="translate(1665 820) scale(1.5)"/>
+<use href="#ico-switch" transform="translate(1815 820) scale(1.5)"/>
+<use href="#ico-l3switch" transform="translate(1485 650) scale(1.5)"/>
+<use href="#ico-l3switch" transform="translate(1965 650) scale(1.5)"/>
+<use href="#ico-pc" transform="translate(1122 990) scale(1.5)"/>
+<use href="#ico-pc" transform="translate(1292 990) scale(1.5)"/>
+<use href="#ico-pc" transform="translate(1462 990) scale(1.5)"/>
+<use href="#ico-pc" transform="translate(1665 990) scale(1.5)"/>
+<use href="#ico-pc" transform="translate(1815 990) scale(1.5)"/>
+<use href="#ico-pc" transform="translate(1207 990) scale(1.5)"/>
+<use href="#ico-pc" transform="translate(1377 990) scale(1.5)"/>
+<use href="#ico-pc" transform="translate(1547 990) scale(1.5)"/>
+<use href="#ico-router" transform="translate(2520 480) scale(1.5)"/>
+<use href="#ico-switch" transform="translate(2125 820) scale(1.5)"/>
+<use href="#ico-switch" transform="translate(2295 820) scale(1.5)"/>
+<use href="#ico-switch" transform="translate(2465 820) scale(1.5)"/>
+<use href="#ico-switch" transform="translate(2625 820) scale(1.5)"/>
+<use href="#ico-switch" transform="translate(2775 820) scale(1.5)"/>
+<use href="#ico-l3switch" transform="translate(2445 650) scale(1.5)"/>
+<use href="#ico-l3switch" transform="translate(2925 650) scale(1.5)"/>
+<use href="#ico-pc" transform="translate(2082 990) scale(1.5)"/>
+<use href="#ico-pc" transform="translate(2252 990) scale(1.5)"/>
+<use href="#ico-pc" transform="translate(2422 990) scale(1.5)"/>
+<use href="#ico-pc" transform="translate(2625 990) scale(1.5)"/>
+<use href="#ico-pc" transform="translate(2775 990) scale(1.5)"/>
+<use href="#ico-pc" transform="translate(2167 990) scale(1.5)"/>
+<use href="#ico-pc" transform="translate(2337 990) scale(1.5)"/>
+<use href="#ico-pc" transform="translate(2507 990) scale(1.5)"/>
+<use href="#ico-switch" transform="translate(1560 310) scale(1.5)"/>
+<use href="#ico-router" transform="translate(1560 140) scale(1.5)"/>
+<use href="#ico-router" transform="translate(3115 140) scale(1.5)"/>
+<text x="600" y="543" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#10212b" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">R-CEN</text>
+<text x="205" y="869.5" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#10212b" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">SW1-CEN</text>
+<text x="375" y="869.5" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#10212b" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">SW2-CEN</text>
+<text x="545" y="869.5" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#10212b" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">SW3-CEN</text>
+<text x="705" y="869.5" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#10212b" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">SW4-CEN</text>
+<text x="855" y="869.5" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#10212b" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">SW5-CEN</text>
+<text x="525" y="716" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#10212b" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">CORE1-CEN</text>
+<text x="1005" y="716" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#10212b" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">CORE2-CEN</text>
+<text x="162" y="1042.5" text-anchor="middle" font-family="Arial" font-size="12" fill="#334155" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">PC-CEN-10-1</text>
+<text x="332" y="1042.5" text-anchor="middle" font-family="Arial" font-size="12" fill="#334155" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">PC-CEN-10-2</text>
+<text x="502" y="1042.5" text-anchor="middle" font-family="Arial" font-size="12" fill="#334155" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">PC-CEN-20-1</text>
+<text x="705" y="1042.5" text-anchor="middle" font-family="Arial" font-size="12" fill="#334155" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">PC-CEN-20-2</text>
+<text x="855" y="1042.5" text-anchor="middle" font-family="Arial" font-size="12" fill="#334155" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">PC-CEN-30-1</text>
+<text x="247" y="1042.5" text-anchor="middle" font-family="Arial" font-size="12" fill="#334155" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">PC-CEN-30-2</text>
+<text x="417" y="1042.5" text-anchor="middle" font-family="Arial" font-size="12" fill="#334155" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">PC-CEN-40-1</text>
+<text x="587" y="1042.5" text-anchor="middle" font-family="Arial" font-size="12" fill="#334155" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">PC-CEN-40-2</text>
+<text x="1560" y="543" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#10212b" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">R-VAL</text>
+<text x="1165" y="869.5" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#10212b" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">SW1-VAL</text>
+<text x="1335" y="869.5" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#10212b" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">SW2-VAL</text>
+<text x="1505" y="869.5" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#10212b" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">SW3-VAL</text>
+<text x="1665" y="869.5" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#10212b" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">SW4-VAL</text>
+<text x="1815" y="869.5" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#10212b" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">SW5-VAL</text>
+<text x="1485" y="716" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#10212b" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">CORE1-VAL</text>
+<text x="1965" y="716" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#10212b" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">CORE2-VAL</text>
+<text x="1122" y="1042.5" text-anchor="middle" font-family="Arial" font-size="12" fill="#334155" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">PC-VAL-10-1</text>
+<text x="1292" y="1042.5" text-anchor="middle" font-family="Arial" font-size="12" fill="#334155" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">PC-VAL-10-2</text>
+<text x="1462" y="1042.5" text-anchor="middle" font-family="Arial" font-size="12" fill="#334155" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">PC-VAL-20-1</text>
+<text x="1665" y="1042.5" text-anchor="middle" font-family="Arial" font-size="12" fill="#334155" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">PC-VAL-20-2</text>
+<text x="1815" y="1042.5" text-anchor="middle" font-family="Arial" font-size="12" fill="#334155" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">PC-VAL-30-1</text>
+<text x="1207" y="1042.5" text-anchor="middle" font-family="Arial" font-size="12" fill="#334155" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">PC-VAL-30-2</text>
+<text x="1377" y="1042.5" text-anchor="middle" font-family="Arial" font-size="12" fill="#334155" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">PC-VAL-40-1</text>
+<text x="1547" y="1042.5" text-anchor="middle" font-family="Arial" font-size="12" fill="#334155" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">PC-VAL-40-2</text>
+<text x="2520" y="543" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#10212b" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">R-SEV</text>
+<text x="2125" y="869.5" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#10212b" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">SW1-SEV</text>
+<text x="2295" y="869.5" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#10212b" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">SW2-SEV</text>
+<text x="2465" y="869.5" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#10212b" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">SW3-SEV</text>
+<text x="2625" y="869.5" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#10212b" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">SW4-SEV</text>
+<text x="2775" y="869.5" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#10212b" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">SW5-SEV</text>
+<text x="2445" y="716" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#10212b" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">CORE1-SEV</text>
+<text x="2925" y="716" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#10212b" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">CORE2-SEV</text>
+<text x="2082" y="1042.5" text-anchor="middle" font-family="Arial" font-size="12" fill="#334155" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">PC-SEV-10-1</text>
+<text x="2252" y="1042.5" text-anchor="middle" font-family="Arial" font-size="12" fill="#334155" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">PC-SEV-10-2</text>
+<text x="2422" y="1042.5" text-anchor="middle" font-family="Arial" font-size="12" fill="#334155" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">PC-SEV-20-1</text>
+<text x="2625" y="1042.5" text-anchor="middle" font-family="Arial" font-size="12" fill="#334155" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">PC-SEV-20-2</text>
+<text x="2775" y="1042.5" text-anchor="middle" font-family="Arial" font-size="12" fill="#334155" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">PC-SEV-30-1</text>
+<text x="2167" y="1042.5" text-anchor="middle" font-family="Arial" font-size="12" fill="#334155" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">PC-SEV-30-2</text>
+<text x="2337" y="1042.5" text-anchor="middle" font-family="Arial" font-size="12" fill="#334155" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">PC-SEV-40-1</text>
+<text x="2507" y="1042.5" text-anchor="middle" font-family="Arial" font-size="12" fill="#334155" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">PC-SEV-40-2</text>
+<text x="1560" y="359.5" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#10212b" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">SW-WAN</text>
+<text x="1560" y="203" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#10212b" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">R-EDGE</text>
+<text x="3115" y="203" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#10212b" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" paint-order="stroke">ISP</text>
 </svg>
