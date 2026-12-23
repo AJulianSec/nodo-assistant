@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/img/nodo-icono.png" alt="Icono de Nodo: una N formada por cuatro nodos de red conectados" width="128"></p>
+<p align="center"><img src="docs/img/nodo-banner.png" alt="Nodo: diseña y valida laboratorios CCNA para Packet Tracer, con IA en local" width="100%"></p>
 
 # Nodo
 
