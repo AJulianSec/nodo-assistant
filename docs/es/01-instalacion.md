@@ -4,7 +4,7 @@
 
 Al terminar esta página tendrás Nodo abierto en tu navegador y respondiendo con el modelo local.
 
-> ✅ **Probado desde cero**: estos pasos se han seguido en un clon limpio del repositorio (entorno nuevo, dependencias nuevas): los 140 tests pasan y la interfaz compila.
+> ✅ **Probado desde cero**: estos pasos se han seguido en un clon limpio del repositorio (entorno nuevo, dependencias nuevas): los 151 tests pasan y la interfaz compila.
 
 ## Qué necesitas
 
@@ -97,7 +97,7 @@ cd app\backend
 .\.venv\Scripts\python -m pytest -q
 ```
 
-Debe terminar con `140 passed`. Los tests no necesitan el modelo: simulan sus respuestas.
+Debe terminar con `151 passed`. Los tests no necesitan el modelo: simulan sus respuestas.
 
 ## Dónde guarda Nodo tus datos
 

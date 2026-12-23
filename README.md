@@ -1,6 +1,6 @@
 # Nodo
 
-[![CI](https://github.com/AJulianSec/nodo-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/AJulianSec/nodo-assistant/actions/workflows/ci.yml) [![CodeQL](https://github.com/AJulianSec/nodo-assistant/actions/workflows/codeql.yml/badge.svg)](https://github.com/AJulianSec/nodo-assistant/actions/workflows/codeql.yml) ![Tests](https://img.shields.io/badge/tests-140-brightgreen) ![Licencia MIT](https://img.shields.io/badge/licencia-MIT-blue)
+[![CI](https://github.com/AJulianSec/nodo-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/AJulianSec/nodo-assistant/actions/workflows/ci.yml) [![CodeQL](https://github.com/AJulianSec/nodo-assistant/actions/workflows/codeql.yml/badge.svg)](https://github.com/AJulianSec/nodo-assistant/actions/workflows/codeql.yml) ![Tests](https://img.shields.io/badge/tests-151-brightgreen) ![Licencia MIT](https://img.shields.io/badge/licencia-MIT-blue)
 
 > Asistente de IA local para redes, sistemas y ciberseguridad. Todo funciona en tu PC: el modelo, las conversaciones, la memoria y los documentos no salen de tu máquina.
 
@@ -74,7 +74,7 @@ app/backend/     FastAPI (Python 3.13)
   local_services.py    estado de LM Studio/Ollama y OpenJarvis (APIRouter)
   assistant/       memoria, base de conocimiento y herramientas del chat
   labs/            generador, validador y corrector de laboratorios CCNA
-  tests/           pytest (140 tests)
+  tests/           pytest (151 tests)
 app/frontend/    Next.js 16 + React 19
 bench/           banco de pruebas con nota automática
 scripts/         arranque y autoentrenamiento
@@ -118,7 +118,7 @@ Banco básico: 31 preguntas en 9 categorías (subredes, teoría CCNA, cálculo, 
 
 **Cómo leerlo, sin maquillar:** en la nota global **empatan**. Con una sola pasada parecía que las herramientas ganaban claramente en subredes difíciles (8/8 frente a 6/8), pero al repetirlo tres veces esa diferencia se quedó dentro de la variación normal entre ejecuciones. Lo que sí se mantiene: con herramientas nunca falla al depurar una configuración ni en las subredes básicas, y sin ellas a veces sí.
 
-La pregunta que más falla es **expandir una dirección IPv6** (`2001:db8::1:0:0:1`): no hay ninguna herramienta para eso, así que el modelo la hace «de cabeza» y se equivoca. Es la siguiente herramienta que tiene sentido añadir. Los fallos de teoría son del propio modelo (por ejemplo, decir que el DR de OSPF lo decide «la IP más alta», cuando es el *Router ID* más alto).
+La pregunta que más falla es **expandir una dirección IPv6** (`2001:db8::1:0:0:1`): sin herramienta, el modelo la hacía «de cabeza» y se equivocaba. Después de medir estas cifras se añadió `convertir_ipv6`, que lo resuelve con código; la tabla aún no lo refleja. Los fallos de teoría son del propio modelo (por ejemplo, decir que el DR de OSPF lo decide «la IP más alta», cuando es el *Router ID* más alto).
 
 Conclusión honesta: el valor de Nodo no está en subir la nota del chat, sino en los **laboratorios**, donde la red la construye y la valida código determinista, no el modelo.
 
@@ -135,7 +135,7 @@ Con el backend encendido, genera laboratorios de todo el temario en segundo plan
 ```powershell
 cd app\backend
 .\.venv\Scripts\python -m pip install -r requirements-dev.txt   # añade pytest
-.\.venv\Scripts\python -m pytest -q                              # 140 passed
+.\.venv\Scripts\python -m pytest -q                              # 151 passed
 ```
 
 ## Límites conocidos

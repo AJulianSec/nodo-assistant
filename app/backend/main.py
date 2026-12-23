@@ -1275,14 +1275,15 @@ async def _stream_chat(
                                     break
                                 try:
                                     chunk = json.loads(payload_line)
-                                except json.JSONDecodeError as error:
+                                except json.JSONDecodeError:
+                                    logger.warning("Respuesta no válida del modelo", exc_info=True)
                                     finalize()
                                     yield _chat_event(
                                         {
                                             "type": "error",
                                             "detail": (
                                                 "LM Studio devolvió una respuesta "
-                                                f"no válida: {error}"
+                                                "no válida."
                                             ),
                                         }
                                     )
@@ -1447,14 +1448,15 @@ async def _stream_chat(
                                 continue
                             try:
                                 chunk = json.loads(line)
-                            except json.JSONDecodeError as error:
+                            except json.JSONDecodeError:
+                                logger.warning("Respuesta no válida del modelo", exc_info=True)
                                 finalize()
                                 yield _chat_event(
                                     {
                                         "type": "error",
                                         "detail": (
                                             "Ollama devolvió una respuesta "
-                                            f"no válida: {error}"
+                                            "no válida."
                                         ),
                                     }
                                 )

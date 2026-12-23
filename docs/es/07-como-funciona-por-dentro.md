@@ -113,6 +113,7 @@ Un modelo de lenguaje predice texto: puede escribir «/26 = 62 hosts» o equivoc
 |---|---|
 | `calcular` | Expresiones matemáticas con un evaluador propio (no usa `eval`, que sería peligroso) |
 | `calcular_subred` | Subredes IPv4/IPv6, rangos, broadcast y división en subredes |
+| `convertir_ipv6` | Forma completa y abreviada de una dirección IPv6 |
 | `validar_config` | El validador de configuraciones IOS ([`labs/config_audit.py`](../../app/backend/labs/config_audit.py)) |
 | `buscar_conocimiento` | La búsqueda RAG del apartado anterior |
 | `guardar_memoria` y `fecha_hora` | Proponer un recuerdo (que tú confirmas) y saber qué día es |
@@ -164,7 +165,7 @@ nodo-assistant/
 │   │   ├── assistant/           perfiles, memoria, RAG y herramientas del chat
 │   │   ├── labs/                generador, diseñador, validador y corrector CCNA
 │   │   ├── security/            defensas del servicio local
-│   │   ├── tests/               140 tests (pytest)
+│   │   ├── tests/               151 tests (pytest)
 │   │   ├── requirements.txt     dependencias para usar Nodo
 │   │   └── requirements-dev.txt + pytest, para desarrollar
 │   └── frontend/                Next.js 16 + React 19
@@ -188,7 +189,7 @@ cd app\backend
 .\.venv\Scripts\python -m pytest -q
 ```
 
-**140 tests**, sin necesidad del modelo: las respuestas de LM Studio se simulan con `httpx.MockTransport`. Cubren el streaming del chat, adjuntos, memoria, RAG, herramientas, el validador IOS, el diseñador de redes, la corrección, el `.pkt` y las defensas de seguridad.
+**151 tests**, sin necesidad del modelo: las respuestas de LM Studio se simulan con `httpx.MockTransport`. Cubren el streaming del chat, adjuntos, memoria, RAG, herramientas, el validador IOS, el diseñador de redes, la corrección, el `.pkt` y las defensas de seguridad.
 
 ## Benchmark: ¿de verdad mejoran las herramientas?
 
@@ -206,7 +207,7 @@ cd app\backend
 
 **Cómo leerlo, sin maquillar:** en la nota global **empatan**. Con una sola pasada parecía que las herramientas ganaban claramente en subredes difíciles (8/8 frente a 6/8), pero al repetirlo tres veces esa diferencia se quedó dentro de la variación normal entre ejecuciones. Lo que sí se mantiene: con herramientas nunca falla al depurar una configuración ni en las subredes básicas, y sin ellas a veces sí.
 
-La pregunta que más falla es **expandir una dirección IPv6** (`2001:db8::1:0:0:1`): no hay ninguna herramienta para eso, así que el modelo la hace «de cabeza» y se equivoca. Es la siguiente herramienta que tiene sentido añadir. Los fallos de teoría son del propio modelo (por ejemplo, decir que el DR de OSPF lo decide «la IP más alta», cuando es el *Router ID* más alto).
+La pregunta que más falla es **expandir una dirección IPv6** (`2001:db8::1:0:0:1`): sin herramienta, el modelo la hacía «de cabeza» y se equivocaba. Después de medir estas cifras se añadió `convertir_ipv6`, que lo resuelve con código; la tabla aún no lo refleja. Los fallos de teoría son del propio modelo (por ejemplo, decir que el DR de OSPF lo decide «la IP más alta», cuando es el *Router ID* más alto).
 
 Conclusión honesta: el valor de Nodo no está en subir la nota del chat, sino en los **laboratorios**, donde la red la construye y la valida código determinista, no el modelo.
 

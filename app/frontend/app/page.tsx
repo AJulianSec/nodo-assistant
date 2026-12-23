@@ -30,6 +30,7 @@ type Message = {
 const TOOL_LABELS: Record<string, string> = {
   calcular: "Calculadora",
   calcular_subred: "Subredes",
+  convertir_ipv6: "IPv6",
   buscar_conocimiento: "Tus documentos",
   guardar_memoria: "Memoria",
   fecha_hora: "Fecha y hora",

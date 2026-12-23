@@ -178,6 +178,25 @@ def calcular_subred(red: str, nuevo_prefijo: int | None = None) -> str:
     return json.dumps(data, ensure_ascii=False, indent=1)
 
 
+def convertir_ipv6(direccion: str) -> str:
+    """Forma completa y forma abreviada (RFC 5952) de una dirección IPv6."""
+    text = str(direccion).strip()
+    try:
+        interface = ipaddress.IPv6Interface(text)
+    except ValueError:
+        return f"Error: '{direccion}' no es una dirección IPv6 válida."
+    address = interface.ip
+    data = {
+        "forma_completa": address.exploded,
+        "forma_abreviada": address.compressed,
+        "tipo": _ipv6_kind(ipaddress.IPv6Network(address)),
+    }
+    if "/" in text:
+        data["prefijo"] = f"/{interface.network.prefixlen}"
+        data["red"] = str(interface.network)
+    return json.dumps(data, ensure_ascii=False, indent=1)
+
+
 def _ipv4_class(address: ipaddress.IPv4Address) -> str:
     first = int(str(address).split(".")[0])
     if first < 128:
@@ -322,6 +341,13 @@ LOCAL_TOOLS = [
         ["red"],
     ),
     _fn(
+        "convertir_ipv6",
+        "Escribe una dirección IPv6 en su forma completa (expandida, sin abreviar) y en su forma abreviada. "
+        "Úsala siempre que haya que expandir, abreviar o comparar direcciones IPv6.",
+        {"direccion": {"type": "string", "description": "Por ejemplo: 2001:db8::1 o 2001:db8::1/64"}},
+        ["direccion"],
+    ),
+    _fn(
         "buscar_conocimiento",
         "Busca en los documentos y apuntes que el usuario ha subido a la base de conocimiento de Nodo.",
         {"consulta": {"type": "string", "description": "Qué buscar, con palabras clave concretas"}},
@@ -370,6 +396,7 @@ def definitions(web_access: bool) -> list[dict]:
 TOOL_LABELS = {
     "calcular": "Calculando",
     "calcular_subred": "Calculando la subred",
+    "convertir_ipv6": "Convirtiendo la dirección IPv6",
     "buscar_conocimiento": "Buscando en tus documentos",
     "guardar_memoria": "Proponiendo un recuerdo",
     "fecha_hora": "Mirando la hora",
@@ -392,6 +419,8 @@ async def run(name: str, raw_arguments: str, context: ToolContext) -> str:
             result = calcular(arguments.get("expresion", ""))
         elif name == "calcular_subred":
             result = calcular_subred(arguments.get("red", ""), arguments.get("nuevo_prefijo"))
+        elif name == "convertir_ipv6":
+            result = convertir_ipv6(arguments.get("direccion", ""))
         elif name == "buscar_conocimiento":
             hits = await knowledge.search(
                 context.db_factory, context.embedder, str(arguments.get("consulta", "")), limit=5
