@@ -472,13 +472,13 @@ async def mcp(request: dict):
                 return {"jsonrpc": "2.0", "id": rpc_id, "error": {"code": -32602, "message": f"Herramienta desconocida: {name}"}}
         # El detalle va al registro: la respuesta no lleva el texto interno de la excepción.
         except LLMError:
-            logger.exception("MCP: el modelo no pudo completar %s", name)
+            logger.exception("MCP: el modelo no pudo completar la petición")
             message = "El modelo local no pudo completar la petición. Comprueba LM Studio y el registro del backend."
         except HTTPException as error:
-            logger.warning("MCP: %s rechazada (%s)", name, error.status_code)
+            logger.warning("MCP: petición rechazada (%s)", error.status_code)
             message = "Laboratorio no encontrado." if error.status_code == 404 else "Petición rechazada: revisa los argumentos."
         except (ValueError, KeyError):
-            logger.warning("MCP: argumentos no válidos en %s", name, exc_info=True)
+            logger.warning("MCP: argumentos no válidos", exc_info=True)
             message = "Argumentos no válidos."
         else:
             message = None
