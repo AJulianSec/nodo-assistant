@@ -16,6 +16,11 @@ updates:
     groups:
       npm:
         patterns: ["*"]
+    # Los saltos de versión mayor (ESLint, TypeScript...) se hacen a mano y de uno en uno:
+    # mezclados con los parches, un solo fallo bloquea todas las actualizaciones.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
