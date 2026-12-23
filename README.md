@@ -15,8 +15,8 @@ Nodo **no es un modelo de IA entrenado desde cero**. Es el sistema que hay alred
 <p align="center"><img src="docs/img/topologia-3-sedes.png" alt="Red de 3 sedes generada y validada por Nodo" width="100%"></p>
 <p align="center"><i>Red de 3 sedes generada por Nodo a partir de una frase: 51 equipos, 2039 líneas IOS y 0 errores de validación. <a href="docs/es/06-generacion-de-redes.md">Cómo lo hace</a>.</i></p>
 
-<p align="center"><img src="docs/img/demo-laboratorio.gif" alt="Demo: se escribe una frase, Nodo genera el laboratorio y aparece el cableado de las tres sedes" width="100%"></p>
-<p align="center"><i>Grabación real, sin cortes salvo la espera: la frase, unos 60 segundos de IA local y el laboratorio listo con todo el cableado.</i></p>
+<p align="center"><img src="docs/img/demo-laboratorio.gif" alt="Demo: se escribe una frase, Nodo genera el laboratorio y la red de tres sedes se abre en Packet Tracer" width="100%"></p>
+<p align="center"><i>Grabación real con la espera acortada: la frase, unos 60 segundos de IA local y el laboratorio listo. Al final, el <code>.pkt</code> de esa misma red abierto en Packet Tracer (grabado aparte), con la plantilla de equipos 2911, 2960 y 3650.</i></p>
 
 ## Cómo funciona
 

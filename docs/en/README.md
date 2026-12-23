@@ -13,9 +13,9 @@
 </p>
 
 <p align="center">
-  <img src="../img/demo-laboratorio.gif" alt="Demo: one sentence in, Nodo generates the lab and shows the cabling of the three sites" width="90%">
+  <img src="../img/demo-laboratorio.gif" alt="Demo: one sentence in, Nodo generates the lab and the three-site network opens in Packet Tracer" width="90%">
 </p>
-<p align="center"><i>Real recording, only the wait is shortened: one sentence, about 60 seconds of local AI, and the lab is ready with all its cabling.</i></p>
+<p align="center"><i>Real recording, only the wait is shortened: one sentence, about 60 seconds of local AI, and the lab is ready. At the end, the <code>.pkt</code> of that same network open in Packet Tracer (recorded separately), using a device template with 2911, 2960 and 3650.</i></p>
 
 ## 🧭 Where to start
 

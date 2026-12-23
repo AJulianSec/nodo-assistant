@@ -11,9 +11,9 @@
 </p>
 
 <p align="center">
-  <img src="../img/demo-laboratorio.gif" alt="Demo: se escribe una frase, Nodo genera el laboratorio y aparece el cableado de las tres sedes" width="90%">
+  <img src="../img/demo-laboratorio.gif" alt="Demo: se escribe una frase, Nodo genera el laboratorio y la red de tres sedes se abre en Packet Tracer" width="90%">
 </p>
-<p align="center"><i>Grabación real; solo se acorta la espera: una frase, unos 60 segundos de IA local y el laboratorio listo con todo su cableado.</i></p>
+<p align="center"><i>Grabación real; solo se acorta la espera: una frase, unos 60 segundos de IA local y el laboratorio listo. Al final, el <code>.pkt</code> de esa misma red abierto en Packet Tracer (grabado aparte), con la plantilla de equipos 2911, 2960 y 3650.</i></p>
 
 ## 🧭 Por dónde empiezo
 
