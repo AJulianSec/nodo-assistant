@@ -69,6 +69,16 @@ class SubnetTests(unittest.TestCase):
         self.assertEqual(json.loads(tools.calcular_subred("10.0.0.0/31"))["hosts_utiles"], 2)
         self.assertIn("link-local", json.loads(tools.calcular_subred("fe80::/64"))["tipo"])
 
+    def test_ipv6_full_and_short_forms(self):
+        data = json.loads(tools.convertir_ipv6("2001:db8::1:0:0:1"))
+        self.assertEqual(data["forma_completa"], "2001:0db8:0000:0000:0001:0000:0000:0001")
+        self.assertEqual(data["forma_abreviada"], "2001:db8::1:0:0:1")
+        data = json.loads(tools.convertir_ipv6("2001:0db8:0000:0000:0000:ff00:0042:8329/64"))
+        self.assertEqual(data["forma_abreviada"], "2001:db8::ff00:42:8329")
+        self.assertEqual(data["red"], "2001:db8::/64")
+        for wrong in ("2001:db8::1::1", "192.168.1.1", ""):
+            self.assertTrue(tools.convertir_ipv6(wrong).startswith("Error"))
+
     def test_invalid_network(self):
         self.assertTrue(tools.calcular_subred("300.1.1.0/24").startswith("Error"))
 

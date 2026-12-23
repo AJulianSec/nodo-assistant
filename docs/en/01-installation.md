@@ -4,7 +4,7 @@
 
 By the end of this page Nodo will be open in your browser and answering with the local model.
 
-> ✅ **Tested from scratch**: these steps were followed on a clean clone of the repository (new environment, fresh dependencies): all 140 tests pass and the interface builds.
+> ✅ **Tested from scratch**: these steps were followed on a clean clone of the repository (new environment, fresh dependencies): all 151 tests pass and the interface builds.
 
 ## What you need
 
@@ -97,7 +97,7 @@ cd app\backend
 .\.venv\Scripts\python -m pytest -q
 ```
 
-It should finish with `140 passed`. The tests do not need the model: its answers are simulated.
+It should finish with `151 passed`. The tests do not need the model: its answers are simulated.
 
 ## Where Nodo keeps your data
 

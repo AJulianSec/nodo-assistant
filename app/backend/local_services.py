@@ -72,12 +72,14 @@ async def _openjarvis_json(
         response = await client.get(url)
         response.raise_for_status()
         result = response.json()
-    except httpx.RequestError as error:
-        return None, str(error)
+    except httpx.RequestError:
+        logger.warning("OpenJarvis no responde en %s", url, exc_info=True)
+        return None, "No se pudo conectar con el servicio."
     except httpx.HTTPStatusError as error:
         return None, f"HTTP {error.response.status_code}"
-    except ValueError as error:
-        return None, f"Respuesta JSON no válida: {error}"
+    except ValueError:
+        logger.warning("Respuesta JSON no válida de %s", url, exc_info=True)
+        return None, "Respuesta JSON no válida."
 
     if not isinstance(result, dict):
         return None, "La respuesta del servicio no es un objeto JSON."
@@ -152,9 +154,9 @@ def _read_log_tail(path: Path, limit: int = 12_000) -> str:
             content = log_file.read(limit).decode("utf-8", errors="replace")
     except FileNotFoundError:
         return "Todavía no hay registros para este servicio."
-    except OSError as error:
+    except OSError:
         logger.exception("No se pudo leer el registro %s", path)
-        return f"No se pudo leer el registro: {error}"
+        return "No se pudo leer el registro. El motivo está en el registro del backend."
     return content.strip() or "El registro está vacío."
 
 
@@ -252,11 +254,9 @@ async def openjarvis_status():
                 startup_error = OPENJARVIS_LOG_PATH.read_text(
                     encoding="utf-8", errors="replace"
                 )[-2000:].strip()
-            except OSError as error:
-                startup_error = (
-                    "OpenJarvis se cerró y no se pudo leer su registro: "
-                    f"{error}"
-                )
+            except OSError:
+                logger.exception("No se pudo leer el registro de OpenJarvis")
+                startup_error = "OpenJarvis se cerró y no se pudo leer su registro."
             if not startup_error:
                 startup_error = (
                     "El proceso de OpenJarvis terminó con código "

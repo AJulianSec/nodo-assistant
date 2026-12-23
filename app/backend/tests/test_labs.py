@@ -352,6 +352,17 @@ class GenerationTests(unittest.TestCase):
         self.assertIn("labs_generate", names)
         self.assertIn("labs_validate", names)
 
+    def test_mcp_errors_do_not_leak_exception_text(self):
+        def call(name, arguments):
+            return self.client.post("/api/labs/mcp", json={
+                "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+                "params": {"name": name, "arguments": arguments},
+            }).json()["error"]["message"]
+
+        self.assertEqual(call("labs_validate", {"lab_id": "no-existe"}), "Laboratorio no encontrado.")
+        self.assertEqual(call("labs_validate", {}), "Argumentos no válidos.")
+        self.assertEqual(call("labs_generate", {"topic_ids": 5}), "Argumentos no válidos.")
+
     def test_packet_tracer_lab_cannot_export_to_containerlab(self):
         lab_id = store.save_lab(lab(), [], 0, False)
         self.assertEqual(self.client.get(f"/api/labs/{lab_id}/export/containerlab").status_code, 400)

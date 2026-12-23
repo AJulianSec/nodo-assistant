@@ -113,6 +113,7 @@ A language model predicts text: it can write "/26 = 62 hosts" or be wrong with t
 |---|---|
 | `calcular` | Arithmetic with its own evaluator (no `eval`, which would be dangerous) |
 | `calcular_subred` | IPv4/IPv6 subnets, ranges, broadcast and subnetting |
+| `convertir_ipv6` | Full and shortened forms of an IPv6 address |
 | `validar_config` | The IOS configuration validator ([`labs/config_audit.py`](../../app/backend/labs/config_audit.py)) |
 | `buscar_conocimiento` | The RAG search from the previous section |
 | `guardar_memoria` and `fecha_hora` | Propose a memory (which you confirm) and know today's date |
@@ -164,7 +165,7 @@ nodo-assistant/
 │   │   ├── assistant/           profiles, memory, RAG and chat tools
 │   │   ├── labs/                CCNA generator, designer, validator and grader
 │   │   ├── security/            local-service defences
-│   │   ├── tests/               140 tests (pytest)
+│   │   ├── tests/               151 tests (pytest)
 │   │   ├── requirements.txt     dependencies to use Nodo
 │   │   └── requirements-dev.txt + pytest, for development
 │   └── frontend/                Next.js 16 + React 19
@@ -188,7 +189,7 @@ cd app\backend
 .\.venv\Scripts\python -m pytest -q
 ```
 
-**140 tests**, no model needed: LM Studio's answers are simulated with `httpx.MockTransport`. They cover chat streaming, attachments, memory, RAG, tools, the IOS validator, the network designer, grading, the `.pkt` and the security defences.
+**151 tests**, no model needed: LM Studio's answers are simulated with `httpx.MockTransport`. They cover chat streaming, attachments, memory, RAG, tools, the IOS validator, the network designer, grading, the `.pkt` and the security defences.
 
 ## Benchmark: do the tools really help?
 
@@ -206,7 +207,7 @@ cd app\backend
 
 **How to read it, honestly:** the overall scores are **a tie**. A single pass suggested tools clearly won at hard subnetting (8/8 vs 6/8), but over three passes that gap fell within normal run-to-run variance. What does hold: with tools it never failed at debugging a configuration or at basic subnetting, and without them it sometimes did.
 
-The question it misses most is **expanding an IPv6 address** (`2001:db8::1:0:0:1`): there is no tool for that, so the model does it "in its head" and gets it wrong. That is the next tool worth adding. Theory misses are the model's own (for example, saying the OSPF DR is chosen by "the highest IP" when it is the highest *Router ID*).
+The question it misses most is **expanding an IPv6 address** (`2001:db8::1:0:0:1`): with no tool for it, the model did it "in its head" and got it wrong. `convertir_ipv6`, which does it in code, was added after these figures were measured; the table does not reflect it yet. Theory misses are the model's own (for example, saying the OSPF DR is chosen by "the highest IP" when it is the highest *Router ID*).
 
 Honest conclusion: Nodo's value is not a higher chat score but the **labs**, where deterministic code, not the model, builds and validates the network.
 
