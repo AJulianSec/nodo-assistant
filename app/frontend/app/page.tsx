@@ -1137,7 +1137,7 @@ export default function Home() {
         aria-label="Navegación principal"
       >
         <div className="brand">
-          <div className="brand-mark">A</div>
+          <div className="brand-mark" aria-hidden="true" />
           <div>
             <div className="brand-name">Nodo<span> AI</span></div>
             <div className="brand-caption">TU IA, TU ESPACIO</div>
