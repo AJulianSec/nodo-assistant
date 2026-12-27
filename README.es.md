@@ -4,7 +4,7 @@
 
 🌐 [English](README.md) · **Español**
 
-[![CI](https://github.com/AJulianSec/nodo-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/AJulianSec/nodo-assistant/actions/workflows/ci.yml) [![CodeQL](https://github.com/AJulianSec/nodo-assistant/actions/workflows/codeql.yml/badge.svg)](https://github.com/AJulianSec/nodo-assistant/actions/workflows/codeql.yml) ![Tests](https://img.shields.io/badge/tests-151-brightgreen) ![Licencia MIT](https://img.shields.io/badge/licencia-MIT-blue)
+[![CI](https://github.com/AJulianSec/nodo-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/AJulianSec/nodo-assistant/actions/workflows/ci.yml) [![CodeQL](https://github.com/AJulianSec/nodo-assistant/actions/workflows/codeql.yml/badge.svg)](https://github.com/AJulianSec/nodo-assistant/actions/workflows/codeql.yml) ![Tests](https://img.shields.io/badge/tests-151-brightgreen) ![Licencia MIT](https://img.shields.io/badge/licencia-PolyForm%20Strict-blue)
 
 > Asistente de IA local para redes, sistemas y ciberseguridad. Todo funciona en tu PC: el modelo, las conversaciones, la memoria y los documentos no salen de tu máquina.
 
@@ -162,8 +162,16 @@ cd app\backend
 
 Si encuentras una vulnerabilidad, no abras un issue público: sigue [SECURITY.md](SECURITY.md).
 
+## Uso responsable
+
+Nodo es para aprender y para laboratorios. Conéctalo solo a equipos y redes tuyos o que tengas permiso por escrito para administrar, y revisa cada configuración antes de aplicarla.
+
+No es aceptable usar este proyecto para actividades ilegales o dañinas. El permiso para usar el código no es permiso para acceder a sistemas ajenos. Eres responsable del uso que hagas.
+
 ## Licencia
 
-[MIT](LICENSE).
+[PolyForm Strict 1.0.0](LICENSE) ([página oficial](https://polyformproject.org/licenses/strict/1.0.0)). Gratis para uso no comercial. No puedes venderlo, redistribuirlo, modificarlo ni crear obras nuevas a partir de él. El código es público para leerlo y aprender, pero esta no es una licencia de código abierto.
+
+Las versiones publicadas antes del 28 de diciembre de 2026 salieron con la licencia MIT y la conservan. Las dependencias de terceros mantienen sus propias licencias.
 
 > El proyecto empezó llamándose ADRIA. Las instalaciones antiguas siguen funcionando sin cambios: Nodo acepta las variables `ADRIA_*`, su base de datos `adria_ai.db` y su tarea programada ([detalles](docs/es/01-instalacion.md)).

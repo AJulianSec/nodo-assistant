@@ -4,7 +4,7 @@
 
 🌐 **English** · [Español](README.es.md)
 
-[![CI](https://github.com/AJulianSec/nodo-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/AJulianSec/nodo-assistant/actions/workflows/ci.yml) [![CodeQL](https://github.com/AJulianSec/nodo-assistant/actions/workflows/codeql.yml/badge.svg)](https://github.com/AJulianSec/nodo-assistant/actions/workflows/codeql.yml) ![Tests](https://img.shields.io/badge/tests-151-brightgreen) ![License MIT](https://img.shields.io/badge/license-MIT-blue)
+[![CI](https://github.com/AJulianSec/nodo-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/AJulianSec/nodo-assistant/actions/workflows/ci.yml) [![CodeQL](https://github.com/AJulianSec/nodo-assistant/actions/workflows/codeql.yml/badge.svg)](https://github.com/AJulianSec/nodo-assistant/actions/workflows/codeql.yml) ![Tests](https://img.shields.io/badge/tests-151-brightgreen) ![License MIT](https://img.shields.io/badge/license-PolyForm%20Strict-blue)
 
 > Local AI assistant for networking, systems and cybersecurity. Everything runs on your PC: the model, the conversations, the memory and the documents never leave your machine.
 
@@ -164,8 +164,16 @@ cd app\backend
 
 If you find a vulnerability, do not open a public issue: follow [SECURITY.md](SECURITY.md).
 
+## Responsible use
+
+Nodo is for learning and for labs. Connect it only to devices and networks you own or have written permission to manage, and review every configuration before applying it.
+
+Using this project for illegal or harmful activities is not acceptable. Permission to use the code is not permission to access other people's systems. You are responsible for how you use it.
+
 ## License
 
-[MIT](LICENSE).
+[PolyForm Strict 1.0.0](LICENSE) ([official page](https://polyformproject.org/licenses/strict/1.0.0)). Free for noncommercial use. You may not sell it, redistribute it, modify it or build new works based on it. The source is public to read and learn from, but this is not an open source license.
+
+Versions published before 28 December 2026 were released under the MIT License and keep it. Third-party dependencies keep their own licenses.
 
 > The project was first called ADRIA. Old installations keep working unchanged: Nodo accepts the `ADRIA_*` variables, its `adria_ai.db` database and its scheduled task ([details](docs/en/01-installation.md)).
