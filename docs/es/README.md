@@ -63,5 +63,5 @@ docs/
 
 ---
 
-| | [🏠 Inicio del repositorio](../../README.md) | [Siguiente: Instalación](01-instalacion.md) → |
+| | [🏠 Inicio del repositorio](../../README.es.md) | [Siguiente: Instalación](01-instalacion.md) → |
 |:---|:---:|---:|

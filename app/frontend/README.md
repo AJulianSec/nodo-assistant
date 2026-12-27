@@ -1,15 +1,17 @@
-# Nodo · interfaz web
+# Nodo · web interface
 
-Interfaz web para un asistente personal que usa modelos locales a través de
-[LM Studio](https://lmstudio.ai). Las conversaciones se guardan en la base de
-datos local del backend.
+🌐 **English** · [Español](README.es.md)
 
-## Puesta en marcha en Windows
+Web interface for a personal assistant that uses local models through
+[LM Studio](https://lmstudio.ai). Conversations are stored in the backend's
+local database. The interface itself is in Spanish.
 
-1. Instala LM Studio y descarga/carga el modelo que quieras usar. En este equipo,
-   el modelo de chat disponible es `qwen3.5-9b`.
-2. El script local inicia el servidor de LM Studio en `127.0.0.1:1234` y conecta
-   Nodo al modelo Qwen. Para configurarlo manualmente, define:
+## Getting started on Windows
+
+1. Install LM Studio and download/load the model you want to use. On this machine,
+   the available chat model is `qwen3.5-9b`.
+2. The local script starts the LM Studio server on `127.0.0.1:1234` and connects
+   Nodo to the Qwen model. To configure it manually, set:
 
    ```powershell
    $env:NODO_LLM_PROVIDER = "lmstudio"
@@ -17,93 +19,89 @@ datos local del backend.
    $env:NODO_MODEL = "qwen3.5-9b"
    ```
 
-3. Inicia el backend en una terminal:
+3. Start the backend in one terminal:
 
    ```powershell
    cd ..\backend
    .\.venv\Scripts\python.exe -m uvicorn main:app --reload --host 127.0.0.1 --port 8000
    ```
 
-4. Inicia la interfaz en otra terminal:
+4. Start the interface in another terminal:
 
    ```powershell
    npm run dev
    ```
 
-   Abre [http://localhost:3000](http://localhost:3000).
+   Open [http://localhost:3000](http://localhost:3000).
 
-El backend debe estar actualizado y ejecutándose en el puerto `8000`. Si está en
-otra dirección, define `NEXT_PUBLIC_API_URL` antes de iniciar o compilar el
-frontend. El backend también debe permitir el origen web en su configuración
-CORS.
+The backend must be up to date and running on port `8000`. If it is at another
+address, set `NEXT_PUBLIC_API_URL` before starting or building the frontend. The
+backend must also allow the web origin in its CORS configuration.
 
 ## DAX (OpenJarvis)
 
-En Nodo, selecciona **DAX** en el menú lateral. Si OpenJarvis aún no está
-instalado, copia el comando que aparece y ejecútalo en PowerShell. El instalador
-oficial requiere Git y Python 3.10–3.13; también instala `uv` y las dependencias
-de OpenJarvis. Para iniciar su interfaz web, también se necesita Node.js 22 o
-superior. La pantalla muestra el chat web de OpenJarvis cuando está disponible,
-incluidos sus controles de voz. DAX es el nombre visible del asistente dentro
-de Nodo; OpenJarvis conserva el nombre oficial del motor y de la instalación.
+In Nodo, select **DAX** in the side menu. If OpenJarvis is not installed yet,
+copy the command shown and run it in PowerShell. The official installer requires
+Git and Python 3.10–3.13; it also installs `uv` and the OpenJarvis dependencies.
+Its web interface also needs Node.js 22 or later. The screen shows the OpenJarvis
+web chat when it is available, including its voice controls. DAX is the visible
+name of the assistant inside Nodo; OpenJarvis remains the official name of the
+engine and the installation.
 
-El botón **Iniciar DAX** ejecuta su interfaz local usando los puertos
-`5173` (web) y `8001` (API), separados de Nodo (`3000` y `8000`). El comando de
-instalación omite el inicio automático del servicio oficial; el script local
-de inicio mantiene los puertos de Nodo y DAX separados. LM Studio debe estar
-iniciado para conversar con modelos locales.
+The **Iniciar DAX** (Start DAX) button runs its local interface on ports `5173`
+(web) and `8001` (API), separate from Nodo's (`3000` and `8000`). The installation
+command skips the automatic start of the official service; the local startup
+script keeps the Nodo and DAX ports separate. LM Studio must be running to chat
+with local models.
 
-La sección **Mis agentes** muestra el catálogo de agentes de OpenJarvis y permite
-consultar su estado, ejecutarlos, pausarlos y reanudarlos. **Crear o configurar**
-abre el constructor de OpenJarvis dentro de Nodo; desde allí puedes usar
-plantillas, indicar instrucciones, elegir herramientas y configurar ejecuciones
-programadas. Antes de ejecutar un agente, revisa sus herramientas: algunas
-pueden acceder a archivos, ejecutar código o comunicarse con servicios externos.
-Nodo conserva su chat local independiente; OpenJarvis gestiona los agentes,
-sus tareas y su historial.
-OpenJarvis conserva el historial de cada agente en su base de datos local y
-reutiliza el contexto reciente en ejecuciones posteriores; reiniciar el servicio
-no borra ese historial.
+The **Mis agentes** (My agents) section shows the OpenJarvis agent catalogue and
+lets you check their status, run, pause and resume them. **Crear o configurar**
+(Create or configure) opens the OpenJarvis builder inside Nodo, where you can use
+templates, write instructions, choose tools and configure scheduled runs. Before
+running an agent, review its tools: some can access files, run code or communicate
+with external services. Nodo keeps its own independent local chat; OpenJarvis
+manages the agents, their tasks and their history.
+OpenJarvis keeps each agent's history in its local database and reuses the recent
+context in later runs; restarting the service does not delete that history.
 
-### Inicio automático en Windows
+### Automatic start on Windows
 
-La tarea de Windows **Nodo Local Services** inicia LM Studio, Nodo y DAX al
-iniciar sesión. El script comprueba primero los servicios existentes y solo
-inicia los que faltan; todos se enlazan a `127.0.0.1`. Su registro está en
+The **Nodo Local Services** Windows task starts LM Studio, Nodo and DAX at logon.
+The script first checks the existing services and only starts the missing ones;
+all of them bind to `127.0.0.1`. Its log is at
 `%LOCALAPPDATA%\Nodo\logs\startup.log`.
 
-> Si instalaste Nodo antes del cambio de nombre, tu tarea se llama **ADRIA AI Local Services**:
-> el botón «Reintentar servicios» prueba primero el nombre nuevo y después el antiguo, así que no hace falta tocarla.
+> If you installed Nodo before it was renamed, your task is called **ADRIA AI Local Services**:
+> the "Reintentar servicios" (Retry services) button tries the new name first and then the old one, so there is no need to touch it.
 
-El script se encuentra en [`scripts/start-local.ps1`](../../scripts/start-local.ps1).
-Para quitar el inicio automático sin borrar el script, ejecuta:
+The script is at [`scripts/start-local.ps1`](../../scripts/start-local.ps1).
+To remove the automatic start without deleting the script, run:
 
 ```powershell
-Unregister-ScheduledTask -TaskName "Nodo Local Services" -Confirm:$false   # o "ADRIA AI Local Services" si es antigua
+Unregister-ScheduledTask -TaskName "Nodo Local Services" -Confirm:$false   # or "ADRIA AI Local Services" on old installations
 ```
 
-## Funciones
+## Features
 
-- Cambiar entre los espacios General y CyberLab.
-- Abrir DAX (OpenJarvis) en su propio espacio y consultar su estado.
-- Consultar y controlar agentes de OpenJarvis desde su catálogo integrado.
-- Crear, abrir, renombrar y eliminar conversaciones.
-- Elegir modelos disponibles en el servidor local de LM Studio.
-- Adjuntar imágenes para análisis visual si el modelo activo admite visión.
-- Ajustar la creatividad en Nodo y el contexto del modelo desde LM Studio.
-- Guardar conversaciones y ajustes en el equipo.
+- Switch between the General and CyberLab spaces.
+- Open DAX (OpenJarvis) in its own space and check its status.
+- View and control OpenJarvis agents from their built-in catalogue.
+- Create, open, rename and delete conversations.
+- Choose models available on the local LM Studio server.
+- Attach images for visual analysis if the active model supports vision.
+- Adjust creativity in Nodo and the model's context in LM Studio.
+- Store conversations and settings on the machine.
 
-El chat de Nodo envía el mensaje y el contenido de los adjuntos al proveedor de
-modelos configurado (LM Studio local por defecto) y guarda el historial y los
-adjuntos en la base de datos local. Si configuras un proveedor remoto, este
-recibirá el contenido enviado. El dictado usa el reconocimiento de voz del
-navegador; según el navegador y su configuración, el audio podría procesarse
-mediante un servicio externo. La función de voz no garantiza por sí sola el
-procesamiento local del audio.
+Nodo's chat sends the message and the content of the attachments to the configured
+model provider (local LM Studio by default) and stores the history and attachments
+in the local database. If you configure a remote provider, it will receive the
+content sent. Dictation uses the browser's speech recognition; depending on the
+browser and its configuration, audio could be processed by an external service.
+The voice feature does not by itself guarantee local audio processing.
 
-## Validación
+## Validation
 
-Desde esta carpeta:
+From this folder:
 
 ```powershell
 npm run lint
