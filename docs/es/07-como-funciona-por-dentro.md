@@ -211,7 +211,7 @@ La pregunta que más falla es **expandir una dirección IPv6** (`2001:db8::1:0:0
 
 Conclusión honesta: el valor de Nodo no está en subir la nota del chat, sino en los **laboratorios**, donde la red la construye y la valida código determinista, no el modelo.
 
-Se reproduce con `bench\run_bench.py` y `--sin-herramientas`. Ver [README](../../README.md#medir-si-mejora).
+Se reproduce con `bench\run_bench.py` y `--sin-herramientas`. Ver [README](../../README.es.md#medir-si-mejora).
 
 ## 9. Por dónde empezar a leer el código
 
