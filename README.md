@@ -4,7 +4,7 @@
 
 🌐 **English** · [Español](README.es.md)
 
-[![CI](https://github.com/AJulianSec/nodo-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/AJulianSec/nodo-assistant/actions/workflows/ci.yml) [![CodeQL](https://github.com/AJulianSec/nodo-assistant/actions/workflows/codeql.yml/badge.svg)](https://github.com/AJulianSec/nodo-assistant/actions/workflows/codeql.yml) ![Tests](https://img.shields.io/badge/tests-151-brightgreen) ![License MIT](https://img.shields.io/badge/license-PolyForm%20Strict-blue)
+[![CI](https://github.com/AJulianSec/nodo-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/AJulianSec/nodo-assistant/actions/workflows/ci.yml) [![CodeQL](https://github.com/AJulianSec/nodo-assistant/actions/workflows/codeql.yml/badge.svg)](https://github.com/AJulianSec/nodo-assistant/actions/workflows/codeql.yml) ![Tests](https://img.shields.io/badge/tests-151-brightgreen) ![License PolyForm Strict](https://img.shields.io/badge/license-PolyForm%20Strict-blue)
 
 > Local AI assistant for networking, systems and cybersecurity. Everything runs on your PC: the model, the conversations, the memory and the documents never leave your machine.
 
